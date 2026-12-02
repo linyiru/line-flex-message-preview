@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.1.2 (2026-12-02)
+
+`validate()` checks actions and `altText`, which it used to wave through. It
+now reports, as LINE does:
+
+- an action type LINE does not take in a Flex message (`camera`,
+  `cameraRoll`, `location`, `richmenuswitch`, or one it does not know), and
+  a property that belongs to another type of action;
+- a `uri` that is not `http`, `https`, `line`, `tel` or `mailto`, or holds
+  what LINE refuses: anything outside ASCII, spaces, and a few other
+  characters. `javascript:` used to pass;
+- missing `text`, `data`, `mode` or `clipboardText`, and empty strings;
+- a `label` over 40 characters, text over 300, `data` over 300 and
+  `clipboardText` over 1000 UTF-16 code units, `altText` over 1500 or blank;
+- a datetimepicker whose `initial`, `min` or `max` is not in its mode's
+  format, or out of order;
+- a video's action that is not a `uri` action with a label.
+
+`action: null` is no longer an error, except on a button: LINE reads it as
+no action. A number or boolean as `label`, `data` or `altText` is now a
+warning, since LINE takes it.
+
+All of it is held to LINE's recorded answers, now about 458 messages (178
+before); what was learnt is in `docs/measurements.md` under "Actions". The
+snapshot of LINE's OpenAPI document covers the action schemas too.
+
+`FlexAction` is now a union of the five actions, each with its properties,
+where it was any object with a `type`. `FlexVideo.action` is a
+`FlexUriAction`.
+
 ## 0.1.1 (2026-12-02)
 
 The `ios` profile, checked for the first time against this project's own
