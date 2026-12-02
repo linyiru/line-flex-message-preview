@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-02)
 
 A chat frame. `<flex-message frame="390">`, or `renderToString(message,
 { frame: 390 })`, draws the message on a phone's screen of that width: the

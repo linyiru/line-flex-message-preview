@@ -19,7 +19,7 @@ previewed before it is sent.
   actions and `altText` included, which also says which properties the preview
   cannot show faithfully.
 
-> **Status: 0.1.** Early: the API may still change before 1.0. See
+> **Status: 0.2.** Early: the API may still change before 1.0. See
 > [What is not done](#what-is-not-done).
 
 ## Install
