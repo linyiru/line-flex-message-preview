@@ -32,3 +32,5 @@ jobs:
       - run: pnpm test:parity
         env:
           CHROME_NO_SANDBOX: '1'
+      # The package as it would be published: packed, installed, type-checked, imported.
+      - run: pnpm test:package

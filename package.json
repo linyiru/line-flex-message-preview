@@ -14,6 +14,14 @@
     "validator"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linyiru/line-flex-message-preview.git"
+  },
+  "homepage": "https://github.com/linyiru/line-flex-message-preview#readme",
+  "bugs": {
+    "url": "https://github.com/linyiru/line-flex-message-preview/issues"
+  },
   "type": "module",
   "sideEffects": [
     "./dist/define.js",

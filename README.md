@@ -261,6 +261,11 @@ pnpm test:device    # the ios profile against the recorded iPhone measurements (
 pnpm demo           # playground at http://127.0.0.1:4173/examples/
 ```
 
+A release is a pushed tag: `git tag v1.2.3 && git push origin v1.2.3`, with
+that version in `package.json`. `.github/workflows/publish.yml` runs the tests
+and publishes to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers);
+no npm token is stored anywhere.
+
 The browser tests drive a local Chrome directly and add no dependency. The only
 development dependencies are TypeScript, esbuild and Node's type definitions.
 

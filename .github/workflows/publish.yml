@@ -1,0 +1,46 @@
+name: Publish
+
+# Publishes to npm when a version tag is pushed. There is no npm token in this
+# repository: npm trusts this workflow file in this repository (trusted
+# publishing, over OIDC), and records in the package's provenance which commit
+# and which run built it.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # the OIDC token npm exchanges for the right to publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.18.0
+      # Trusted publishing needs npm 11.5.1 or later, which Node 24 brings.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - name: The tag is the version in package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:browser
+        env:
+          CHROME_NO_SANDBOX: '1'
+      - run: pnpm test:parity
+        env:
+          CHROME_NO_SANDBOX: '1'
+      - run: pnpm test:package
+      - run: npm --version
+      - run: npm publish --access public
