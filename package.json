@@ -1,6 +1,6 @@
 {
   "name": "line-flex-message-preview",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Framework-free preview of LINE Flex Message JSON: a <flex-message> custom element with shadow DOM isolation, an HTML string renderer, and a structural validator.",
   "keywords": [
     "line",

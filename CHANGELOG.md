@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 (2026-12-02)
 
 Images and icons, checked against the phone for the first time
 (`docs/measurements.md`, source S7): 13 more calibration messages, with
