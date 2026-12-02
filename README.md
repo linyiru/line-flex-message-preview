@@ -1,0 +1,242 @@
+# line-flex-message-renderer
+
+Renders [LINE Flex Message](https://developers.line.biz/en/docs/messaging-api/using-flex-messages/)
+JSON in a web page, the way a phone shows it, so that a message can be
+previewed before it is sent.
+
+- **No framework, no runtime dependencies.** A `<flex-message>` custom element,
+  plus functions that return an HTML string or a DOM element.
+- **Isolated in both directions.** The preview lives in a shadow root: the
+  page's CSS cannot restyle it and its CSS cannot leak out. This is tested
+  against a deliberately hostile stylesheet.
+- **Measured, not guessed.** LINE does not publish how Flex Messages are drawn.
+  Every metric here is a recorded measurement ([docs/measurements.md](docs/measurements.md)),
+  and the layout is compared box by box with LINE's Flex Message Simulator.
+- **Safe with untrusted messages.** No value from the JSON is ever written into
+  markup or CSS as-is, and actions are reported as events, never followed.
+- **A validator** that mirrors LINE's published schema and says which
+  properties the preview cannot show faithfully.
+
+> **Status: 0.1, not yet published.** The unscoped npm name
+> `line-flex-message-renderer` belongs to an unrelated package, so this one
+> will be published under a scope that is not decided yet; the import paths
+> below will gain that scope, and `package.json` stays `private` until then.
+> See [What is not done](#what-is-not-done).
+
+## Use
+
+### The element
+
+```html
+<flex-message>
+  <script type="application/json">
+    { "type": "bubble", "body": { "type": "box", "layout": "vertical",
+      "contents": [{ "type": "text", "text": "Hello" }] } }
+  </script>
+</flex-message>
+
+<script type="module">
+  import 'line-flex-message-renderer/define';
+</script>
+```
+
+The message can be a whole Flex message (`{ "type": "flex", "altText": …, "contents": … }`)
+or just its bubble or carousel. For a live preview, set the property; it
+re-renders on every change:
+
+```js
+const preview = document.querySelector('flex-message');
+preview.message = message;           // an object, or a JSON string
+
+preview.addEventListener('flex-message-render', (event) => {
+  // Problems in the message; see "Validation" below.
+  console.log(event.detail.issues);
+});
+preview.addEventListener('flex-message-action', (event) => {
+  // The user tapped something with an action. Nothing was opened or sent.
+  console.log(event.detail.path, event.detail.action);
+});
+```
+
+| | |
+|---|---|
+| `message` property | The message to show. `null` goes back to the child `<script type="application/json">`, which is re-read whenever it changes. |
+| `profile` attribute | `ios` (default) or `simulator`. See [Fidelity](#fidelity). The `profile` property takes a custom `Profile` object. |
+| `annotate` attribute | Adds `data-path` (a JSON Pointer into the bubble or carousel) to every component in the shadow root. |
+| `issues` property | The problems found at the last render. |
+| `render()` | Renders immediately instead of at the next microtask. |
+| `flex-message-render` event | After each render; `detail.issues`. |
+| `flex-message-action` event | On a tap on a component with an `action`; `detail.action`, `detail.path`. Bubbles and crosses shadow boundaries. |
+| `::part(error)` | The notice shown in place of a message that is not Flex JSON at all. |
+
+Importing `…/define` registers the element. To choose the tag name or the
+moment, import `defineFlexMessageElement` from `…/element` instead; that module
+and the main entry have no side effects and are safe to import on a server.
+For a page without a bundler, `dist/flex-message.bundle.js` is the same thing
+in one file (about 29 kB minified).
+
+To reserve space before the element is defined:
+
+```css
+flex-message:not(:defined) { display: block; min-height: 200px; }
+```
+
+### Static HTML
+
+```js
+import { renderToString } from 'line-flex-message-renderer';
+
+const html = renderToString(message, { nonce });
+// <flex-message profile="ios"><template shadowrootmode="open"><style nonce="…">…
+```
+
+The result uses a [declarative shadow root](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode),
+so it displays with no JavaScript and is isolated just the same. It contains no
+`style` attributes, so a Content-Security-Policy that allows styles by nonce is
+enough. If the element is defined later, it adopts this markup as it is.
+`renderDocument()` wraps the same output in a complete page, which is what the
+screenshot script uses:
+
+```sh
+node scripts/screenshot.ts message.json out.png --profile ios --width 375
+```
+
+`renderToElement(message, options)` returns a detached element for those who
+want to place it in their own shadow root together with `stylesheetFor(profile)`.
+
+### Validation
+
+```js
+import { validate } from 'line-flex-message-renderer';
+
+validate(message);
+// [{ path: '/contents/body/contents/0/colour', severity: 'error',
+//    code: 'unknown-property', message: 'text has no property "colour".' }]
+```
+
+- **`error`**: LINE rejects the message (unknown or missing properties, wrong
+  value shapes, misplaced components), or it cannot be rendered.
+- **`warning`**: LINE accepts it, but the preview will not match the phone
+  (`not-rendered`), or the component is deprecated.
+
+This is a fast offline check, not LINE's verdict. For that, LINE has an
+endpoint that validates without delivering anything:
+
+```sh
+node scripts/validate-with-line.ts --env-file .env tests/fixtures/*.json
+```
+
+It needs the credentials of a **test** channel with no real friends, and it
+fails when LINE and `validate()` disagree.
+
+### Theming
+
+Nothing outside can style the inside, by design. Two custom properties are the
+exceptions:
+
+| property | default |
+|---|---|
+| `--flex-message-font-family` | the system font stack (`-apple-system, …, sans-serif`) |
+| `--flex-message-bubble-background` | `#ffffff` |
+
+The font matters for fidelity: line breaks depend on glyph widths, so a preview
+on Windows or Linux will wrap long text differently from an iPhone. Heights of
+single lines do not depend on it.
+
+## Fidelity
+
+There are two references one could aim for, and they disagree:
+
+| | `ios` profile (default) | `simulator` profile |
+|---|---|---|
+| target | LINE on an iPhone | LINE's Flex Message Simulator |
+| line height | `max(1.2em, 16px)` | `1.4` (about 15% taller) |
+| `maxLines`, `lineSpacing` | applied | ignored, as the Simulator ignores them |
+| how it is checked | 18 boxes of a calibration card within 1 px of published iPhone measurements (`pnpm test:device`) | 311 cases, 3 488 boxes and computed styles within 0.02 px of a reconstruction of the Simulator (`pnpm test:parity`) |
+
+The `simulator` profile exists so that everything the two have in common
+(spacing, sizes, flex behaviour, paddings, colours) can be regression-tested
+exhaustively and automatically. The `ios` profile is that, plus what a phone
+was measured to do differently. Where every number comes from, and what has
+not been measured yet, is in [docs/measurements.md](docs/measurements.md).
+
+### What is not done
+
+- **Our own device calibration.** The iPhone measurements behind the `ios`
+  profile are third-party so far. Android has not been measured at all.
+- **`adjustMode: shrink-to-fit`, `scaling`, animated images.** Accepted by
+  `validate()` with a `not-rendered` warning, drawn as if absent.
+- **Video.** The `altContent` is shown in its place.
+- **A chat frame** (header, avatar, bubble tail) around the message.
+- **Browsers.** Tested in Chrome 158. The features used need Chrome 111,
+  Safari 16.4 or Firefox 123 for the static output; the element falls back to a
+  `<style>` element where constructable stylesheets are missing. Safari and
+  Firefox have not been run yet.
+- **A broken image in static output** shows the browser's broken-image icon;
+  the element hides it.
+
+## Security
+
+A message is treated as untrusted input.
+
+- Text goes in as text nodes (or escaped, in string output).
+- Lengths, colours, angles and ratios are parsed and re-serialised from the
+  parsed value; anything that does not parse is dropped.
+- Images load only from `https:` URLs without credentials, with
+  `referrerpolicy="no-referrer"`. Note that showing a message does fetch its
+  images from wherever the message says.
+- Actions are never executed. No link is ever emitted.
+- `tests/security.test.ts` puts hostile values into every property of every
+  component (over a thousand renderings) and checks the tags, the fetched URLs
+  and the generated CSS separately.
+
+## Tracking LINE
+
+- **Schema.** `spec/flex-schemas.json` is a digest of the `Flex*` schemas in
+  [LINE's OpenAPI document](https://github.com/line/line-openapi) (Apache-2.0).
+  `pnpm spec:check` fails when upstream has changed; after `pnpm spec:update`,
+  `tests/spec.test.ts` fails until `validate()` knows every new property and
+  the profile has a value for every new keyword.
+- **Rendering.** The parity test pins the Simulator's stylesheet by sha256 and
+  stops when it changes.
+- A scheduled workflow (`.github/workflows/upstream.yml`) runs both weekly.
+
+## Develop
+
+Needs Node 22.18 or later, pnpm, and Chrome for the browser tests (set
+`CHROME_PATH` if it is not in a usual place). Sources run as they are; there is
+no build step for tests.
+
+```sh
+pnpm install
+pnpm test           # unit tests: rendering, validation, security, schema
+pnpm build          # dist/ (ES modules, types, single-file bundle)
+pnpm test:browser   # the element in Chrome: isolation and behaviour
+pnpm test:parity    # layout against the Simulator reconstruction (downloads into .cache/)
+pnpm test:device    # the ios profile against iPhone measurements (macOS only)
+pnpm demo           # playground at http://127.0.0.1:4173/examples/
+```
+
+The browser tests drive a local Chrome directly and add no dependency. The only
+development dependencies are TypeScript, esbuild and Node's type definitions.
+
+```
+src/tree.ts       Flex JSON → element tree (the one place layout is decided)
+src/profile.ts    metrics per target
+src/styles.ts     the stylesheet inside the shadow root
+src/html.ts       tree → HTML string        src/dom.ts      tree → DOM
+src/element.ts    <flex-message>            src/validate.ts structural validation
+src/values.ts     parsers for every value shape
+```
+
+## Origins and licence
+
+[MIT](LICENSE). This is an independent implementation written from LINE's
+public documentation and from measurements; it contains no code or stylesheet
+from LINE or from other renderers. The test suite compares against
+[lis186/line-flex-message-skill](https://github.com/lis186/line-flex-message-skill)
+(MIT), whose probe corpus and iPhone measurements made that comparison
+possible; it is fetched at test time and not redistributed here.
+
+Not affiliated with or endorsed by LY Corporation. LINE is a trademark of
+LY Corporation.

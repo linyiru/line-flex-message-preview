@@ -1,0 +1,129 @@
+{
+  "type": "flex",
+  "altText": "Kitchen sink: every component and most properties in one bubble",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "styles": { "footer": { "separator": true, "backgroundColor": "#F7F8FA" } },
+    "hero": {
+      "type": "image",
+      "url": "https://example.invalid/hero.png",
+      "size": "full",
+      "aspectRatio": "20:13",
+      "aspectMode": "cover",
+      "backgroundColor": "#D6E4FF",
+      "action": { "type": "uri", "label": "Hero", "uri": "https://example.com/hero" }
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "contents": [
+        { "type": "text", "text": "Kitchen sink", "weight": "bold", "size": "xl" },
+        {
+          "type": "box",
+          "layout": "baseline",
+          "spacing": "sm",
+          "contents": [
+            { "type": "icon", "url": "https://example.invalid/star.png", "size": "sm" },
+            { "type": "icon", "url": "https://example.invalid/star.png", "size": "sm" },
+            { "type": "text", "text": "4.0", "size": "sm", "color": "#999999", "margin": "md", "flex": 0 },
+            { "type": "text", "text": "128 reviews", "size": "xs", "color": "#AAAAAA", "align": "end" }
+          ]
+        },
+        {
+          "type": "text",
+          "wrap": true,
+          "maxLines": 3,
+          "lineSpacing": "4px",
+          "size": "sm",
+          "color": "#555555",
+          "text": "A long description that wraps onto several lines so that maxLines and lineSpacing have something to work on. 中英混排的長段落會在這裡換行,用來檢查截斷與行距。"
+        },
+        {
+          "type": "text",
+          "size": "sm",
+          "contents": [
+            { "type": "span", "text": "NT$", "size": "xs", "color": "#999999" },
+            { "type": "span", "text": "1,280", "weight": "bold", "size": "xl", "color": "#D0021B" },
+            { "type": "span", "text": " 1,600", "decoration": "line-through", "color": "#AAAAAA" }
+          ]
+        },
+        { "type": "separator", "margin": "lg", "color": "#E5E7EB" },
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "margin": "lg",
+          "spacing": "12px",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "width": "72px",
+              "height": "72px",
+              "cornerRadius": "md",
+              "borderWidth": "normal",
+              "borderColor": "#2F6FED",
+              "backgroundColor": "#EEF4FF",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "contents": [{ "type": "text", "text": "12", "size": "xxl", "weight": "bold", "color": "#2F6FED", "flex": 0 }]
+            },
+            { "type": "separator" },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 2,
+              "contents": [
+                { "type": "text", "text": "Gravity and alignment", "size": "sm", "weight": "bold" },
+                { "type": "text", "text": "end aligned", "size": "xs", "align": "end", "color": "#8A8F99" },
+                { "type": "text", "text": "centered and italic", "size": "xs", "align": "center", "style": "italic", "decoration": "underline" }
+              ]
+            },
+            { "type": "image", "url": "https://example.invalid/thumb.png", "size": "xs", "aspectRatio": "1:1", "gravity": "bottom", "flex": 0, "backgroundColor": "#FFF3C4" }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": "vertical",
+          "height": "60px",
+          "paddingAll": "sm",
+          "cornerRadius": "8px",
+          "background": { "type": "linearGradient", "angle": "90deg", "startColor": "#2F6FED", "centerColor": "#7B61FF", "endColor": "#D0021B" },
+          "contents": [
+            { "type": "text", "text": "Gradient with an absolute badge", "color": "#FFFFFF", "size": "xs" },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "position": "absolute",
+              "offsetBottom": "sm",
+              "offsetEnd": "sm",
+              "paddingStart": "md",
+              "paddingEnd": "md",
+              "cornerRadius": "xxl",
+              "backgroundColor": "#00000080",
+              "contents": [{ "type": "text", "text": "NEW", "size": "xxs", "color": "#FFFFFF", "weight": "bold" }]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "sm",
+      "contents": [
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "spacing": "sm",
+          "contents": [
+            { "type": "button", "style": "secondary", "height": "sm", "action": { "type": "postback", "label": "Later", "data": "later" } },
+            { "type": "button", "style": "primary", "height": "sm", "flex": 2, "action": { "type": "uri", "label": "Book now", "uri": "https://example.com/book" } }
+          ]
+        },
+        { "type": "button", "style": "link", "action": { "type": "message", "label": "Ask a question", "text": "I have a question" } }
+      ]
+    }
+  }
+}

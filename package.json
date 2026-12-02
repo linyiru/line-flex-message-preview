@@ -1,0 +1,53 @@
+{
+  "name": "line-flex-message-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-free renderer for LINE Flex Message JSON: a <flex-message> custom element with shadow DOM isolation, an HTML string renderer, and a structural validator.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/define.js",
+    "./dist/flex-message.bundle.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "import": "./dist/define.js"
+    },
+    "./bundle": "./dist/flex-message.bundle.js"
+  },
+  "files": [
+    "dist",
+    "docs/measurements.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && esbuild src/define.ts --bundle --format=esm --target=es2022 --minify --outfile=dist/flex-message.bundle.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test 'tests/*.test.ts'",
+    "test:browser": "node tests/browser/run.ts",
+    "test:parity": "node tests/browser/parity.ts",
+    "test:device": "node tests/browser/device.ts",
+    "test:all": "pnpm typecheck && pnpm test && pnpm build && pnpm test:browser && pnpm test:parity && pnpm test:device",
+    "screenshot": "node scripts/screenshot.ts",
+    "test:line": "node scripts/validate-with-line.ts tests/fixtures/*.json",
+    "spec:check": "node scripts/spec-snapshot.ts --check",
+    "spec:update": "node scripts/spec-snapshot.ts --update",
+    "demo": "node scripts/serve.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

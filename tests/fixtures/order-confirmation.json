@@ -1,0 +1,163 @@
+{
+  "type": "flex",
+  "altText": "範例學院：你已成功購買「從零開始的 UX 寫作」",
+  "contents": {
+    "type": "bubble",
+    "size": "kilo",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#2F6FED",
+      "paddingAll": "16px",
+      "contents": [
+        {
+          "type": "text",
+          "text": "感謝你的訂購",
+          "color": "#FFFFFFD9",
+          "size": "xs"
+        },
+        {
+          "type": "text",
+          "text": "購買成功",
+          "color": "#FFFFFF",
+          "size": "lg",
+          "weight": "bold"
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "md",
+      "contents": [
+        {
+          "type": "text",
+          "text": "從零開始的 UX 寫作",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true,
+          "maxLines": 3
+        },
+        {
+          "type": "box",
+          "layout": "vertical",
+          "spacing": "sm",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "baseline",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "訂單編號",
+                  "size": "xs",
+                  "color": "#8A8F99",
+                  "flex": 0
+                },
+                {
+                  "type": "text",
+                  "text": "ORD-20261202-0183",
+                  "size": "xs",
+                  "color": "#333333",
+                  "align": "end"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": "baseline",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "付款方式",
+                  "size": "xs",
+                  "color": "#8A8F99",
+                  "flex": 0
+                },
+                {
+                  "type": "text",
+                  "text": "信用卡一次付清",
+                  "size": "xs",
+                  "color": "#333333",
+                  "align": "end"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": "baseline",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "付款時間",
+                  "size": "xs",
+                  "color": "#8A8F99",
+                  "flex": 0
+                },
+                {
+                  "type": "text",
+                  "text": "2026/12/02 14:36",
+                  "size": "xs",
+                  "color": "#333333",
+                  "align": "end"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "box",
+          "layout": "baseline",
+          "contents": [
+            {
+              "type": "text",
+              "text": "付款金額",
+              "size": "xs",
+              "color": "#8A8F99",
+              "flex": 0
+            },
+            {
+              "type": "text",
+              "text": "NT$3,200",
+              "size": "md",
+              "weight": "bold",
+              "color": "#333333",
+              "align": "end"
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "sm",
+      "contents": [
+        {
+          "type": "button",
+          "style": "primary",
+          "color": "#2F6FED",
+          "height": "sm",
+          "action": {
+            "type": "uri",
+            "label": "開始上課",
+            "uri": "https://example.com/courses/ux-writing"
+          }
+        },
+        {
+          "type": "button",
+          "style": "link",
+          "height": "sm",
+          "action": {
+            "type": "uri",
+            "label": "查看訂單明細",
+            "uri": "https://example.com/account/orders/183"
+          }
+        }
+      ]
+    }
+  }
+}

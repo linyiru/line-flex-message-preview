@@ -1,0 +1,834 @@
+{
+  "source": "https://raw.githubusercontent.com/line/line-openapi/main/messaging-api.yml",
+  "license": "Apache-2.0",
+  "commit": "967498a4e192914679ad0571d5845b29aa9755de",
+  "commitDate": "2026-10-27T07:01:50Z",
+  "schemas": {
+    "FlexMessage": {
+      "required": [
+        "altText",
+        "contents"
+      ],
+      "properties": {
+        "altText": {
+          "type": "string"
+        },
+        "contents": {
+          "ref": "FlexContainer"
+        }
+      }
+    },
+    "FlexContainer": {
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        }
+      },
+      "mapping": {
+        "bubble": "FlexBubble",
+        "carousel": "FlexCarousel"
+      }
+    },
+    "FlexBubble": {
+      "required": [],
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "ltr",
+            "rtl"
+          ]
+        },
+        "styles": {
+          "ref": "FlexBubbleStyles"
+        },
+        "header": {
+          "ref": "FlexBox"
+        },
+        "hero": {
+          "ref": "FlexComponent"
+        },
+        "body": {
+          "ref": "FlexBox"
+        },
+        "footer": {
+          "ref": "FlexBox"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "nano",
+            "micro",
+            "deca",
+            "hecto",
+            "kilo",
+            "mega",
+            "giga"
+          ]
+        },
+        "action": {
+          "ref": "Action"
+        }
+      }
+    },
+    "FlexCarousel": {
+      "required": [
+        "contents"
+      ],
+      "properties": {
+        "contents": {
+          "type": "array",
+          "items": "FlexBubble"
+        }
+      }
+    },
+    "FlexBubbleStyles": {
+      "required": [],
+      "properties": {
+        "header": {
+          "ref": "FlexBlockStyle"
+        },
+        "hero": {
+          "ref": "FlexBlockStyle"
+        },
+        "body": {
+          "ref": "FlexBlockStyle"
+        },
+        "footer": {
+          "ref": "FlexBlockStyle"
+        }
+      }
+    },
+    "FlexBlockStyle": {
+      "required": [],
+      "properties": {
+        "backgroundColor": {
+          "type": "string"
+        },
+        "separator": {
+          "type": "boolean"
+        },
+        "separatorColor": {
+          "type": "string"
+        }
+      }
+    },
+    "FlexComponent": {
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        }
+      },
+      "mapping": {
+        "box": "FlexBox",
+        "button": "FlexButton",
+        "image": "FlexImage",
+        "video": "FlexVideo",
+        "icon": "FlexIcon",
+        "text": "FlexText",
+        "span": "FlexSpan",
+        "separator": "FlexSeparator",
+        "filler": "FlexFiller"
+      }
+    },
+    "FlexBox": {
+      "required": [
+        "contents",
+        "layout"
+      ],
+      "properties": {
+        "layout": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "baseline"
+          ]
+        },
+        "flex": {
+          "type": "integer"
+        },
+        "contents": {
+          "type": "array",
+          "items": "FlexComponent"
+        },
+        "spacing": {
+          "type": "string"
+        },
+        "margin": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ]
+        },
+        "offsetTop": {
+          "type": "string"
+        },
+        "offsetBottom": {
+          "type": "string"
+        },
+        "offsetStart": {
+          "type": "string"
+        },
+        "offsetEnd": {
+          "type": "string"
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "borderColor": {
+          "type": "string"
+        },
+        "borderWidth": {
+          "type": "string"
+        },
+        "cornerRadius": {
+          "type": "string"
+        },
+        "width": {
+          "type": "string"
+        },
+        "maxWidth": {
+          "type": "string"
+        },
+        "height": {
+          "type": "string"
+        },
+        "maxHeight": {
+          "type": "string"
+        },
+        "paddingAll": {
+          "type": "string"
+        },
+        "paddingTop": {
+          "type": "string"
+        },
+        "paddingBottom": {
+          "type": "string"
+        },
+        "paddingStart": {
+          "type": "string"
+        },
+        "paddingEnd": {
+          "type": "string"
+        },
+        "action": {
+          "ref": "Action"
+        },
+        "justifyContent": {
+          "type": "string",
+          "enum": [
+            "center",
+            "flex-start",
+            "flex-end",
+            "space-between",
+            "space-around",
+            "space-evenly"
+          ]
+        },
+        "alignItems": {
+          "type": "string",
+          "enum": [
+            "center",
+            "flex-start",
+            "flex-end"
+          ]
+        },
+        "background": {
+          "ref": "FlexBoxBackground"
+        }
+      }
+    },
+    "FlexBoxBorderWidth": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "light",
+            "normal",
+            "medium",
+            "semi-bold",
+            "bold"
+          ]
+        }
+      }
+    },
+    "FlexBoxCornerRadius": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    },
+    "FlexBoxSpacing": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    },
+    "FlexMargin": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    },
+    "FlexBoxPadding": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    },
+    "FlexImageSize": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl",
+            "3xl",
+            "4xl",
+            "5xl",
+            "full"
+          ]
+        }
+      }
+    },
+    "FlexIconSize": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl",
+            "3xl",
+            "4xl",
+            "5xl"
+          ]
+        }
+      }
+    },
+    "FlexTextFontSize": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl",
+            "3xl",
+            "4xl",
+            "5xl"
+          ]
+        }
+      }
+    },
+    "FlexSpanSize": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "xxs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl",
+            "3xl",
+            "4xl",
+            "5xl"
+          ]
+        }
+      }
+    },
+    "FlexOffset": {
+      "required": [],
+      "properties": {
+        "(value)": {
+          "type": "string",
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "xxl"
+          ]
+        }
+      }
+    },
+    "FlexButton": {
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "flex": {
+          "type": "integer"
+        },
+        "color": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "link"
+          ]
+        },
+        "action": {
+          "ref": "Action"
+        },
+        "gravity": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "margin": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ]
+        },
+        "offsetTop": {
+          "type": "string"
+        },
+        "offsetBottom": {
+          "type": "string"
+        },
+        "offsetStart": {
+          "type": "string"
+        },
+        "offsetEnd": {
+          "type": "string"
+        },
+        "height": {
+          "type": "string",
+          "enum": [
+            "md",
+            "sm"
+          ]
+        },
+        "adjustMode": {
+          "type": "string",
+          "enum": [
+            "shrink-to-fit"
+          ]
+        },
+        "scaling": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FlexImage": {
+      "required": [
+        "type",
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "flex": {
+          "type": "integer"
+        },
+        "margin": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ]
+        },
+        "offsetTop": {
+          "type": "string"
+        },
+        "offsetBottom": {
+          "type": "string"
+        },
+        "offsetStart": {
+          "type": "string"
+        },
+        "offsetEnd": {
+          "type": "string"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "gravity": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "aspectRatio": {
+          "type": "string"
+        },
+        "aspectMode": {
+          "type": "string",
+          "enum": [
+            "fit",
+            "cover"
+          ]
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "action": {
+          "ref": "Action"
+        },
+        "animated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FlexVideo": {
+      "required": [
+        "altContent",
+        "previewUrl",
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "previewUrl": {
+          "type": "string"
+        },
+        "altContent": {
+          "ref": "FlexComponent"
+        },
+        "aspectRatio": {
+          "type": "string"
+        },
+        "action": {
+          "ref": "Action"
+        }
+      }
+    },
+    "FlexIcon": {
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "aspectRatio": {
+          "type": "string"
+        },
+        "margin": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ]
+        },
+        "offsetTop": {
+          "type": "string"
+        },
+        "offsetBottom": {
+          "type": "string"
+        },
+        "offsetStart": {
+          "type": "string"
+        },
+        "offsetEnd": {
+          "type": "string"
+        },
+        "scaling": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FlexText": {
+      "required": [],
+      "properties": {
+        "flex": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "gravity": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "color": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "bold"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "italic"
+          ]
+        },
+        "decoration": {
+          "type": "string",
+          "enum": [
+            "none",
+            "underline",
+            "line-through"
+          ]
+        },
+        "wrap": {
+          "type": "boolean"
+        },
+        "lineSpacing": {
+          "type": "string"
+        },
+        "margin": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ]
+        },
+        "offsetTop": {
+          "type": "string"
+        },
+        "offsetBottom": {
+          "type": "string"
+        },
+        "offsetStart": {
+          "type": "string"
+        },
+        "offsetEnd": {
+          "type": "string"
+        },
+        "action": {
+          "ref": "Action"
+        },
+        "maxLines": {
+          "type": "integer"
+        },
+        "contents": {
+          "type": "array",
+          "items": "FlexSpan"
+        },
+        "adjustMode": {
+          "type": "string",
+          "enum": [
+            "shrink-to-fit"
+          ]
+        },
+        "scaling": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FlexSpan": {
+      "required": [],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "bold"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "italic"
+          ]
+        },
+        "decoration": {
+          "type": "string",
+          "enum": [
+            "none",
+            "underline",
+            "line-through"
+          ]
+        }
+      }
+    },
+    "FlexSeparator": {
+      "required": [],
+      "properties": {
+        "margin": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "FlexFiller": {
+      "required": [],
+      "properties": {
+        "flex": {
+          "type": "integer"
+        }
+      }
+    },
+    "FlexBoxBackground": {
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        }
+      },
+      "mapping": {
+        "linearGradient": "FlexBoxLinearGradient"
+      }
+    },
+    "FlexBoxLinearGradient": {
+      "required": [],
+      "properties": {
+        "angle": {
+          "type": "string"
+        },
+        "startColor": {
+          "type": "string"
+        },
+        "endColor": {
+          "type": "string"
+        },
+        "centerColor": {
+          "type": "string"
+        },
+        "centerPosition": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

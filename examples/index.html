@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>line-flex-message-renderer playground</title>
+<style>
+  /* Deliberately opinionated page styles: none of them may reach the preview. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.6 Georgia, serif; color: #1c2430; background: #f3f4f6; }
+  p { margin: 0 0 1em; letter-spacing: 0.02em; }
+  div { text-align: left; }
+  header { padding: 14px 20px; background: #fff; border-bottom: 1px solid #e5e7eb; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font: 600 16px/1 system-ui, sans-serif; margin: 0; flex: 1; }
+  label { font: 13px system-ui, sans-serif; }
+  select, button { font: 13px system-ui, sans-serif; padding: 4px 8px; }
+  main { display: grid; grid-template-columns: minmax(320px, 1fr) 420px; gap: 20px; padding: 20px; align-items: start; }
+  textarea { width: 100%; height: 70vh; font: 12px/1.5 ui-monospace, Menlo, monospace; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; resize: vertical; }
+  .phone { background: #8cabd9; border-radius: 16px; padding: 16px 12px; min-height: 300px; }
+  /* Reserve space and avoid a flash before the element is defined. */
+  flex-message:not(:defined) { display: block; min-height: 200px; }
+  .alt { font: 12px system-ui, sans-serif; color: #4b5563; margin: 10px 4px 0; }
+  .panel { font: 12px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; margin-top: 12px; white-space: pre-wrap; }
+  .panel h2 { font: 600 12px system-ui, sans-serif; margin: 0 0 6px; }
+  .error { color: #b42318; } .warning { color: #93370d; } .ok { color: #067647; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>line-flex-message-renderer</h1>
+  <label>Example <select id="example">
+    <option value="../tests/fixtures/order-confirmation.json">Order confirmation</option>
+    <option value="../tests/fixtures/kitchen-sink.json">Kitchen sink</option>
+  </select></label>
+  <label>Profile <select id="profile"><option value="ios">ios (default)</option><option value="simulator">simulator</option></select></label>
+</header>
+<main>
+  <textarea id="source" spellcheck="false" aria-label="Flex message JSON"></textarea>
+  <div>
+    <div class="phone"><flex-message id="preview"></flex-message></div>
+    <p class="alt" id="alt"></p>
+    <div class="panel"><h2>Issues</h2><div id="issues"></div></div>
+    <div class="panel"><h2>Last action tapped</h2><div id="action">Tap a button in the preview.</div></div>
+  </div>
+</main>
+<script type="module">
+  import '../dist/define.js';
+
+  const source = document.getElementById('source');
+  const preview = document.getElementById('preview');
+  const issues = document.getElementById('issues');
+
+  function update() {
+    preview.message = source.value;
+    let altText = '';
+    try { altText = JSON.parse(source.value).altText ?? ''; } catch {}
+    document.getElementById('alt').textContent = altText ? `altText: ${altText}` : '';
+  }
+  async function load(url) {
+    source.value = await (await fetch(url)).text();
+    update();
+  }
+
+  preview.addEventListener('flex-message-render', (event) => {
+    issues.replaceChildren();
+    if (event.detail.issues.length === 0) {
+      issues.append(Object.assign(document.createElement('div'), { className: 'ok', textContent: 'No problems found.' }));
+    }
+    for (const issue of event.detail.issues) {
+      issues.append(Object.assign(document.createElement('div'), { className: issue.severity, textContent: `${issue.severity}  ${issue.path || '/'}  ${issue.message}` }));
+    }
+  });
+  preview.addEventListener('flex-message-action', (event) => {
+    document.getElementById('action').textContent = `${event.detail.path}\n${JSON.stringify(event.detail.action, null, 2)}`;
+  });
+  source.addEventListener('input', update);
+  document.getElementById('example').addEventListener('change', (event) => load(event.target.value));
+  document.getElementById('profile').addEventListener('change', (event) => preview.setAttribute('profile', event.target.value));
+  load(document.getElementById('example').value);
+</script>
+</body>
+</html>
