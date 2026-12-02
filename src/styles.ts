@@ -85,7 +85,7 @@ function build(profile: Profile): string {
 .box.v > .c { flex: none; }
 .box.h > .c { overflow: hidden; }
 .box.v > .filler { flex: 1 0 0px; }
-.filler { position: static; }
+.filler, .spacer { position: static; }
 
 /* A hairline that takes no space of its own. */
 .sep { flex: none; position: relative; width: 100%; color: ${profile.separatorColor}; }

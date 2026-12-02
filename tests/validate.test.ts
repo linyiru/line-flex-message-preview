@@ -35,7 +35,7 @@ test('the container must be a bubble or a carousel', () => {
 
 test('unknown properties are errors, as LINE answers "unknown field"', () => {
   assert.deepEqual(codes(validate(body({ type: 'box', layout: 'vertical', contents: [], gravity: 'top' }))), ['error:unknown-property@/body/contents/0/gravity']);
-  assert.deepEqual(codes(validate({ type: 'bubble', colour: 'red' })), ['error:unknown-property@/colour']);
+  assert.deepEqual(codes(validate({ ...body(), colour: 'red' })), ['error:unknown-property@/colour']);
 });
 
 test('required properties', () => {
@@ -80,7 +80,34 @@ test('placement rules', () => {
   assert.deepEqual(codes(validate(body({ type: 'span', text: 'a' }))), ['error:misplaced-component@/body/contents/0']);
   assert.deepEqual(codes(validate(body({ type: 'text', contents: [{ type: 'text', text: 'a' }] }))), ['error:misplaced-component@/body/contents/0/contents/0']);
   assert.deepEqual(codes(validate({ type: 'bubble', body: { type: 'text', text: 'a' } })), ['error:invalid-type@/body']);
-  assert.deepEqual(codes(validate(body({ type: 'spacer' }))), ['error:unknown-component@/body/contents/0']);
+  assert.deepEqual(codes(validate(body({ type: 'carousel' }))), ['error:unknown-component@/body/contents/0']);
+  assert.deepEqual(codes(validate({ type: 'bubble' })), ['error:missing-property@']);
+  assert.deepEqual(codes(validate({ type: 'bubble', hero: { type: 'text', text: 'a' } })), ['error:invalid-type@/hero']);
+});
+
+test('a baseline box holds only icons, texts, fillers and spacers', () => {
+  const baseline = (child: unknown) => body({ type: 'box', layout: 'baseline', contents: [child] });
+  for (const child of [{ type: 'image', url: 'https://example.com/a.png' }, { type: 'separator' }, { type: 'box', layout: 'vertical', contents: [] }]) {
+    assert.deepEqual(codes(validate(baseline(child))), ['error:misplaced-component@/body/contents/0/contents/0'], JSON.stringify(child));
+  }
+  assert.deepEqual(validate(baseline({ type: 'text', text: 'a' })), []);
+});
+
+test('carousel limits', () => {
+  const bubble = (size?: string) => ({ ...body({ type: 'text', text: 'a' }), ...(size ? { size } : {}) });
+  assert.deepEqual(validate({ type: 'carousel', contents: Array.from({ length: 12 }, () => bubble()) }), []);
+  assert.deepEqual(codes(validate({ type: 'carousel', contents: Array.from({ length: 13 }, () => bubble()) })), ['error:invalid-value@/contents']);
+  assert.deepEqual(codes(validate({ type: 'carousel', contents: [bubble('kilo'), bubble()] })), ['error:invalid-value@/contents']);
+  assert.deepEqual(validate({ type: 'carousel', contents: [bubble('mega'), bubble()] }), []);
+});
+
+test('video: only as a hero, of a kilo, mega or giga bubble, and not in a carousel', () => {
+  const video = { type: 'video', url: 'https://example.com/a.mp4', previewUrl: 'https://example.com/a.png', altContent: { type: 'image', url: 'https://example.com/a.png' } };
+  const errors = (input: unknown) => codes(validate(input).filter((issue) => issue.severity === 'error'));
+  assert.deepEqual(errors({ type: 'bubble', hero: video }), []);
+  assert.deepEqual(errors({ type: 'bubble', size: 'nano', hero: video }), ['error:misplaced-component@/hero']);
+  assert.deepEqual(errors({ type: 'carousel', contents: [{ type: 'bubble', hero: video }] }), ['error:misplaced-component@/contents/0/hero']);
+  assert.deepEqual(errors(body(video)), ['error:misplaced-component@/body/contents/0']);
 });
 
 test('boxes nest at most 20 levels deep', () => {

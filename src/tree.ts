@@ -47,6 +47,8 @@ interface Parent {
   spacing?: string;
   /** Whether that spacing was given as a keyword (`md`) rather than in px. */
   spacingKeyword?: boolean;
+  /** Type of the sibling just before this component. */
+  previous?: unknown;
   index: number;
   /** Default padding a block gives its root box. */
   padding?: Sides;
@@ -104,8 +106,10 @@ function applyCommon(v: VNode, node: Json, parent: Parent, ctx: Ctx, opts: { fle
   // Space before this component: its own margin, else the parent's spacing.
   if (!absolute) {
     const own = node.margin === undefined ? undefined : spacingValue(node.margin, profile);
-    // Keyword spacing skips fillers; px spacing does not. Both as the Simulator does it.
-    const skip = parent.index === 0 || (node.type === 'filler' && parent.spacingKeyword === true);
+    // Keyword spacing skips fillers, spacers and whatever follows a spacer; px
+    // spacing does not. Both as the Simulator's stylesheet has it.
+    const gapless = node.type === 'filler' || node.type === 'spacer' || parent.previous === 'spacer';
+    const skip = parent.index === 0 || (gapless && parent.spacingKeyword === true);
     const inherited = skip ? undefined : parent.spacing;
     const margin = own ?? (node.margin === undefined ? inherited : undefined);
     if (margin !== undefined) v.style.set(vertical ? 'margin-block-start' : 'margin-inline-start', margin);
@@ -220,7 +224,8 @@ function box(node: Json, parent: Parent, path: string, ctx: Ctx): VNode {
   const childCtx: Ctx = absolute && !ctx.inAbsolute ? { ...ctx, inAbsolute: true } : ctx;
   const contents = Array.isArray(node.contents) ? node.contents : [];
   contents.forEach((child, index) => {
-    const childParent: Parent = { layout, block: false, spacing, spacingKeyword: spacingKeyword !== undefined, index };
+    const previous = index > 0 && isObject(contents[index - 1]) ? (contents[index - 1] as Json).type : undefined;
+    const childParent: Parent = { layout, block: false, spacing, spacingKeyword: spacingKeyword !== undefined, index, previous };
     const rendered = component(child, childParent, `${path}/contents/${index}`, childCtx);
     if (rendered) v.children.push(rendered);
   });
@@ -387,6 +392,20 @@ function filler(node: Json, parent: Parent, ctx: Ctx): VNode {
   return v;
 }
 
+/**
+ * A fixed gap. LINE no longer documents this component but still accepts it;
+ * the sizes are the spacing keywords, `md` when none is given.
+ */
+function spacer(node: Json, parent: Parent, ctx: Ctx): VNode {
+  const v = h('div', ['c', 'spacer']);
+  applyCommon(v, { type: 'spacer' }, parent, ctx, { flex: 'none' });
+  const size = px(lookup(ctx.profile.spacing, node.size) ?? ctx.profile.spacing.md);
+  const vertical = parent.layout === 'vertical';
+  v.style.set('width', vertical ? '1px' : size);
+  v.style.set('height', vertical ? size : '1px');
+  return v;
+}
+
 function component(node: unknown, parent: Parent, path: string, ctx: Ctx): VNode | undefined {
   if (!isObject(node)) return undefined;
   let v: VNode | undefined;
@@ -411,6 +430,9 @@ function component(node: unknown, parent: Parent, path: string, ctx: Ctx): VNode
       break;
     case 'filler':
       v = filler(node, parent, ctx);
+      break;
+    case 'spacer':
+      v = spacer(node, parent, ctx);
       break;
     case 'video':
       // No playback in a preview: the alternative content stands in for the

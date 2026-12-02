@@ -119,6 +119,18 @@ test('buttons show their label and never carry a link', () => {
   assert.doesNotMatch(html, /href|example\.com/);
 });
 
+test('a spacer is a fixed gap along its parent, md by default, and stops keyword spacing around it', () => {
+  const html = renderToString({
+    type: 'bubble',
+    body: { type: 'box', layout: 'vertical', spacing: 'xl', contents: [{ type: 'text', text: 'a' }, { type: 'spacer', size: 'lg' }, { type: 'text', text: 'b' }, { type: 'text', text: 'c' }] },
+  });
+  assert.equal(declarations(html, /<div class="c spacer[^"]*"/), 'flex:none!important;width:1px!important;height:12px!important;');
+  assert.match(html, /<div class="c text"><p>b<\/p>/, 'no spacing right after a spacer');
+  assert.equal(declarations(html, /<div class="c text[^"]*"><p>c/), 'margin-block-start:16px!important;');
+  const row = renderToString({ type: 'bubble', body: { type: 'box', layout: 'horizontal', contents: [{ type: 'spacer' }] } });
+  assert.equal(declarations(row, /<div class="c spacer[^"]*"/), 'flex:none!important;width:8px!important;height:1px!important;');
+});
+
 test('annotate marks every component with its JSON Pointer', () => {
   const html = renderToString(bubble({ type: 'text', text: 'a' }, { type: 'separator' }), { annotate: true });
   for (const path of ['', '/body', '/body/contents/0', '/body/contents/1']) assert.ok(html.includes(`data-path="${path}"`), path);

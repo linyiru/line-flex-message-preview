@@ -15,6 +15,7 @@ Change a value in `src/profile.ts` only together with its entry here.
 | **S1** | The stylesheet of LINE's Flex Message Simulator, read from LINE's public CDN: `https://static.line-scdn.net/line_flexible_msg/188b38e2f32/css/sp/main.css`, sha256 `00b1b8339093ff10be4e09d25d980f87e4e1efb9e3ccdcd8eb2eaaee9d46ccab`, 17 569 bytes | read 2026-12-02 | first-hand |
 | **S2** | Layout comparison in Chrome 158 (macOS) between this package's `simulator` profile and a reconstruction of the Simulator: the HTML produced by [lis186/line-flex-message-skill](https://github.com/lis186/line-flex-message-skill) at `db1df486` (MIT; its authors verified it against the Simulator's output for 292 single-property probes on 2026-10-24) styled by S1. `pnpm test:parity`: 311 cases, 3 488 boxes and as many computed styles, all within 0.02 px | 2026-12-02 | first-hand comparison, third-party reconstruction |
 | **S3** | iPhone measurements published by lis186/line-flex-message-skill (`references/device-ios.md`, `tests/device/ios-expected.json` at `db1df486`): a calibration carousel pushed to LINE for iOS on an iPhone with a 1290×2796 screen (430 pt wide, 3x), dark mode, default iOS and LINE text sizes, measured from screenshots against a 200 px ruler. iOS and LINE app versions are not stated | 2026-10-24 | **third-party, not yet repeated by this project** |
+| **S5** | LINE's own verdict on 172 single-rule messages, through its `validate/push` endpoint, which delivers nothing. Cases in `tests/line-cases.ts`, answers in `spec/line-verdicts.json`: 76 accepted, 96 rejected, each with LINE's reason | 2026-12-02 | first-hand |
 | **S4** | LINE's answers recorded by the same project for its 292 probes (`tests/data/probe-results.json`): 289 accepted, 3 rejected with `unknown field` | 2026-10-24 | third-party |
 
 Nothing from S1 is copied into this repository: the numbers were read from it,
@@ -76,7 +77,31 @@ Everything above, except:
 depends on Apple's system font for line breaks, so it is only meaningful on
 macOS.
 
+## What LINE accepts (source S5)
+
+`validate()` is held to all 172 recorded verdicts by
+`tests/line-verdicts.test.ts`. Rules found this way that neither LINE's
+documentation pages nor its OpenAPI document state:
+
+- A bubble needs at least one block. A carousel holds 1 to 12 bubbles, all of
+  the same size (an absent size counts as mega).
+- A baseline box may hold only icon, text, filler and spacer.
+- A video may only be the hero of a kilo, mega or giga bubble that is not in a
+  carousel; its `altContent` must be a box or an image.
+- The action of a button needs a non-empty `label`; actions elsewhere do not.
+- A span needs non-empty `text`.
+- A gradient angle must be at least `0deg` and less than `360deg`.
+- Margins, spacing, paddings and `lineSpacing` may not be negative; offsets may.
+- Unknown properties are rejected (`unknown field`).
+- The `spacer` component, gone from the documentation and the OpenAPI
+  document, is still accepted, with `size` xs…xxl and nothing else.
+
 ## Not measured yet
+
+- **`spacer` on screen.** It is drawn from the rules for it in S1 (a fixed gap
+  of the spacing keyword's size, `md` by default, which also suppresses keyword
+  spacing after it). The reconstruction in S2 does not cover it, so this has
+  not been compared with anything.
 
 - **Our own iPhone calibration.** S3 is one device, one day, by someone else,
   and it does not state the iOS or LINE version. It has to be repeated, and the

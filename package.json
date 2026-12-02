@@ -43,7 +43,8 @@
     "test:line": "node scripts/validate-with-line.ts tests/fixtures/*.json",
     "spec:check": "node scripts/spec-snapshot.ts --check",
     "spec:update": "node scripts/spec-snapshot.ts --update",
-    "demo": "node scripts/serve.ts"
+    "demo": "node scripts/serve.ts",
+    "line:record": "node scripts/line-verdicts.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

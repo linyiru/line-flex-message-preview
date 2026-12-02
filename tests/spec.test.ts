@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { iosProfile, validate } from '../src/index.ts';
-import { BLOCK_STYLE_PROPERTIES, BUBBLE_PROPERTIES, COMPONENT_RULES } from '../src/validate.ts';
+import { BLOCK_STYLE_PROPERTIES, BUBBLE_PROPERTIES, COMPONENT_RULES, UNDOCUMENTED_COMPONENTS } from '../src/validate.ts';
 import { extract, type SchemaDigest } from '../scripts/spec-snapshot.ts';
 
 const snapshot = JSON.parse(await readFile(new URL('../spec/flex-schemas.json', import.meta.url), 'utf8')) as {
@@ -20,8 +20,9 @@ const schema = (name: string): SchemaDigest => {
 };
 const sorted = (values: Iterable<string>) => [...values].sort();
 
-test('every component type upstream maps to rules here, and the other way round', () => {
-  assert.deepEqual(sorted(Object.keys(schema('FlexComponent').mapping ?? {})), sorted(Object.keys(COMPONENT_RULES)));
+test('every component type upstream maps to rules here; the only extras are the undocumented ones LINE still accepts', () => {
+  const upstream = Object.keys(schema('FlexComponent').mapping ?? {});
+  assert.deepEqual(sorted([...upstream, ...UNDOCUMENTED_COMPONENTS]), sorted(Object.keys(COMPONENT_RULES)));
 });
 
 test('every component has exactly the properties upstream lists', () => {

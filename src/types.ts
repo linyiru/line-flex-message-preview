@@ -72,7 +72,8 @@ export type FlexComponent =
   | FlexText
   | FlexSpan
   | FlexSeparator
-  | FlexFiller;
+  | FlexFiller
+  | FlexSpacer;
 
 interface Positioned {
   position?: 'relative' | 'absolute';
@@ -203,4 +204,10 @@ export interface FlexSeparator {
 export interface FlexFiller {
   type: 'filler';
   flex?: number;
+}
+
+/** Deprecated, and absent from LINE's OpenAPI document, but still accepted by LINE. */
+export interface FlexSpacer {
+  type: 'spacer';
+  size?: Exclude<Keyword, 'none'>;
 }

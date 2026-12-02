@@ -167,7 +167,17 @@ export const COMPONENT_RULES: Readonly<Record<string, Readonly<Record<string, Ru
   span: { type: string, text: string, ...textStyle },
   separator: { type: string, margin: length(KEYWORDS), color },
   filler: { type: string, flex: integer },
+  // Gone from LINE's documentation and OpenAPI document, but still accepted.
+  spacer: { type: string, size: enumOf('xs', 'sm', 'md', 'lg', 'xl', 'xxl') },
 };
+
+/** Component types LINE accepts that its OpenAPI document does not list. */
+export const UNDOCUMENTED_COMPONENTS: readonly string[] = ['spacer'];
+
+/** What a baseline box may contain; LINE rejects anything else as "invalid box content type". */
+const BASELINE_CONTENTS: readonly string[] = ['icon', 'text', 'filler', 'spacer'];
+/** LINE allows at most this many bubbles in a carousel. */
+const MAX_CAROUSEL_BUBBLES = 12;
 
 export const BUBBLE_PROPERTIES = ['type', 'size', 'direction', 'header', 'hero', 'body', 'footer', 'styles', 'action'] as const;
 export const BLOCK_STYLE_PROPERTIES = ['backgroundColor', 'separator', 'separatorColor'] as const;
@@ -254,7 +264,10 @@ class Validator {
       this.add('error', 'invalid-value', path, 'background must be an object of type linearGradient.');
       return;
     }
-    if (parseAngle(value.angle) === undefined) this.add('error', 'invalid-value', pointer(path, 'angle'), 'angle must look like "90deg".');
+    const angle = parseAngle(value.angle);
+    if (angle === undefined || angle < 0 || angle >= 360) {
+      this.add('error', 'invalid-value', pointer(path, 'angle'), 'angle must be from "0deg" up to, but not including, "360deg".');
+    }
     for (const key of ['startColor', 'endColor']) {
       if (!parseColor(value[key])) this.add('error', 'invalid-value', pointer(path, key), `${key} must be a #RRGGBB or #RRGGBBAA colour.`);
     }
@@ -284,9 +297,14 @@ class Validator {
       this.add('error', 'misplaced-component', path, 'An icon can only be used in a baseline box.');
     }
     if (type === 'video' && !where.hero) {
-      this.add('warning', 'misplaced-component', path, 'A video is expected only as the hero of a bubble.');
+      this.add('error', 'misplaced-component', path, 'A video can only be the hero of a bubble.');
     }
-    if (type === 'filler') this.add('warning', 'deprecated', path, 'Filler is deprecated; use padding, margin or justifyContent instead.');
+    if (where.parentLayout === 'baseline' && !BASELINE_CONTENTS.includes(type)) {
+      this.add('error', 'misplaced-component', path, `A baseline box can only hold ${BASELINE_CONTENTS.slice(0, 3).join(', ')}; got ${type}.`);
+    }
+    if (type === 'filler' || type === 'spacer') {
+      this.add('warning', 'deprecated', path, `${type} is deprecated; use padding, margin or justifyContent instead.`);
+    }
 
     for (const [key, value] of Object.entries(node)) {
       const rule = Object.hasOwn(rules, key) ? rules[key] : undefined;
@@ -336,6 +354,13 @@ class Validator {
       }
       case 'button':
         require('action');
+        if (isObject(node.action) && (typeof node.action.label !== 'string' || node.action.label === '')) {
+          this.add('error', 'missing-property', pointer(path, 'action'), 'The action of a button requires a label.');
+        }
+        return;
+      case 'span':
+        if (node.text === undefined) this.add('error', 'missing-property', path, 'span requires text.');
+        else if (node.text === '') this.add('error', 'invalid-value', pointer(path, 'text'), 'text must not be empty.');
         return;
       case 'image':
       case 'icon':
@@ -354,7 +379,7 @@ class Validator {
     }
   }
 
-  bubble(node: unknown, path: string): void {
+  bubble(node: unknown, path: string, inCarousel = false): void {
     if (!isObject(node) || node.type !== 'bubble') {
       this.add('error', 'invalid-type', path, 'Expected an object of type bubble.');
       return;
@@ -368,6 +393,9 @@ class Validator {
     if (node.direction !== undefined) this.value(enumOf('ltr', 'rtl'), node.direction, pointer(path, 'direction'), 'direction');
     if (node.action !== undefined) this.action(node.action, pointer(path, 'action'));
 
+    if (BLOCKS.every((name) => node[name] === undefined)) {
+      this.add('error', 'missing-property', path, 'A bubble requires at least one of header, hero, body and footer.');
+    }
     for (const name of BLOCKS) {
       const block = node[name];
       if (block === undefined) continue;
@@ -376,8 +404,16 @@ class Validator {
         this.add('error', 'invalid-type', blockPath, `${name} must be a box.`);
         continue;
       }
-      if (name === 'hero' && isObject(block) && !['box', 'image', 'video'].includes(String(block.type))) {
-        this.add('warning', 'misplaced-component', blockPath, 'hero is expected to be a box, an image or a video.');
+      if (name === 'hero' && (!isObject(block) || !['box', 'image', 'video'].includes(String(block.type)))) {
+        this.add('error', 'invalid-type', blockPath, 'hero must be a box, an image or a video.');
+        continue;
+      }
+      if (name === 'hero' && isObject(block) && block.type === 'video') {
+        // Both are LINE's rules, learnt from its validate endpoint.
+        if (inCarousel) this.add('error', 'misplaced-component', blockPath, 'A video cannot be used in a carousel.');
+        if (!['kilo', 'mega', 'giga'].includes(String(node.size ?? 'mega'))) {
+          this.add('error', 'misplaced-component', blockPath, 'A video needs a bubble of size kilo, mega or giga.');
+        }
       }
       this.component(block, blockPath, { hero: name === 'hero', depth: 0 });
     }
@@ -424,7 +460,13 @@ class Validator {
         this.add('error', 'missing-property', path, 'carousel requires contents, a non-empty array of bubbles.');
         return;
       }
-      node.contents.forEach((item, i) => this.bubble(item, pointer(pointer(path, 'contents'), i)));
+      const contentsPath = pointer(path, 'contents');
+      if (node.contents.length > MAX_CAROUSEL_BUBBLES) {
+        this.add('error', 'invalid-value', contentsPath, `A carousel can hold at most ${MAX_CAROUSEL_BUBBLES} bubbles; got ${node.contents.length}.`);
+      }
+      const sizes = new Set(node.contents.map((item) => (isObject(item) ? (item.size ?? 'mega') : undefined)));
+      if (sizes.size > 1) this.add('error', 'invalid-value', contentsPath, 'The bubbles of a carousel must all have the same size.');
+      node.contents.forEach((item, i) => this.bubble(item, pointer(contentsPath, i), true));
     } else {
       this.add('error', 'invalid-type', path, `Expected type bubble or carousel; got ${describe(node.type)}.`);
     }

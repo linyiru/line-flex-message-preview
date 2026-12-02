@@ -1,0 +1,1377 @@
+{
+  "endpoint": "https://api.line.me/v2/bot/message/validate/push",
+  "verdicts": {
+    "bubble with no blocks": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "At least one block must be specified",
+          "property": "/"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "bubble unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/colour"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "bubble size unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "bubble direction unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/direction"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "styles unknown block": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/styles/side"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "block style unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/styles/body/colour"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "block style bad colour": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/styles/body/backgroundColor"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "styles for an absent block": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "header is a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be a box",
+          "property": "/header"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "hero is a box": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "hero is a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be a box, image or video",
+          "property": "/hero"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "hero is a button": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be a box, image or video",
+          "property": "/hero"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "carousel empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty array",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "carousel 12 bubbles": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "carousel 13 bubbles": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be more than 12 items",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "carousel mixed bubble sizes": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "not allowed to mix different bubble size in a carousel",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "carousel in carousel": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be an array of bubble",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "boxes nested 10 deep": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "boxes nested 20 deep": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "boxes nested 21 deep": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Too many nested boxes in flex message. The maximum consecutive box depth is 20.",
+          "property": "/"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "unknown component spacer": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box empty contents": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "body empty contents": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box without layout": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/layout"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box without contents": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box layout unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/layout"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box gravity": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/gravity"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "icon in vertical box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "icon in horizontal box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "icon in baseline box": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image in baseline box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box in baseline box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "button in baseline box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "separator in baseline box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "filler in baseline box": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "span in a box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/type"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text in text contents": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/contents/0/type"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video in body": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/body"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video as hero of mega": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "filler": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "filler with flex": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text without text or contents": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`text` or `contents` must be specified",
+          "property": "/body/contents/0"
+        },
+        {
+          "message": "invalid text content",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text with spans only": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text with text and spans": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text with empty contents": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text empty with empty contents": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid text content",
+          "property": "/body/contents/0"
+        },
+        {
+          "message": "`text` or `contents` must be specified",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "span empty text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/contents/0/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "span without text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/contents/0/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "span unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/contents/0/margin"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/colour"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text size px decimal": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text size without unit": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text size percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/0/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text size 0px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text size full": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text colour name": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/color"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text colour 3 digits": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/color"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text colour 8 digits": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text colour lower case": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text weight unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/weight"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text align unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/align"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text gravity": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text wrap as string": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/wrap"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text maxLines 0": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text maxLines negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be greater than or equal to 0",
+          "property": "/body/contents/0/maxLines"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text maxLines as string": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/maxLines"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text lineSpacing px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text lineSpacing keyword": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/lineSpacing"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text lineSpacing percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/0/lineSpacing"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text lineSpacing negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "lower limit exceeded",
+          "property": "/body/contents/0/lineSpacing"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text adjustMode and scaling": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text adjustMode unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/adjustMode"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text flex 0": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text flex 12": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text flex negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be greater than or equal to 0",
+          "property": "/body/contents/0/flex"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text flex fraction": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/flex"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "margin px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "margin negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "lower limit exceeded",
+          "property": "/body/contents/1/margin"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "margin percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/1/margin"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "margin without unit": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/1/margin"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacing px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "spacing percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/0/spacing"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "padding percent": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "padding negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "lower limit exceeded",
+          "property": "/body/contents/0/paddingAll"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "padding px decimal": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "offset negative px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "offset percent": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "offset garbage": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/offsetTop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "position unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/position"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box width percent": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box width keyword": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/width"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box height percent": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box maxWidth px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box borderWidth px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box borderWidth keyword": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box borderWidth unknown keyword": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/borderWidth"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box cornerRadius px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box cornerRadius percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/0/cornerRadius"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box justifyContent unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/justifyContent"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box alignItems unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/alignItems"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "gradient with centre": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "gradient centre colour only": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "gradient angle without unit": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/background/angle"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient angle 360deg": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/background/angle"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient angle negative": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/background/angle"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient without endColor": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/background/endColor"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient centre position px": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid unit",
+          "property": "/body/contents/0/background/centerPosition"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "background unknown type": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/background/type"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image without url": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/url"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image http url": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/url"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image size percent": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image size full": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image size px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image size garbage": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image aspectRatio 1:3": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image aspectRatio 1:4": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "aspect ratio must be in the range (0 < (h/w) <= 3)",
+          "property": "/body/contents/0/aspectRatio"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image aspectRatio decimal": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image aspectRatio slash": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/aspectRatio"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image aspectMode unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/aspectMode"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image animated": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "icon size px": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "icon size full": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/contents/0/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "icon flex": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/contents/0/flex"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "icon aspectRatio": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "button without action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action"
+        },
+        {
+          "message": "`label` must be specified",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "button without label": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must be specified",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "button height lg": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/height"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "button style unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/style"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "button colour on link": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "button adjustMode and scaling": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "separator with colour and margin": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "separator unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/1/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text action": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box action": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "bubble action": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action without type": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown action type",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "carousel default and explicit mega": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "carousel default and kilo": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "not allowed to mix different bubble size in a carousel",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer with size": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "spacer size none": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/1/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer size xxs": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/1/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer size px": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/1/size"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/1/flex"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer with margin": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/1/margin"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer in baseline box": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "spacer as only content": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "hero is an image": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video as hero of nano": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "embedding videos is allowed only for kilo, mega, giga bubble",
+          "property": "/"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video as hero of kilo": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video in a carousel": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "embedding videos in messages is not allowed",
+          "property": "/contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video altContent is a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be a box or image",
+          "property": "/hero/altContent"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video without altContent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/hero/altContent"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video in a box in hero": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid box content type",
+          "property": "/hero"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "gradient angle 0deg": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "gradient angle decimal": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "gradient angle 359.9deg": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text action without label": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image action without label": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "button with empty label": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/label"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "text in baseline box with wrap": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "separator in horizontal box": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image url with query and fragment": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image url 2001 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 2000",
+          "property": "/body/contents/0/url"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image url 2000 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text offset keyword": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box padding keyword none": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "text size 3xl": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "image size 5xl": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "box flex 0 with width": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "styles separator colour": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    }
+  }
+}

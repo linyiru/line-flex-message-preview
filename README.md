@@ -119,8 +119,11 @@ validate(message);
 - **`warning`**: LINE accepts it, but the preview will not match the phone
   (`not-rendered`), or the component is deprecated.
 
-This is a fast offline check, not LINE's verdict. For that, LINE has an
-endpoint that validates without delivering anything:
+It is held to LINE's own answers: `spec/line-verdicts.json` records what LINE
+said about 172 single-rule messages (`tests/line-cases.ts`), and the test suite
+requires `validate()` to agree with every one of them. It is still a fast
+offline check rather than LINE's verdict on *your* message. For that, LINE has
+an endpoint that validates without delivering anything:
 
 ```sh
 node scripts/validate-with-line.ts --env-file .env tests/fixtures/*.json
@@ -163,7 +166,9 @@ not been measured yet, is in [docs/measurements.md](docs/measurements.md).
 ### What is not done
 
 - **Our own device calibration.** The iPhone measurements behind the `ios`
-  profile are third-party so far. Android has not been measured at all.
+  profile are third-party so far; the messages and procedure for repeating
+  them are in [calibration/](calibration/README.md). Android has not been
+  measured at all.
 - **`adjustMode: shrink-to-fit`, `scaling`, animated images.** Accepted by
   `validate()` with a `not-rendered` warning, drawn as if absent.
 - **Video.** The `altContent` is shown in its place.
@@ -197,6 +202,9 @@ A message is treated as untrusted input.
   `pnpm spec:check` fails when upstream has changed; after `pnpm spec:update`,
   `tests/spec.test.ts` fails until `validate()` knows every new property and
   the profile has a value for every new keyword.
+- **Acceptance.** `node scripts/line-verdicts.ts --env-file .env` asks LINE again about
+  every case in `tests/line-cases.ts` and rewrites `spec/line-verdicts.json`;
+  a changed verdict then fails `tests/line-verdicts.test.ts`.
 - **Rendering.** The parity test pins the Simulator's stylesheet by sha256 and
   stops when it changes.
 - A scheduled workflow (`.github/workflows/upstream.yml`) runs both weekly.
@@ -209,7 +217,7 @@ no build step for tests.
 
 ```sh
 pnpm install
-pnpm test           # unit tests: rendering, validation, security, schema
+pnpm test           # unit tests: rendering, validation, security, schema, LINE's recorded verdicts
 pnpm build          # dist/ (ES modules, types, single-file bundle)
 pnpm test:browser   # the element in Chrome: isolation and behaviour
 pnpm test:parity    # layout against the Simulator reconstruction (downloads into .cache/)

@@ -1,0 +1,955 @@
+{
+  "type": "flex",
+  "altText": "Calibration carousel (10 cards)",
+  "contents": {
+    "type": "carousel",
+    "contents": [
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C1 line height xxs-xxl",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "xxs 測試Abc123",
+                  "size": "xxs"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "xs 測試Abc123",
+                  "size": "xs"
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "sm 測試Abc123",
+                  "size": "sm"
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "md 測試Abc123",
+                  "size": "md"
+                }
+              ],
+              "backgroundColor": "#fff3c4"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "lg 測試Abc123",
+                  "size": "lg"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "xl 測試Abc123",
+                  "size": "xl"
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "xxl 測試Abc123",
+                  "size": "xxl"
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C2 line height 3xl-5xl",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "3xl 測Ab",
+                  "size": "3xl"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "4xl 測Ab",
+                  "size": "4xl"
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "5xl 測Ab",
+                  "size": "5xl"
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C3 wrap, maxLines 1 2 3",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊己庚辛壬癸 0123456789 子丑寅卯辰巳午未申酉戌亥",
+                  "wrap": true
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊己庚辛壬癸 0123456789 子丑寅卯辰巳午未申酉戌亥",
+                  "wrap": true,
+                  "maxLines": 1
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊己庚辛壬癸 0123456789 子丑寅卯辰巳午未申酉戌亥",
+                  "wrap": true,
+                  "maxLines": 2
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊己庚辛壬癸 0123456789 子丑寅卯辰巳午未申酉戌亥",
+                  "wrap": true,
+                  "maxLines": 3
+                }
+              ],
+              "backgroundColor": "#fff3c4"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C4 wrap xs sm lg xl",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "xs"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "sm"
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "lg"
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "xl"
+                }
+              ],
+              "backgroundColor": "#fff3c4"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C5 lineSpacing 0 6 12 20",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "sm"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "sm",
+                  "lineSpacing": "6px"
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "sm",
+                  "lineSpacing": "12px"
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊",
+                  "wrap": true,
+                  "size": "sm",
+                  "lineSpacing": "20px"
+                }
+              ],
+              "backgroundColor": "#fff3c4"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C6 margin none xs sm md lg xl xxl 10px",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#ffd6d6",
+                  "margin": "none"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6ffd6",
+                  "margin": "xs"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6e4ff",
+                  "margin": "sm"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#fff3c4",
+                  "margin": "md"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#ffd6d6",
+                  "margin": "lg"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6ffd6",
+                  "margin": "xl"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6e4ff",
+                  "margin": "xxl"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#fff3c4",
+                  "margin": "10px"
+                }
+              ]
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C7 spacing xs md xl",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#ffd6d6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6ffd6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6e4ff"
+                }
+              ],
+              "spacing": "xs"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#ffd6d6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6ffd6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6e4ff"
+                }
+              ],
+              "spacing": "md"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#ffd6d6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6ffd6"
+                },
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#d6e4ff"
+                }
+              ],
+              "spacing": "xl"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C8 button md sm",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "button",
+                  "style": "link",
+                  "action": {
+                    "type": "postback",
+                    "label": "Button md",
+                    "data": "calibration"
+                  }
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "button",
+                  "style": "link",
+                  "height": "sm",
+                  "action": {
+                    "type": "postback",
+                    "label": "Button sm",
+                    "data": "calibration"
+                  }
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C9 newlines, spans",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "no wrap line 1\nline 2"
+                }
+              ],
+              "backgroundColor": "#ffd6d6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "行尾換行測試\n第二行\n",
+                  "wrap": true
+                }
+              ],
+              "backgroundColor": "#d6ffd6"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "contents": [
+                    {
+                      "type": "span",
+                      "text": "xs ",
+                      "size": "xs"
+                    },
+                    {
+                      "type": "span",
+                      "text": "xxl",
+                      "size": "xxl"
+                    },
+                    {
+                      "type": "span",
+                      "text": " md"
+                    }
+                  ]
+                }
+              ],
+              "backgroundColor": "#d6e4ff"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "size": "xxl",
+                  "contents": [
+                    {
+                      "type": "span",
+                      "text": "xxl "
+                    },
+                    {
+                      "type": "span",
+                      "text": "xs",
+                      "size": "xs"
+                    }
+                  ]
+                }
+              ],
+              "backgroundColor": "#fff3c4"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "C10 padding xs md xxl 10%",
+              "color": "#ffffff",
+              "size": "xs",
+              "weight": "bold"
+            }
+          ],
+          "backgroundColor": "#333333",
+          "paddingAll": "md"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [],
+              "width": "200px",
+              "height": "20px",
+              "backgroundColor": "#ff0000"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#333333"
+                }
+              ],
+              "backgroundColor": "#ffd6d6",
+              "paddingAll": "xs"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#333333"
+                }
+              ],
+              "backgroundColor": "#d6ffd6",
+              "paddingAll": "md"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#333333"
+                }
+              ],
+              "backgroundColor": "#d6e4ff",
+              "paddingAll": "xxl"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "vertical",
+                  "contents": [],
+                  "height": "10px",
+                  "backgroundColor": "#333333"
+                }
+              ],
+              "backgroundColor": "#fff3c4",
+              "paddingAll": "10%"
+            }
+          ],
+          "spacing": "md",
+          "paddingAll": "lg"
+        }
+      }
+    ]
+  }
+}
