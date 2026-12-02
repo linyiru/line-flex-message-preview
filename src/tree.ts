@@ -106,9 +106,10 @@ function applyCommon(v: VNode, node: Json, parent: Parent, ctx: Ctx, opts: { fle
   // Space before this component: its own margin, else the parent's spacing.
   if (!absolute) {
     const own = node.margin === undefined ? undefined : spacingValue(node.margin, profile);
-    // Keyword spacing skips fillers, spacers and whatever follows a spacer; px
-    // spacing does not. Both as the Simulator's stylesheet has it.
-    const gapless = node.type === 'filler' || node.type === 'spacer' || parent.previous === 'spacer';
+    // Keyword spacing skips fillers and spacers; px spacing does not. Both as
+    // the Simulator's stylesheet has it. The Simulator also skips whatever
+    // follows a spacer, which a phone does not.
+    const gapless = node.type === 'filler' || node.type === 'spacer' || (parent.previous === 'spacer' && !profile.spacingAfterSpacer);
     const skip = parent.index === 0 || (gapless && parent.spacingKeyword === true);
     const inherited = skip ? undefined : parent.spacing;
     const margin = own ?? (node.margin === undefined ? inherited : undefined);
@@ -264,7 +265,10 @@ function span(node: unknown, profile: Profile): VNode | undefined {
 
 function text(node: Json, parent: Parent, path: string, ctx: Ctx): VNode {
   const { profile } = ctx;
-  const wrap = node.wrap === true;
+  // One line at most and no line break in it: a phone cuts it off like text
+  // that does not wrap, in the middle of a word if need be.
+  const oneLine = profile.maxLines && node.maxLines === 1 && !(typeof node.text === 'string' && node.text.includes('\n'));
+  const wrap = node.wrap === true && !oneLine;
   const v = h('div', ['c', 'text']);
   if (wrap) v.classes.push('wrap');
   applyCommon(v, node, parent, ctx);
@@ -300,8 +304,14 @@ function text(node: Json, parent: Parent, path: string, ctx: Ctx): VNode {
 
   const lines = (typeof node.text === 'string' ? node.text : '').split('\n');
   if (!wrap) {
-    // Unwrapped: each line is cut off on its own.
-    for (const line of lines) v.children.push(h('p', [], line === '' ? [] : [line]));
+    if (profile.unwrappedLineBreaks) {
+      // Each line is cut off on its own.
+      for (const line of lines) v.children.push(h('p', [], line === '' ? [] : [line]));
+    } else {
+      // One line whatever the text holds: a line break shows as a space.
+      const line = lines.join(' ');
+      v.children.push(h('p', [], line === '' ? [] : [line]));
+    }
     return v;
   }
   // Wrapped: one paragraph, so that maxLines counts across explicit line breaks.
@@ -502,7 +512,9 @@ function carousel(node: Json, ctx: Ctx): VNode {
   contents.forEach((item, index) => {
     if (!isObject(item) || item.type !== 'bubble') return;
     const v = bubble(item, `/contents/${index}`, ctx);
-    v.style.set('width', `${metrics.itemWidthPercent}%`);
+    const share = metrics.itemWidthPercent;
+    const gaps = metrics.itemWidthExcludesGaps ? ((metrics.leadingGap + metrics.trailingGap) * share) / 100 : 0;
+    v.style.set('width', gaps > 0 ? `calc(${share}% - ${px(Math.round(gaps * 100) / 100)})` : `${share}%`);
     v.style.set('margin-inline-start', px(track.children.length === 0 ? metrics.leadingGap : metrics.gap));
     track.children.push(v);
   });

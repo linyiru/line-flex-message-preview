@@ -87,33 +87,14 @@ function build(profile: Profile): string {
 .box.v > .filler { flex: 1 0 0px; }
 .filler, .spacer { position: static; }
 
-/* A hairline that takes no space of its own. */
-.sep { flex: none; position: relative; width: 100%; color: ${profile.separatorColor}; }
-.sep::before {
-  content: "";
-  display: block;
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: 0;
-  width: 100%;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleY(0.5);
-  transform-origin: 0 0;
-}
-.sep:last-child::before { margin-top: -1px; transform-origin: 0 100%; }
-.box.h > .sep { width: auto; align-self: stretch; overflow: visible; }
-.box.h > .sep::before { width: 1px; height: 100%; transform: scaleX(0.5); transform-origin: 0 0; }
-.box.h > .sep:last-child::before { margin-top: 0; margin-inline-start: -1px; transform-origin: 100% 0; }
-[dir="rtl"] .box.h > .sep::before { transform-origin: 100% 0; }
-[dir="rtl"] .box.h > .sep:last-child::before { transform-origin: 0 0; }
+${separator(profile)}
 
 .text p, .span { line-height: ${lineHeight}; }
 .text p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .text p:empty::before { content: "\\200b"; }
 .text.wrap p { white-space: normal; overflow-wrap: break-word; word-wrap: break-word; text-overflow: clip; }
 .text p.clamp { display: -webkit-box; -webkit-box-orient: vertical; }
-.span { font-style: inherit; font-weight: inherit; text-decoration: inherit; }
+.span { font-style: inherit; font-weight: inherit; text-decoration: inherit; }${profile.textBoxExtra > 0 ? `\n.text { padding-bottom: ${profile.textBoxExtra}px; }` : ''}
 
 .btn {
   display: flex;
@@ -156,4 +137,50 @@ function build(profile: Profile): string {
   font-size: 13px;
 }
 `.trim();
+}
+
+function separator(profile: Profile): string {
+  const thickness = profile.separatorThickness;
+  if (thickness > 0) {
+    // A line with a thickness of its own. It is drawn as a scaled 1px line
+    // because a box thinner than a screen pixel may not be painted at all.
+    return `
+.sep { flex: none; position: relative; width: 100%; height: ${thickness}px; color: ${profile.separatorColor}; }
+.sep::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleY(${thickness});
+  transform-origin: 0 0;
+}
+.box.h > .sep { width: ${thickness}px; height: auto; align-self: stretch; overflow: visible; }
+.box.h > .sep::before { width: 1px; height: 100%; transform: scaleX(${thickness}); transform-origin: 0 0; }
+[dir="rtl"] .box.h > .sep::before { transform-origin: 100% 0; }`.trim();
+  }
+  return `
+/* A hairline that takes no space of its own. */
+.sep { flex: none; position: relative; width: 100%; color: ${profile.separatorColor}; }
+.sep::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleY(0.5);
+  transform-origin: 0 0;
+}
+.sep:last-child::before { margin-top: -1px; transform-origin: 0 100%; }
+.box.h > .sep { width: auto; align-self: stretch; overflow: visible; }
+.box.h > .sep::before { width: 1px; height: 100%; transform: scaleX(0.5); transform-origin: 0 0; }
+.box.h > .sep:last-child::before { margin-top: 0; margin-inline-start: -1px; transform-origin: 100% 0; }
+[dir="rtl"] .box.h > .sep::before { transform-origin: 100% 0; }
+[dir="rtl"] .box.h > .sep:last-child::before { transform-origin: 0 0; }`.trim();
 }

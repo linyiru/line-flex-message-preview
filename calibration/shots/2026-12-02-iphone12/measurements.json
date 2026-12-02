@@ -1,0 +1,1857 @@
+{
+  "date": "2026-12-02",
+  "device": {
+    "model": "iPhone 12",
+    "productType": "iPhone13,2",
+    "os": "iOS 26.6.2 (23G90)",
+    "appearance": "dark",
+    "textSize": "Large"
+  },
+  "line": {
+    "version": null
+  },
+  "note": null,
+  "screenWidth": 390,
+  "scale": 3,
+  "bubbles": {
+    "c01": {
+      "altText": "Calibration card C1",
+      "message": "4b3daf1f68353860054ba5fc3d19b7bd8a716e5433b22955e46cb432847fadec",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 282.67
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 13.67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 93.67,
+          "width": 276,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 117.67,
+          "width": 276,
+          "height": 17
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 142.67,
+          "width": 276,
+          "height": 19.33
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 170,
+          "width": 276,
+          "height": 23
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 201,
+          "width": 276,
+          "height": 26.67
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 235.67,
+          "width": 276,
+          "height": 35
+        }
+      ]
+    },
+    "c02": {
+      "altText": "Calibration card C2",
+      "message": "ff13ef24c8cd64c37e76789a9dfbf32326be67c4cbacf184cb5b1a8ff0f2516d",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 288
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 42
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 122,
+          "width": 276,
+          "height": 57.67
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 187.67,
+          "width": 276,
+          "height": 88.33
+        }
+      ]
+    },
+    "c03": {
+      "altText": "Calibration card C3",
+      "message": "26a04a02f271dedc17ef1ae290188469706303f710d26ab8580df97b2ef1c5d6",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 299.67
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 77
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 157,
+          "width": 276,
+          "height": 19.67
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 184.67,
+          "width": 276,
+          "height": 38
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 230.67,
+          "width": 276,
+          "height": 57
+        }
+      ]
+    },
+    "c04": {
+      "altText": "Calibration card C4",
+      "message": "0e80ba30596aaa39787ee2260ee9b30283e8a3fa530e542f2e6f06295a7d4607",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 321
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 31.67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 111.67,
+          "width": 276,
+          "height": 34
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 153.67,
+          "width": 276,
+          "height": 68.33
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 230,
+          "width": 276,
+          "height": 79
+        }
+      ]
+    },
+    "c05": {
+      "altText": "Calibration card C5",
+      "message": "deab3a82cef6714a4a157694f4431b1e52f5a51c03154365536d60048180d84a",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 282
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 34
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 114,
+          "width": 276,
+          "height": 40
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 162,
+          "width": 276,
+          "height": 46
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 216,
+          "width": 276,
+          "height": 54
+        }
+      ]
+    },
+    "c06": {
+      "altText": "Calibration card C6",
+      "message": "e4b4d3c505406eecb06cea6f3acc4444280fb363be2f80713d39b77508f11908",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 236
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 84,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 98,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 116,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 138,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 164,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 194,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 214,
+          "width": 276,
+          "height": 10
+        }
+      ]
+    },
+    "c07": {
+      "altText": "Calibration card C7",
+      "message": "7c7d429badef8f71c77b76566cdaa18246f8ccc848e1925f9ddba94c4faab649",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 242
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 84,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 96,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 114,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 132,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 150,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 168,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 194,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 220,
+          "width": 276,
+          "height": 10
+        }
+      ]
+    },
+    "c08": {
+      "altText": "Calibration card C8",
+      "message": "3c7c85045d204e9b2ed60ebe4564a5bfd5d9144fd8f58d52223e902dde47802a",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 184
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 52
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 132,
+          "width": 276,
+          "height": 40
+        }
+      ]
+    },
+    "c09": {
+      "altText": "Calibration card C9",
+      "message": "b9212587f0e6b7c0433d9a4c32f7c0aa0cf617727d72cf5009bc1499a074e341",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 255
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 19.67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 99.67,
+          "width": 276,
+          "height": 57.33
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 165,
+          "width": 276,
+          "height": 35
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 208,
+          "width": 276,
+          "height": 35
+        }
+      ]
+    },
+    "c10": {
+      "altText": "Calibration card C10",
+      "message": "434de51ba4db1e814b4d0cc43adddd74d7aa047ffdf966e0cdb1e1b535ec9ee1",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 263.33
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 14
+        },
+        {
+          "color": "#333333",
+          "x": 14,
+          "y": 74,
+          "width": 272,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 94,
+          "width": 276,
+          "height": 26
+        },
+        {
+          "color": "#333333",
+          "x": 20,
+          "y": 102,
+          "width": 260,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 128,
+          "width": 276,
+          "height": 50
+        },
+        {
+          "color": "#333333",
+          "x": 32,
+          "y": 148,
+          "width": 236,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 186,
+          "width": 276,
+          "height": 65.33
+        },
+        {
+          "color": "#333333",
+          "x": 39.33,
+          "y": 213.33,
+          "width": 221.33,
+          "height": 10
+        }
+      ]
+    },
+    "s-nano-footer": {
+      "altText": "Calibration bubble nano with footer",
+      "message": "94275e100569a7c1b4156d33af5c2c9a2712758bfa8a03e60f78db178ea89734",
+      "left": 44,
+      "bubble": {
+        "width": 120,
+        "height": 140
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 10,
+          "y": 10,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 10,
+          "y": 50,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 10,
+          "y": 70,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 110,
+          "width": 100,
+          "height": 20
+        }
+      ]
+    },
+    "s-micro-footer": {
+      "altText": "Calibration bubble micro with footer",
+      "message": "a954b8d3d73cb68874b0e373f005be0d7a9833490b72e208f8e77a97d49d385b",
+      "left": 44,
+      "bubble": {
+        "width": 160,
+        "height": 140
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 10,
+          "y": 10,
+          "width": 140,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 10,
+          "y": 50,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 10,
+          "y": 70,
+          "width": 140,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 110,
+          "width": 140,
+          "height": 20
+        }
+      ]
+    },
+    "s-deca-footer": {
+      "altText": "Calibration bubble deca with footer",
+      "message": "902603a0808b93392c463abf1c8ae6b2fdfdad58f265076c40d571754c97e7ae",
+      "left": 44,
+      "bubble": {
+        "width": 220,
+        "height": 152
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 14,
+          "y": 11,
+          "width": 192,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 14,
+          "y": 55,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 14,
+          "y": 75,
+          "width": 192,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 122,
+          "width": 200,
+          "height": 20
+        }
+      ]
+    },
+    "s-hecto-footer": {
+      "altText": "Calibration bubble hecto with footer",
+      "message": "413c88628e4041a0072b20f2f5453960dd361f460c595915465afb6057b7d91e",
+      "left": 44,
+      "bubble": {
+        "width": 241,
+        "height": 152
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 14,
+          "y": 11,
+          "width": 213,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 14,
+          "y": 55,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 14,
+          "y": 75,
+          "width": 213,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 122,
+          "width": 221,
+          "height": 20
+        }
+      ]
+    },
+    "s-kilo-footer": {
+      "altText": "Calibration bubble kilo with footer",
+      "message": "0596cba95218900891ac312e8277bfad8362e4e235943c3c0bed3d1f63a76494",
+      "left": 44,
+      "bubble": {
+        "width": 260,
+        "height": 156
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 13,
+          "y": 13,
+          "width": 234,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 13,
+          "y": 59,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 13,
+          "y": 79,
+          "width": 234,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 126,
+          "width": 240,
+          "height": 20
+        }
+      ]
+    },
+    "s-mega-footer": {
+      "altText": "Calibration bubble mega with footer",
+      "message": "878e7a45c96fe39a764d9ee7dca01a6d247bdfec7978df863717ec4de978fd9e",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 169
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 20,
+          "width": 260,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 20,
+          "y": 79,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 20,
+          "y": 99,
+          "width": 260,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 139,
+          "width": 280,
+          "height": 20
+        }
+      ]
+    },
+    "s-giga-footer": {
+      "altText": "Calibration bubble giga with footer",
+      "message": "06e84ea14d6d4a3fa6db9cf5b37c50ed6fa84f57abcfb8ea572974962e939cb3",
+      "left": 8,
+      "bubble": {
+        "width": 374,
+        "height": 169
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 20,
+          "width": 334,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 20,
+          "y": 79,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 20,
+          "y": 99,
+          "width": 334,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 10,
+          "y": 139,
+          "width": 354,
+          "height": 20
+        }
+      ]
+    },
+    "s-kilo": {
+      "altText": "Calibration bubble kilo",
+      "message": "181efd8444509c1a7c84e90ed988e7a3cd20417605278b8bc598758087840884",
+      "left": 44,
+      "bubble": {
+        "width": 260,
+        "height": 112
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 13,
+          "y": 13,
+          "width": 234,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 13,
+          "y": 59,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 13,
+          "y": 79,
+          "width": 234,
+          "height": 20
+        }
+      ]
+    },
+    "s-mega": {
+      "altText": "Calibration bubble mega",
+      "message": "21dd2953288c783184222450c5ee54f869402f399eb64b608c95992677beca62",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 139
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 20,
+          "width": 260,
+          "height": 20
+        },
+        {
+          "color": "#ff0000",
+          "x": 20,
+          "y": 79,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 20,
+          "y": 99,
+          "width": 260,
+          "height": 20
+        }
+      ]
+    },
+    "carousel": {
+      "altText": "Calibration carousel (10 cards)",
+      "message": "3332f3ac1c1df7cb5449bfdc87c1c753344f310f5759b417511f0d9a9f1f1b06",
+      "left": 8,
+      "bubble": {
+        "width": 299.33,
+        "height": 321
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 298.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 275.33,
+          "height": 13.67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 93.67,
+          "width": 275.33,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 117.67,
+          "width": 275.33,
+          "height": 17
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 142.67,
+          "width": 275.33,
+          "height": 19.33
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 170,
+          "width": 275.33,
+          "height": 23
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 201,
+          "width": 275.33,
+          "height": 26.67
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 235.67,
+          "width": 275.33,
+          "height": 35
+        }
+      ]
+    },
+    "c11": {
+      "altText": "Calibration card C11",
+      "message": "5a16472ddb275aeb08ec172b81a81735e8475c32479ab97c8e400e971cffdf73",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 466
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 382
+        }
+      ]
+    },
+    "c12": {
+      "altText": "Calibration card C12",
+      "message": "4bd586b9591e7b8fce7ff90ffe4fa7514e89b8ea8d6f63457893c79ffa655390",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 456.67
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 372.67
+        }
+      ]
+    },
+    "c13": {
+      "altText": "Calibration card C13",
+      "message": "6317505018e97b7d1fa7932073ab9966e7d22a7c9b3bd38a363c5e8a875fd9b1",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 216
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 46,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 58,
+          "y": 72,
+          "width": 92,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 150,
+          "y": 72,
+          "width": 138,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 90,
+          "width": 86.67,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 106.67,
+          "y": 90,
+          "width": 86.67,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 201.33,
+          "y": 90,
+          "width": 86.67,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 108,
+          "width": 50,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 258,
+          "y": 108,
+          "width": 30,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 126,
+          "width": 105,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 117,
+          "y": 126,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 173,
+          "y": 126,
+          "width": 52.67,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 235.33,
+          "y": 126,
+          "width": 52.67,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 144,
+          "width": 276,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 164,
+          "width": 276,
+          "height": 40
+        }
+      ]
+    },
+    "c14": {
+      "altText": "Calibration card C14",
+      "message": "70190c038508a2d732435ae945ae01a77b9bcec341e5bd6a4333a320fa061e5d",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 244
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 82.33,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 101,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 131.33,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 149.67,
+          "width": 62.33,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 75,
+          "y": 149.67,
+          "width": 63,
+          "height": 20
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 146,
+          "y": 149.67,
+          "width": 63,
+          "height": 20
+        },
+        {
+          "color": "#fff3c4",
+          "x": 225.33,
+          "y": 149.67,
+          "width": 62.67,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 177.67,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 204,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 222,
+          "width": 276,
+          "height": 10
+        }
+      ]
+    },
+    "c15": {
+      "altText": "Calibration card C15",
+      "message": "6e5c177dd28e9c8a790344f5466e0680f7cf978358bd87db95a4e618d2e5707a",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 270
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 82,
+          "width": 276,
+          "height": 8
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 98,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 108,
+          "width": 276,
+          "height": 2
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 118,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 128,
+          "width": 276,
+          "height": 20
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 156,
+          "width": 276,
+          "height": 4
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 160,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 178,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 188,
+          "width": 276,
+          "height": 4
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 200,
+          "width": 276,
+          "height": 12
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 212,
+          "width": 276,
+          "height": 10
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 230,
+          "width": 260,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 272,
+          "y": 230,
+          "width": 16,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 248,
+          "width": 16,
+          "height": 10
+        },
+        {
+          "color": "#333333",
+          "x": 28,
+          "y": 248,
+          "width": 260,
+          "height": 10
+        }
+      ]
+    },
+    "c16": {
+      "altText": "Calibration card C16",
+      "message": "585229be5bbb2e0751364de38f38c8076ecf110ed9cd7d4fb9652db9f929e92c",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 286
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12.33,
+          "y": 72.33,
+          "width": 275,
+          "height": 19
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 13,
+          "y": 101,
+          "width": 274,
+          "height": 18
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 14,
+          "y": 130,
+          "width": 272,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 15,
+          "y": 159,
+          "width": 270,
+          "height": 14
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 16,
+          "y": 188,
+          "width": 268,
+          "height": 12
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 18,
+          "y": 218,
+          "width": 264,
+          "height": 8
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 16,
+          "y": 244,
+          "width": 268,
+          "height": 26
+        },
+        {
+          "color": "#333333",
+          "x": 24,
+          "y": 252,
+          "width": 252,
+          "height": 10
+        }
+      ]
+    },
+    "c17": {
+      "altText": "Calibration card C17",
+      "message": "18a7738b51dda4206c9071540c8240e772c4849bef2b2e53bb7b343410891931",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 228
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 32,
+          "y": 88,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 248,
+          "y": 112,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#333333",
+          "x": 81,
+          "y": 117,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 244,
+          "y": 140,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 170,
+          "width": 100,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 28,
+          "y": 188,
+          "width": 100,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 206,
+          "width": 100,
+          "height": 10
+        }
+      ]
+    },
+    "c18": {
+      "altText": "Calibration card C18",
+      "message": "5d544d9770e030ea82d2bc99ccfc4e9f435adaa7da323aea1c1dadd376831389",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 312
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 138,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 90,
+          "width": 120,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 12,
+          "y": 108,
+          "width": 100,
+          "height": 14
+        },
+        {
+          "color": "#333333",
+          "x": 14,
+          "y": 110,
+          "width": 96,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 110,
+          "y": 130,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 150,
+          "y": 130,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 148,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 130,
+          "y": 148,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 248,
+          "y": 148,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 208,
+          "y": 166,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 248,
+          "y": 166,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 52,
+          "y": 184,
+          "width": 40,
+          "height": 30
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 194,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 52,
+          "y": 222,
+          "width": 40,
+          "height": 30
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 242,
+          "width": 40,
+          "height": 10
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 228,
+          "y": 260,
+          "width": 60,
+          "height": 10
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 278,
+          "width": 276,
+          "height": 22
+        },
+        {
+          "color": "#333333",
+          "x": 28,
+          "y": 290,
+          "width": 258,
+          "height": 10
+        }
+      ]
+    },
+    "c19": {
+      "altText": "Calibration card C19",
+      "message": "ee0b821d4a3bcffa7fea5241390307cfd602f3fa7a0d01d29eefd2d7280da357",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 184
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#17c950",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 52
+        },
+        {
+          "color": "#dcdfe5",
+          "x": 12,
+          "y": 132,
+          "width": 276,
+          "height": 40
+        }
+      ]
+    }
+  }
+}

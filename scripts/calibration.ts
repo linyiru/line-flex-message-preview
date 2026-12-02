@@ -72,6 +72,87 @@ const cards: FlexBubble[] = [
   )),
 ];
 
+// A second round, sent one by one and not part of the carousel: what the first
+// ten cards left unmeasured.
+const [T0, T1, T2, T3] = TINTS as [string, string, string, string];
+const DARK = '#333333';
+// Separators and borders are black, which is not a colour that gets measured:
+// what is read is where they leave the tinted boxes.
+const BLACK = '#000000';
+const bar = (backgroundColor: string, extra: Partial<FlexBox> = {}): FlexBox => box([], { height: '10px', backgroundColor, ...extra });
+const row = (contents: FlexComponent[], extra: Partial<FlexBox> = {}): FlexBox => box(contents, { layout: 'horizontal', ...extra });
+const fixed = (backgroundColor: string, extra: Partial<FlexBox> = {}): FlexBox => bar(backgroundColor, { flex: 0, width: '40px', ...extra });
+const separator = (margin?: 'md' | 'xl' | 'xxl'): FlexComponent => ({ type: 'separator', color: BLACK, ...(margin ? { margin } : {}) });
+const absolute = (backgroundColor: string, extra: Partial<FlexBox>): FlexBox => bar(backgroundColor, { width: '40px', position: 'absolute', ...extra });
+const numbered = (count: number) => Array.from({ length: count }, (_, i) => `${i + 1} 行高測試 line pitch`).join('\n');
+
+const extras: FlexBubble[] = [
+  // Many lines, so that the pitch of a line can be told from the rounding of the box.
+  card('C11 20 lines md', tinted([text(numbered(20), { wrap: true })])),
+  card('C12 24 lines xs', tinted([text(numbered(24), { wrap: true, size: 'xs' })])),
+  card('C13 flex in a row and a column', [
+    row([bar(T0, { flex: 1 }), bar(T1, { flex: 2 }), bar(T2, { flex: 3 })]),
+    row([bar(T0), bar(T1), bar(T2)], { spacing: 'md' }),
+    row([bar(T0, { flex: 0, width: '50px' }), { type: 'filler' }, bar(T1, { flex: 0, width: '30px' })]),
+    row([bar(T0, { flex: 2 }), bar(T1, { flex: 0, width: '40px' }), bar(T2, { flex: 1, margin: 'xl' }), bar(T3, { margin: '10px' })]),
+    box([box([], { flex: 1, backgroundColor: T0 }), box([], { flex: 2, backgroundColor: T1 })], { height: '60px' }),
+  ]),
+  card('C14 separators', [
+    box([bar(T0), separator(), bar(T1), separator('md'), bar(T2), separator('xxl'), bar(T3)]),
+    row([bar(T0, { height: '20px' }), separator(), bar(T1, { height: '20px' }), separator('md'), bar(T2, { height: '20px' }), separator('xl'), bar(T3, { height: '20px' })]),
+    box([bar(T0), separator(), bar(T1), bar(T2)], { spacing: 'md' }),
+  ]),
+  // LINE takes a spacer only as the first or the last component of a box, so
+  // each one sits next to a dark bar in a tinted box: the tint left over is the spacer.
+  card('C15 spacer md xs xxl, first, with spacing, in a row', [
+    box([bar(DARK), { type: 'spacer' }], { backgroundColor: T0 }),
+    box([bar(DARK), { type: 'spacer', size: 'xs' }], { backgroundColor: T1 }),
+    box([bar(DARK), { type: 'spacer', size: 'xxl' }], { backgroundColor: T2 }),
+    box([{ type: 'spacer', size: 'sm' }, bar(DARK)], { backgroundColor: T3 }),
+    box([bar(DARK), { type: 'spacer', size: 'sm' }], { backgroundColor: T0, spacing: 'md' }),
+    box([{ type: 'spacer', size: 'sm' }, bar(DARK)], { backgroundColor: T1, spacing: 'md' }),
+    row([bar(DARK), { type: 'spacer', size: 'xl' }], { backgroundColor: T2 }),
+    row([{ type: 'spacer' }, bar(DARK)], { backgroundColor: T3, spacing: 'md' }),
+  ]),
+  card('C16 border light normal medium semi-bold bold 6px', [
+    ...(['light', 'normal', 'medium', 'semi-bold', 'bold', '6px'] as const).map((borderWidth, i) =>
+      box([], { height: '20px', backgroundColor: TINTS[i % TINTS.length], borderWidth, borderColor: BLACK }),
+    ),
+    box([bar(DARK)], { backgroundColor: T2, borderWidth: 'bold', borderColor: BLACK, paddingAll: 'md' }),
+  ]),
+  card('C17 offsets', [
+    box(
+      [
+        absolute(T0, { offsetTop: 'none', offsetStart: 'none' }),
+        absolute(T1, { offsetTop: 'xl', offsetStart: 'xxl' }),
+        absolute(T2, { offsetTop: '40px', offsetEnd: 'none' }),
+        absolute(T3, { offsetBottom: 'lg', offsetEnd: 'sm' }),
+        absolute(DARK, { offsetTop: '50%', offsetStart: '25%' }),
+      ],
+      { height: '90px' },
+    ),
+    box([bar(T0, { width: '100px' }), bar(T1, { width: '100px', position: 'relative', offsetTop: 'md', offsetStart: 'xl' }), bar(T2, { width: '100px', margin: 'xl' })]),
+  ]),
+  card('C18 sizes, alignment, paddings', [
+    bar(T0, { width: '50%' }),
+    bar(T1, { width: '120px' }),
+    box([bar(DARK)], { backgroundColor: T2, maxWidth: '100px', paddingAll: 'xs' }),
+    row([fixed(T0), fixed(T1)], { justifyContent: 'center' }),
+    row([fixed(T0), fixed(T1), fixed(T2)], { justifyContent: 'space-between' }),
+    row([fixed(T0), fixed(T1)], { justifyContent: 'flex-end' }),
+    row([fixed(T0), fixed(T1, { height: '30px' })], { alignItems: 'center' }),
+    row([fixed(T0), fixed(T1, { height: '30px' })], { alignItems: 'flex-end' }),
+    box([bar(T0, { width: '60px' })], { alignItems: 'flex-end' }),
+    box([bar(DARK)], { backgroundColor: T3, paddingTop: 'lg', paddingStart: 'xl', paddingEnd: 'xs', paddingBottom: 'none' }),
+  ]),
+  // The default colours of a button are in the palette: a phone that paints
+  // them differently shows up as a missing box.
+  card('C19 button primary, secondary', [
+    { type: 'button', style: 'primary', action: { type: 'postback', label: 'Primary md', data: 'calibration' } },
+    { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: 'Secondary sm', data: 'calibration' } },
+  ]),
+];
+
 const carousel: FlexMessage = { type: 'flex', altText: 'Calibration carousel (10 cards)', contents: { type: 'carousel', contents: cards } };
 
 // One single bubble per size, with no padding set: the tinted boxes sit at the
@@ -91,7 +172,22 @@ const single = (size: (typeof bubbleSizes)[number], footer: boolean): FlexMessag
 });
 const singles: FlexMessage[] = [...bubbleSizes.map((size) => single(size, true)), ...(['kilo', 'mega'] as const).map((size) => single(size, false))];
 
-export const calibration = { carousel, singles };
+/**
+ * Every card and bubble as a message of its own, for capturing without touch
+ * input: a message that has just arrived is shown whole, at the bottom of the
+ * chat, with no swiping.
+ */
+const each: { name: string; message: FlexMessage }[] = [
+  ...cards.map((contents, i) => ({ name: `c${String(i + 1).padStart(2, '0')}`, message: { type: 'flex' as const, altText: `Calibration card C${i + 1}`, contents } })),
+  ...singles.map((message) => ({ name: message.altText.replace('Calibration bubble ', 's-').replace(' with footer', '-footer'), message })),
+  { name: 'carousel', message: carousel },
+  ...extras.map((contents, i) => ({ name: `c${i + 11}`, message: { type: 'flex' as const, altText: `Calibration card C${i + 11}`, contents } })),
+];
+
+/** The flat colours a screenshot is searched for. */
+const palette = [RED, ...TINTS, DARK, '#17c950', '#dcdfe5'];
+
+export const calibration = { carousel, singles, extras: each.slice(-extras.length).map(({ message }) => message), each, palette, rulerColor: RED, cardRuler: 200, singleRuler: RULER };
 
 if (import.meta.main) {
   const { values } = parseArgs({ options: { push: { type: 'string' }, validate: { type: 'boolean' }, 'env-file': { type: 'string' } } });
@@ -99,6 +195,7 @@ if (import.meta.main) {
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'carousel.json'), `${JSON.stringify(carousel, null, 2)}\n`);
   await writeFile(join(dir, 'singles.json'), `${JSON.stringify(singles, null, 2)}\n`);
+  await writeFile(join(dir, 'extras.json'), `${JSON.stringify(calibration.extras, null, 2)}\n`);
   console.log(`wrote calibration/carousel.json (${cards.length} cards) and calibration/singles.json (${singles.length} bubbles)`);
 
   if (values.push || values.validate) {
@@ -121,7 +218,7 @@ if (import.meta.main) {
     }
     // At most five messages per request.
     const batches: FlexMessage[][] = [[carousel]];
-    for (let i = 0; i < singles.length; i += 5) batches.push(singles.slice(i, i + 5));
+    for (const list of [singles, calibration.extras]) for (let i = 0; i < list.length; i += 5) batches.push(list.slice(i, i + 5));
     let failed = false;
     for (const messages of batches) {
       const url = values.push ? `${API}/v2/bot/message/push` : `${API}/v2/bot/message/validate/push`;

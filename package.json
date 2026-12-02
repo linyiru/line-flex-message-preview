@@ -54,6 +54,8 @@
     "spec:update": "node scripts/spec-snapshot.ts --update",
     "demo": "node scripts/serve.ts",
     "line:record": "node scripts/line-verdicts.ts",
+    "device:capture": "node scripts/device-capture.ts",
+    "device:compare": "node scripts/device-compare.ts",
     "test:package": "node tests/package.ts"
   },
   "devDependencies": {

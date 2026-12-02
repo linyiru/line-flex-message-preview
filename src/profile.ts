@@ -46,6 +46,11 @@ export interface Profile {
   readonly carousel: {
     /** Each bubble is this share of the container width, capped by its maxWidth. */
     readonly itemWidthPercent: number;
+    /**
+     * Whether that share is taken of what is left of the width between the
+     * leading and trailing gaps (a phone) or of the whole width (the Simulator).
+     */
+    readonly itemWidthExcludesGaps: boolean;
     readonly leadingGap: number;
     readonly gap: number;
     readonly trailingGap: number;
@@ -53,8 +58,25 @@ export interface Profile {
   readonly textColor: string;
   readonly bubbleBackground: string;
   readonly separatorColor: string;
+  /**
+   * Room a separator takes between its neighbours, in px. 0 draws the hairline
+   * over the edge of the next component without moving anything (the Simulator).
+   */
+  readonly separatorThickness: number;
+  /** Whether a keyword `spacing` applies to the component that follows a spacer. */
+  readonly spacingAfterSpacer: boolean;
   /** CSS `line-height` of a line of text, relative to its own font size. */
   readonly lineHeight: string;
+  /**
+   * Height added once to every text component, in px: a phone rounds the
+   * height of a piece of text up to whole screen pixels.
+   */
+  readonly textBoxExtra: number;
+  /**
+   * Whether a line break in text without `wrap` starts a new line (the
+   * Simulator) or shows as a space, leaving one line (a phone).
+   */
+  readonly unwrappedLineBreaks: boolean;
   /** Whether `maxLines` clamps wrapped text. */
   readonly maxLines: boolean;
   /** Whether `lineSpacing` adds space between lines. */
@@ -116,11 +138,15 @@ export const simulatorProfile: Profile = Object.freeze({
     secondary: { background: '#dcdfe5', color: '#111111' },
     link: { color: '#42659a' },
   },
-  carousel: { itemWidthPercent: 80, leadingGap: 7, gap: 9, trailingGap: 7 },
+  carousel: { itemWidthPercent: 80, itemWidthExcludesGaps: false, leadingGap: 7, gap: 9, trailingGap: 7 },
   textColor: '#444444',
   bubbleBackground: '#ffffff',
   separatorColor: '#d4d6da',
+  separatorThickness: 0,
+  spacingAfterSpacer: false,
   lineHeight: '1.4',
+  textBoxExtra: 0,
+  unwrappedLineBreaks: true,
   maxLines: false,
   lineSpacing: false,
 });
@@ -136,7 +162,13 @@ export const iosProfile: Profile = Object.freeze({
     ...simulatorProfile.bubble,
     giga: { ...simulatorProfile.bubble.giga, inset: 8 },
   },
-  lineHeight: 'max(1.2em, 16px)',
+  carousel: { itemWidthPercent: 80, itemWidthExcludesGaps: true, leadingGap: 8, gap: 8, trailingGap: 8 },
+  separatorThickness: 0.5,
+  spacingAfterSpacer: true,
+  // The system font's own line height: (ascender + descender) / em of SF.
+  lineHeight: '1.1934em',
+  textBoxExtra: 0.37,
+  unwrappedLineBreaks: false,
   maxLines: true,
   lineSpacing: true,
 });

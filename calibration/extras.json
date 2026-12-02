@@ -1,0 +1,1182 @@
+[
+  {
+    "type": "flex",
+    "altText": "Calibration card C11",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C11 20 lines md",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "1 行高測試 line pitch\n2 行高測試 line pitch\n3 行高測試 line pitch\n4 行高測試 line pitch\n5 行高測試 line pitch\n6 行高測試 line pitch\n7 行高測試 line pitch\n8 行高測試 line pitch\n9 行高測試 line pitch\n10 行高測試 line pitch\n11 行高測試 line pitch\n12 行高測試 line pitch\n13 行高測試 line pitch\n14 行高測試 line pitch\n15 行高測試 line pitch\n16 行高測試 line pitch\n17 行高測試 line pitch\n18 行高測試 line pitch\n19 行高測試 line pitch\n20 行高測試 line pitch",
+                "wrap": true
+              }
+            ],
+            "backgroundColor": "#ffd6d6"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C12",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C12 24 lines xs",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "1 行高測試 line pitch\n2 行高測試 line pitch\n3 行高測試 line pitch\n4 行高測試 line pitch\n5 行高測試 line pitch\n6 行高測試 line pitch\n7 行高測試 line pitch\n8 行高測試 line pitch\n9 行高測試 line pitch\n10 行高測試 line pitch\n11 行高測試 line pitch\n12 行高測試 line pitch\n13 行高測試 line pitch\n14 行高測試 line pitch\n15 行高測試 line pitch\n16 行高測試 line pitch\n17 行高測試 line pitch\n18 行高測試 line pitch\n19 行高測試 line pitch\n20 行高測試 line pitch\n21 行高測試 line pitch\n22 行高測試 line pitch\n23 行高測試 line pitch\n24 行高測試 line pitch",
+                "wrap": true,
+                "size": "xs"
+              }
+            ],
+            "backgroundColor": "#ffd6d6"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C13",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C13 flex in a row and a column",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 1
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 2
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff",
+                "flex": 3
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff"
+              }
+            ],
+            "spacing": "md"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "50px"
+              },
+              {
+                "type": "filler"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "30px"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 2
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff",
+                "flex": 1,
+                "margin": "xl"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#fff3c4",
+                "margin": "10px"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "flex": 1,
+                "backgroundColor": "#ffd6d6"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "flex": 2,
+                "backgroundColor": "#d6ffd6"
+              }
+            ],
+            "height": "60px"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C14",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C14 separators",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6"
+              },
+              {
+                "type": "separator",
+                "color": "#000000"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6"
+              },
+              {
+                "type": "separator",
+                "color": "#000000",
+                "margin": "md"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff"
+              },
+              {
+                "type": "separator",
+                "color": "#000000",
+                "margin": "xxl"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#fff3c4"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "20px",
+                "backgroundColor": "#ffd6d6"
+              },
+              {
+                "type": "separator",
+                "color": "#000000"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "20px",
+                "backgroundColor": "#d6ffd6"
+              },
+              {
+                "type": "separator",
+                "color": "#000000",
+                "margin": "md"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "20px",
+                "backgroundColor": "#d6e4ff"
+              },
+              {
+                "type": "separator",
+                "color": "#000000",
+                "margin": "xl"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "20px",
+                "backgroundColor": "#fff3c4"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6"
+              },
+              {
+                "type": "separator",
+                "color": "#000000"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff"
+              }
+            ],
+            "spacing": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C15",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C15 spacer md xs xxl, first, with spacing, in a row",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              },
+              {
+                "type": "spacer"
+              }
+            ],
+            "backgroundColor": "#ffd6d6"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              },
+              {
+                "type": "spacer",
+                "size": "xs"
+              }
+            ],
+            "backgroundColor": "#d6ffd6"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              },
+              {
+                "type": "spacer",
+                "size": "xxl"
+              }
+            ],
+            "backgroundColor": "#d6e4ff"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "spacer",
+                "size": "sm"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#fff3c4"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              },
+              {
+                "type": "spacer",
+                "size": "sm"
+              }
+            ],
+            "backgroundColor": "#ffd6d6",
+            "spacing": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "spacer",
+                "size": "sm"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#d6ffd6",
+            "spacing": "md"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              },
+              {
+                "type": "spacer",
+                "size": "xl"
+              }
+            ],
+            "backgroundColor": "#d6e4ff"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "spacing": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C16",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C16 border light normal medium semi-bold bold 6px",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#ffd6d6",
+            "borderWidth": "light",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#d6ffd6",
+            "borderWidth": "normal",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#d6e4ff",
+            "borderWidth": "medium",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#fff3c4",
+            "borderWidth": "semi-bold",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#ffd6d6",
+            "borderWidth": "bold",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "20px",
+            "backgroundColor": "#d6ffd6",
+            "borderWidth": "6px",
+            "borderColor": "#000000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#d6e4ff",
+            "borderWidth": "bold",
+            "borderColor": "#000000",
+            "paddingAll": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C17",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C17 offsets",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "width": "40px",
+                "position": "absolute",
+                "offsetTop": "none",
+                "offsetStart": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "width": "40px",
+                "position": "absolute",
+                "offsetTop": "xl",
+                "offsetStart": "xxl"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff",
+                "width": "40px",
+                "position": "absolute",
+                "offsetTop": "40px",
+                "offsetEnd": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#fff3c4",
+                "width": "40px",
+                "position": "absolute",
+                "offsetBottom": "lg",
+                "offsetEnd": "sm"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333",
+                "width": "40px",
+                "position": "absolute",
+                "offsetTop": "50%",
+                "offsetStart": "25%"
+              }
+            ],
+            "height": "90px"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "width": "100px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "width": "100px",
+                "position": "relative",
+                "offsetTop": "md",
+                "offsetStart": "xl"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff",
+                "width": "100px",
+                "margin": "xl"
+              }
+            ]
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C18",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C18 sizes, alignment, paddings",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "10px",
+            "backgroundColor": "#ffd6d6",
+            "width": "50%"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "10px",
+            "backgroundColor": "#d6ffd6",
+            "width": "120px"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#d6e4ff",
+            "maxWidth": "100px",
+            "paddingAll": "xs"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              }
+            ],
+            "justifyContent": "center"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6e4ff",
+                "flex": 0,
+                "width": "40px"
+              }
+            ],
+            "justifyContent": "space-between"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              }
+            ],
+            "justifyContent": "flex-end"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "30px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              }
+            ],
+            "alignItems": "center"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "flex": 0,
+                "width": "40px"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "30px",
+                "backgroundColor": "#d6ffd6",
+                "flex": 0,
+                "width": "40px"
+              }
+            ],
+            "alignItems": "flex-end"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#ffd6d6",
+                "width": "60px"
+              }
+            ],
+            "alignItems": "flex-end"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px",
+                "backgroundColor": "#333333"
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingTop": "lg",
+            "paddingStart": "xl",
+            "paddingEnd": "xs",
+            "paddingBottom": "none"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card C19",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "C19 button primary, secondary",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "button",
+            "style": "primary",
+            "action": {
+              "type": "postback",
+              "label": "Primary md",
+              "data": "calibration"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "Secondary sm",
+              "data": "calibration"
+            }
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  }
+]

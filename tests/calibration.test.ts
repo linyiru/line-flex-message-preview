@@ -10,6 +10,7 @@ test('the committed calibration messages are what the generator produces', async
   // JSON round trip drops the `undefined` members the generator may leave.
   assert.deepEqual(await read('carousel'), JSON.parse(JSON.stringify(calibration.carousel)), 'run `node scripts/calibration.ts`');
   assert.deepEqual(await read('singles'), JSON.parse(JSON.stringify(calibration.singles)), 'run `node scripts/calibration.ts`');
+  assert.deepEqual(await read('extras'), JSON.parse(JSON.stringify(calibration.extras)), 'run `node scripts/calibration.ts`');
 });
 
 test('the calibration messages are valid and render', () => {
@@ -17,4 +18,10 @@ test('the calibration messages are valid and render', () => {
     assert.deepEqual(validate(message), [], message.altText);
     assert.match(renderToString(message), /class="card/);
   }
+  // The second round uses fillers and spacers, which are deprecated but accepted.
+  for (const message of calibration.extras) {
+    assert.deepEqual(validate(message).filter((issue) => issue.code !== 'deprecated'), [], message.altText);
+    assert.match(renderToString(message), /class="card/);
+  }
+  assert.equal(new Set(calibration.each.map(({ name }) => name)).size, calibration.each.length, 'names are unique');
 });

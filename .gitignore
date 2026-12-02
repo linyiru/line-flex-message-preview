@@ -6,3 +6,5 @@ dist/
 .env
 .env.*
 tests/browser/out/
+calibration/shots/raw/
+calibration/shots/*/preview/

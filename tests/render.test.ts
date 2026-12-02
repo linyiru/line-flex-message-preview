@@ -33,8 +33,9 @@ test('text content is shown and escaped', () => {
   assert.match(html, /<p>a &lt; b &amp; "c"<\/p>/);
 });
 
-test('unwrapped text gets one paragraph per line; wrapped text one paragraph with breaks', () => {
-  assert.match(renderToString(bubble({ type: 'text', text: 'one\ntwo' })), /<p>one<\/p><p>two<\/p>/);
+test('a line break in unwrapped text is a space on a phone and a new line in the Simulator; wrapped text breaks', () => {
+  assert.match(renderToString(bubble({ type: 'text', text: 'one\ntwo' })), /<p>one two<\/p>/);
+  assert.match(renderToString(bubble({ type: 'text', text: 'one\ntwo' }), { profile: 'simulator' }), /<p>one<\/p><p>two<\/p>/);
   assert.match(renderToString(bubble({ type: 'text', text: 'one\ntwo', wrap: true })), /<p>one<br>two<\/p>/);
   assert.match(renderToString(bubble({ type: 'text', text: 'one\n', wrap: true })), /<p>one<br>​<\/p>/);
 });
@@ -52,6 +53,33 @@ test('maxLines and lineSpacing apply on the ios profile only', () => {
   assert.match(declarations(ios, /<p class="clamp[^"]*"/), /-webkit-line-clamp:2!important;--ls:6px!important;margin-block:-3px!important;/);
   const simulator = renderToString(node, { profile: 'simulator' });
   assert.match(simulator, /<p>long<\/p>/);
+});
+
+test('maxLines 1 cuts the text off like unwrapped text, unless it holds a line break', () => {
+  const one = renderToString(bubble({ type: 'text', text: 'long', wrap: true, maxLines: 1 }));
+  assert.match(one, /<div class="c text"><p>long<\/p>/, 'neither wrapped nor clamped');
+  const broken = renderToString(bubble({ type: 'text', text: 'one\ntwo', wrap: true, maxLines: 1 }));
+  assert.match(broken, /<div class="c text wrap"><p class="clamp s\d+">one<br>two<\/p>/);
+  assert.match(renderToString(bubble({ type: 'text', text: 'long', wrap: true, maxLines: 1 }), { profile: 'simulator' }), /<div class="c text wrap">/);
+});
+
+test('the ios profile has the line height, text rounding and separator of a phone', () => {
+  const ios = renderToString(bubble({ type: 'text', text: 'a' }));
+  assert.match(ios, /\.text p, \.span \{ line-height: calc\(1\.1934em \+ var\(--ls, 0px\)\); \}/);
+  assert.match(ios, /\.text \{ padding-bottom: 0\.37px; \}/);
+  assert.match(ios, /\.sep \{[^}]*height: 0\.5px;/);
+  const simulator = renderToString(bubble({ type: 'text', text: 'a' }), { profile: 'simulator' });
+  assert.match(simulator, /\.text p, \.span \{ line-height: 1\.4; \}/);
+  assert.doesNotMatch(simulator, /\.text \{ padding-bottom/);
+  assert.doesNotMatch(simulator, /\.sep \{[^}]*height:/);
+});
+
+test('a carousel bubble is 80% of the width between the gaps on a phone, of the whole width in the Simulator', () => {
+  const carousel = { type: 'carousel', contents: [bubble({ type: 'text', text: 'a' }), bubble({ type: 'text', text: 'b' })] };
+  const ios = renderToString(carousel);
+  assert.match(declarations(ios, /<div class="bubble[^"]*"/), /width:calc\(80% - 12\.8px\)!important;margin-inline-start:8px!important;/);
+  const simulator = renderToString(carousel, { profile: 'simulator' });
+  assert.match(declarations(simulator, /<div class="bubble[^"]*"/), /width:80%!important;margin-inline-start:7px!important;/);
 });
 
 test('keywords resolve through the profile; px and % pass through re-serialised', () => {
@@ -119,14 +147,19 @@ test('buttons show their label and never carry a link', () => {
   assert.doesNotMatch(html, /href|example\.com/);
 });
 
-test('a spacer is a fixed gap along its parent, md by default, and stops keyword spacing around it', () => {
-  const html = renderToString({
+test('a spacer is a fixed gap along its parent, md by default, and takes no keyword spacing itself', () => {
+  const message = {
     type: 'bubble',
-    body: { type: 'box', layout: 'vertical', spacing: 'xl', contents: [{ type: 'text', text: 'a' }, { type: 'spacer', size: 'lg' }, { type: 'text', text: 'b' }, { type: 'text', text: 'c' }] },
-  });
+    body: { type: 'box', layout: 'vertical', spacing: 'xl', contents: [{ type: 'spacer', size: 'lg' }, { type: 'text', text: 'b' }, { type: 'text', text: 'c' }, { type: 'spacer' }] },
+  };
+  const html = renderToString(message);
   assert.equal(declarations(html, /<div class="c spacer[^"]*"/), 'flex:none!important;width:1px!important;height:12px!important;');
-  assert.match(html, /<div class="c text"><p>b<\/p>/, 'no spacing right after a spacer');
+  assert.equal(declarations(html, /<div class="c text[^"]*"><p>b/), 'margin-block-start:16px!important;', 'on a phone, spacing applies after a spacer');
   assert.equal(declarations(html, /<div class="c text[^"]*"><p>c/), 'margin-block-start:16px!important;');
+  assert.match(html, /<div class="c spacer s\d+"><\/div><\/div><\/div>/);
+  assert.equal(declarations(html, /<div class="c spacer[^"]*"><\/div><\/div><\/div>/), 'flex:none!important;width:1px!important;height:8px!important;', 'no spacing before a spacer');
+  const simulator = renderToString(message, { profile: 'simulator' });
+  assert.match(simulator, /<div class="c text"><p>b<\/p>/, 'in the Simulator, no spacing right after a spacer');
   const row = renderToString({ type: 'bubble', body: { type: 'box', layout: 'horizontal', contents: [{ type: 'spacer' }] } });
   assert.equal(declarations(row, /<div class="c spacer[^"]*"/), 'flex:none!important;width:8px!important;height:1px!important;');
 });
