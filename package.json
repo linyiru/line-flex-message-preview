@@ -1,6 +1,6 @@
 {
   "name": "line-flex-message-preview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-free preview of LINE Flex Message JSON: a <flex-message> custom element with shadow DOM isolation, an HTML string renderer, and a structural validator.",
   "keywords": [
     "line",
@@ -38,7 +38,8 @@
   },
   "files": [
     "dist",
-    "docs/measurements.md"
+    "docs/measurements.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/fix-dts.ts && esbuild src/define.ts --bundle --format=esm --target=es2022 --minify --outfile=dist/flex-message.bundle.js",

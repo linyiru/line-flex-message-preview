@@ -113,4 +113,4 @@ bubble would need the bubble's edge found some other way.
 
 | directory | phone | result |
 |---|---|---|
-| `shots/2026-12-02-iphone12/` | iPhone 12 (iPhone13,2), iOS 26.6.2, 390 px wide at 3x, dark mode, default text size | after the changes it led to: 910 of 910 measurements of 29 bubbles within 1 px |
+| `shots/2026-12-02-iphone12/` | iPhone 12 (iPhone13,2), iOS 26.6.2, LINE 26.19.0, 390 px wide at 3x, dark mode, default iOS text size | after the changes it led to: 910 of 910 measurements of 29 bubbles within 1 px |
