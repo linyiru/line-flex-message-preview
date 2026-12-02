@@ -279,7 +279,7 @@ class Validator {
     }
   }
 
-  component(node: unknown, path: string, where: { parentLayout?: string; inText?: boolean; hero?: boolean; depth: number }): void {
+  component(node: unknown, path: string, where: { parentLayout?: string; inText?: boolean; hero?: boolean; inside?: boolean; depth: number }): void {
     if (!isObject(node)) {
       this.add('error', 'invalid-type', path, 'A component must be an object.');
       return;
@@ -301,6 +301,9 @@ class Validator {
     }
     if (where.parentLayout === 'baseline' && !BASELINE_CONTENTS.includes(type)) {
       this.add('error', 'misplaced-component', path, `A baseline box can only hold ${BASELINE_CONTENTS.slice(0, 3).join(', ')}; got ${type}.`);
+    }
+    if (type === 'spacer' && where.inside) {
+      this.add('error', 'misplaced-component', path, 'A spacer must be the first or the last component of its box.');
     }
     if (type === 'filler' || type === 'spacer') {
       this.add('warning', 'deprecated', path, `${type} is deprecated; use padding, margin or justifyContent instead.`);
@@ -335,8 +338,9 @@ class Validator {
           this.add('error', node.contents === undefined ? 'missing-property' : 'invalid-type', path, 'box requires contents, an array of components.');
           return;
         }
-        node.contents.forEach((child, i) => {
-          this.component(child, pointer(pointer(path, 'contents'), i), { parentLayout: String(node.layout), depth });
+        node.contents.forEach((child, i, all) => {
+          const inside = i > 0 && i < all.length - 1;
+          this.component(child, pointer(pointer(path, 'contents'), i), { parentLayout: String(node.layout), inside, depth });
         });
         return;
       }

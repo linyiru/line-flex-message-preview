@@ -1228,6 +1228,51 @@
       "status": 200,
       "recorded": "2026-12-02"
     },
+    "spacer first": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "spacer between two components": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "spacer must be the fist or last element of the box",
+          "property": "/body"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer first and last": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "two spacers at the end": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "spacer must be the fist or last element of the box",
+          "property": "/body"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "spacer between in a horizontal box": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "spacer must be the fist or last element of the box",
+          "property": "/body/contents/0"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "filler between two components": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
     "hero is an image": {
       "status": 200,
       "recorded": "2026-12-02"
