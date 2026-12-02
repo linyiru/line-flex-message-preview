@@ -17,8 +17,16 @@ previewed before it is sent.
 - **A validator** that mirrors LINE's published schema and says which
   properties the preview cannot show faithfully.
 
-> **Status: 0.1, not yet published.** `package.json` stays `private` until
-> the first release. See [What is not done](#what-is-not-done).
+> **Status: 0.1.** Early: the API may still change before 1.0. See
+> [What is not done](#what-is-not-done).
+
+## Install
+
+```sh
+npm install line-flex-message-preview
+```
+
+ES modules only, with type declarations, and no dependencies of its own.
 
 ## Use
 
