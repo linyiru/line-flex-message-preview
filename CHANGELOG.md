@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+Images and icons, checked against the phone for the first time
+(`docs/measurements.md`, source S7): 13 more calibration messages, with
+pictures served from this repository.
+
+- An icon on the `ios` profile is a box exactly as high as its size, standing
+  on the baseline of the text beside it. It was set in a line of text of its
+  own, as the Simulator has it, which made a baseline box too high: by 6 px
+  for md icons alone, by more for larger ones. The `simulator` profile draws
+  what it drew before.
+- Images needed no change: size keywords, px and % sizes, aspect ratios, `fit`
+  and `cover`, `align` and `gravity`, images in a row and hero images were
+  all within 1 px of the phone as they were.
+
+`Profile` gained `iconInLine`. A custom profile built by spreading
+`iosProfile` or `simulatorProfile` inherits it; one written out in full has
+to add it.
+
 ## 0.1.2 (2026-12-02)
 
 `validate()` checks actions and `altText`, which it used to wave through. It

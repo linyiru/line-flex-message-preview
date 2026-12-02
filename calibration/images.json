@@ -1,0 +1,1147 @@
+[
+  {
+    "type": "flex",
+    "altText": "Calibration card I1",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I1 image size xxs xs sm md lg",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "size": "xxs"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+            "size": "xs"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+            "size": "sm"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+            "size": "md"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "size": "lg"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I2",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I2 image size xl xxl 3xl 4xl 5xl, 3:1",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "xl",
+            "aspectRatio": "3:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+            "aspectMode": "cover",
+            "size": "xxl",
+            "aspectRatio": "3:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+            "aspectMode": "cover",
+            "size": "3xl",
+            "aspectRatio": "3:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+            "aspectMode": "cover",
+            "size": "4xl",
+            "aspectRatio": "3:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "5xl",
+            "aspectRatio": "3:1"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I3",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I3 image size full 50% 120px 400px 150%",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "full",
+            "aspectRatio": "4:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+            "aspectMode": "cover",
+            "size": "50%",
+            "aspectRatio": "2:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+            "aspectMode": "cover",
+            "size": "120px",
+            "aspectRatio": "2:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+            "aspectMode": "cover",
+            "size": "400px",
+            "aspectRatio": "4:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "150%",
+            "aspectRatio": "4:1"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I4",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I4 aspectRatio 20:13 16:9 3:1 1:2 at sm, 1:3 at xxs",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "20:13"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "16:9"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "3:1"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "1:2"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "xxs",
+            "aspectRatio": "1:3"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I5",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I5 fit and cover",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/wide-t1.png",
+            "size": "sm",
+            "backgroundColor": "#fff3c4"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/tall-t2.png",
+            "size": "sm",
+            "backgroundColor": "#fff3c4"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/target-wide.png",
+            "aspectMode": "cover"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/target-tall.png",
+            "aspectMode": "cover"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/target-wide.png",
+            "aspectRatio": "3:1"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I6",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I6 align, gravity, margin",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "2:1",
+            "align": "start"
+          },
+          {
+            "type": "image",
+            "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+            "aspectMode": "cover",
+            "size": "sm",
+            "aspectRatio": "2:1",
+            "align": "end"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "100px",
+                "backgroundColor": "#333333",
+                "flex": 0,
+                "width": "10px"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "gravity": "top"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "gravity": "center"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "gravity": "bottom"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "aspectRatio": "2:1"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "aspectRatio": "2:1",
+                "margin": "xl"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "aspectRatio": "2:1",
+                "margin": "none"
+              }
+            ],
+            "spacing": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I7",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I7 images in a row",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "aspectRatio": "2:1"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "aspectRatio": "2:1"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "size": "lg"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "size": "lg"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "aspectMode": "cover",
+                "size": "lg"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+                "aspectMode": "cover",
+                "size": "lg"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "flex": 0
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "flex": 2
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "aspectMode": "cover",
+                "size": "xs",
+                "flex": 1
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "aspectMode": "cover",
+                "size": "full",
+                "aspectRatio": "2:1"
+              },
+              {
+                "type": "image",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "aspectMode": "cover",
+                "size": "full",
+                "aspectRatio": "2:1"
+              }
+            ],
+            "spacing": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I8",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "hero": {
+        "type": "image",
+        "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/target-wide.png",
+        "size": "full",
+        "aspectRatio": "20:13",
+        "aspectMode": "cover"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "text",
+            "text": "I8 hero full 20:13 cover",
+            "size": "xs"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I9",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "hero": {
+        "type": "image",
+        "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "text",
+            "text": "I9 hero of the default size",
+            "size": "xs"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I10",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "hero": {
+        "type": "image",
+        "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/wide-t1.png",
+        "size": "full",
+        "backgroundColor": "#fff3c4"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "text",
+            "text": "I10 hero full 1:1 fit",
+            "size": "xs"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I11",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "hero": {
+        "type": "image",
+        "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+        "aspectMode": "cover",
+        "size": "full",
+        "aspectRatio": "20:13"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "text",
+            "text": "I11 hero full 20:13 cover, kilo",
+            "size": "xs"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I12",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I12 icon sizes, ratio",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
+            "contents": [
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "size": "xxs"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "size": "xs"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "size": "sm"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/dark.png",
+                "size": "lg"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
+            "contents": [
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "size": "xl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                "size": "xxl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "size": "3xl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t3.png",
+                "size": "4xl"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
+            "contents": [
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "size": "5xl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                "size": "30px"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/wide-t1.png",
+                "aspectRatio": "2:1"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
+            "contents": [
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/wide-t1.png",
+                "size": "xl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/tall-t2.png",
+                "size": "xl"
+              },
+              {
+                "type": "icon",
+                "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                "size": "xl",
+                "aspectRatio": "3:1"
+              }
+            ]
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "Calibration card I13",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "header": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "text",
+            "text": "I13 baseline boxes",
+            "color": "#ffffff",
+            "size": "xs",
+            "weight": "bold"
+          }
+        ],
+        "backgroundColor": "#333333",
+        "paddingAll": "md"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "width": "200px",
+            "height": "20px",
+            "backgroundColor": "#ff0000"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png"
+                  },
+                  {
+                    "type": "text",
+                    "text": "md 測試Abc"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "text",
+                    "text": "xxl 測試",
+                    "size": "xxl"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png",
+                    "size": "xxl"
+                  },
+                  {
+                    "type": "text",
+                    "text": "xs 測試Abc",
+                    "size": "xs"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png"
+                  }
+                ],
+                "spacing": "md"
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png",
+                    "margin": "xl"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t2.png",
+                    "margin": "none"
+                  }
+                ],
+                "spacing": "sm"
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "text",
+                    "text": "4.0"
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  },
+                  {
+                    "type": "text",
+                    "text": "4.0",
+                    "flex": 0
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t1.png"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "xs",
+                    "size": "xs",
+                    "flex": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "xxl",
+                    "size": "xxl",
+                    "flex": 0
+                  },
+                  {
+                    "type": "icon",
+                    "url": "https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/t0.png"
+                  }
+                ]
+              }
+            ],
+            "backgroundColor": "#fff3c4",
+            "paddingStart": "md",
+            "paddingEnd": "md"
+          }
+        ],
+        "spacing": "md",
+        "paddingAll": "lg"
+      }
+    }
+  }
+]

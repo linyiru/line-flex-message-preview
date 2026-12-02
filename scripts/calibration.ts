@@ -13,7 +13,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import type { FlexBox, FlexBubble, FlexComponent, FlexMessage, FlexText } from '../src/types.ts';
+import type { FlexBox, FlexBubble, FlexComponent, FlexIcon, FlexImage, FlexMessage, FlexText } from '../src/types.ts';
 
 export const TINTS = ['#ffd6d6', '#d6ffd6', '#d6e4ff', '#fff3c4'];
 const RED = '#ff0000';
@@ -153,6 +153,93 @@ const extras: FlexBubble[] = [
   ]),
 ];
 
+// A third round: pictures. They are flat colours of the palette (see
+// scripts/calibration-images.ts), so a picture is measured like a tinted box.
+// Within one row of a card each colour appears once: the reader takes the
+// whole stretch of a colour in a row for one box.
+const PICTURES = 'https://raw.githubusercontent.com/linyiru/line-flex-message-preview/687cdd25c72f388797fdb1c2c013645c0ac24dcf/calibration/images/';
+const picture = (name: string, extra: Partial<FlexImage> = {}): FlexImage => ({ type: 'image', url: `${PICTURES}${name}.png`, ...extra });
+/** A flat tint that covers its frame, whatever the frame's ratio: the tint is the frame. */
+const flat = (tint: number, extra: Partial<FlexImage> = {}): FlexImage => picture(`t${tint}`, { aspectMode: 'cover', ...extra });
+const icon = (name: string, extra: Partial<FlexIcon> = {}): FlexIcon => ({ type: 'icon', url: `${PICTURES}${name}.png`, ...extra });
+const baseline = (contents: FlexComponent[], extra: Partial<FlexBox> = {}): FlexBox => box(contents, { layout: 'baseline', ...extra });
+/** A baseline box on a tint that shows at both sides: the tint is the height of the line. */
+const lined = (contents: FlexComponent[], extra: Partial<FlexBox> = {}): FlexBox => box([baseline(contents, extra)], { backgroundColor: T3, paddingStart: 'md', paddingEnd: 'md' });
+/** A bubble with a hero and no header: the label goes under the ruler. */
+const heroCard = (label: string, hero: FlexImage, size: FlexBubble['size'] = 'mega'): FlexBubble => ({
+  type: 'bubble',
+  size,
+  hero,
+  body: box([ruler(200), text(label, { size: 'xs' })], { spacing: 'md', paddingAll: 'lg' }),
+});
+
+const images: FlexBubble[] = [
+  // Width by size keyword; the default ratio is 1:1 and the default place is the middle.
+  card('I1 image size xxs xs sm md lg', (['xxs', 'xs', 'sm', 'md', 'lg'] as const).map((size, i) => picture(`t${i % 4}`, { size }))),
+  card('I2 image size xl xxl 3xl 4xl 5xl, 3:1', (['xl', 'xxl', '3xl', '4xl', '5xl'] as const).map((size, i) => flat(i % 4, { size, aspectRatio: '3:1' }))),
+  // The body is 276 px wide inside its padding: 400px and 150% are wider than that.
+  card('I3 image size full 50% 120px 400px 150%', [
+    flat(0, { size: 'full', aspectRatio: '4:1' }),
+    flat(1, { size: '50%', aspectRatio: '2:1' }),
+    flat(2, { size: '120px', aspectRatio: '2:1' }),
+    flat(3, { size: '400px', aspectRatio: '4:1' }),
+    flat(0, { size: '150%', aspectRatio: '4:1' }),
+  ]),
+  card('I4 aspectRatio 20:13 16:9 3:1 1:2 at sm, 1:3 at xxs', [
+    flat(0, { size: 'sm', aspectRatio: '20:13' }),
+    flat(1, { size: 'sm', aspectRatio: '16:9' }),
+    flat(2, { size: 'sm', aspectRatio: '3:1' }),
+    flat(3, { size: 'sm', aspectRatio: '1:2' }),
+    flat(0, { size: 'xxs', aspectRatio: '1:3' }),
+  ]),
+  // A picture that is not of its frame's ratio: fitted inside it, over the
+  // frame's own colour, or covering it; the square in the middle of the last
+  // three tells the scale and what was cut.
+  card('I5 fit and cover', [
+    picture('wide-t1', { size: 'sm', backgroundColor: T3 }),
+    picture('tall-t2', { size: 'sm', backgroundColor: T3 }),
+    picture('target-wide', { aspectMode: 'cover' }),
+    picture('target-tall', { aspectMode: 'cover' }),
+    picture('target-wide', { aspectRatio: '3:1' }),
+  ]),
+  card('I6 align, gravity, margin', [
+    flat(0, { size: 'sm', aspectRatio: '2:1', align: 'start' }),
+    flat(1, { size: 'sm', aspectRatio: '2:1', align: 'end' }),
+    row([bar(DARK, { flex: 0, width: '10px', height: '100px' }), flat(0, { size: 'xs', gravity: 'top' }), flat(1, { size: 'xs', gravity: 'center' }), flat(2, { size: 'xs', gravity: 'bottom' })]),
+    box([flat(0, { size: 'xs', aspectRatio: '2:1' }), flat(1, { size: 'xs', aspectRatio: '2:1', margin: 'xl' }), flat(2, { size: 'xs', aspectRatio: '2:1', margin: 'none' })], { spacing: 'md' }),
+  ]),
+  // In a row each picture has a share of the width: narrower than its share,
+  // wider than it, not flexing, and filling it.
+  card('I7 images in a row', [
+    row([flat(0, { aspectRatio: '2:1' }), flat(1, { aspectRatio: '2:1' })]),
+    row([flat(0, { size: 'lg' }), flat(1, { size: 'lg' }), flat(2, { size: 'lg' }), flat(3, { size: 'lg' })]),
+    row([flat(0, { size: 'xs', flex: 0 }), flat(1, { size: 'xs', flex: 2 }), flat(2, { size: 'xs', flex: 1 })]),
+    row([flat(0, { size: 'full', aspectRatio: '2:1' }), flat(1, { size: 'full', aspectRatio: '2:1' })], { spacing: 'md' }),
+  ]),
+  heroCard('I8 hero full 20:13 cover', picture('target-wide', { size: 'full', aspectRatio: '20:13', aspectMode: 'cover' })),
+  heroCard('I9 hero of the default size', picture('t1')),
+  heroCard('I10 hero full 1:1 fit', picture('wide-t1', { size: 'full', backgroundColor: T3 })),
+  heroCard('I11 hero full 20:13 cover, kilo', flat(2, { size: 'full', aspectRatio: '20:13' }), 'kilo'),
+  // Icons: as wide and as high as their size, unless a ratio says wider.
+  card('I12 icon sizes, ratio', [
+    baseline([icon('t0', { size: 'xxs' }), icon('t1', { size: 'xs' }), icon('t2', { size: 'sm' }), icon('t3'), icon('dark', { size: 'lg' })]),
+    baseline([icon('t0', { size: 'xl' }), icon('t1', { size: 'xxl' }), icon('t2', { size: '3xl' }), icon('t3', { size: '4xl' })]),
+    baseline([icon('t0', { size: '5xl' }), icon('t2', { size: '30px' }), icon('wide-t1', { aspectRatio: '2:1' })]),
+    baseline([icon('wide-t1', { size: 'xl' }), icon('tall-t2', { size: 'xl' }), icon('t0', { size: 'xl', aspectRatio: '3:1' })]),
+  ]),
+  // Icons sit on the baseline of the text beside them; the tint behind is the line.
+  card('I13 baseline boxes', [
+    lined([icon('t0'), icon('t1'), text('md 測試Abc')]),
+    lined([icon('t0'), text('xxl 測試', { size: 'xxl' })]),
+    lined([icon('t0', { size: 'xxl' }), text('xs 測試Abc', { size: 'xs' })]),
+    lined([icon('t0'), icon('t1'), icon('t2')], { spacing: 'md' }),
+    lined([icon('t0'), icon('t1', { margin: 'xl' }), icon('t2', { margin: 'none' })], { spacing: 'sm' }),
+    lined([icon('t0'), text('4.0'), icon('t1')]),
+    lined([icon('t0'), text('4.0', { flex: 0 }), icon('t1')]),
+    lined([text('xs', { size: 'xs', flex: 0 }), text('xxl', { size: 'xxl', flex: 0 }), icon('t0')]),
+  ]),
+];
+
 const carousel: FlexMessage = { type: 'flex', altText: 'Calibration carousel (10 cards)', contents: { type: 'carousel', contents: cards } };
 
 // One single bubble per size, with no padding set: the tinted boxes sit at the
@@ -182,12 +269,25 @@ const each: { name: string; message: FlexMessage }[] = [
   ...singles.map((message) => ({ name: message.altText.replace('Calibration bubble ', 's-').replace(' with footer', '-footer'), message })),
   { name: 'carousel', message: carousel },
   ...extras.map((contents, i) => ({ name: `c${i + 11}`, message: { type: 'flex' as const, altText: `Calibration card C${i + 11}`, contents } })),
+  ...images.map((contents, i) => ({ name: `i${String(i + 1).padStart(2, '0')}`, message: { type: 'flex' as const, altText: `Calibration card I${i + 1}`, contents } })),
 ];
 
 /** The flat colours a screenshot is searched for. */
 const palette = [RED, ...TINTS, DARK, '#17c950', '#dcdfe5'];
 
-export const calibration = { carousel, singles, extras: each.slice(-extras.length).map(({ message }) => message), each, palette, rulerColor: RED, cardRuler: 200, singleRuler: RULER };
+export const calibration = {
+  carousel,
+  singles,
+  extras: each.filter(({ name }) => /^c1[1-9]$/.test(name)).map(({ message }) => message),
+  images: each.filter(({ name }) => name.startsWith('i')).map(({ message }) => message),
+  each,
+  palette,
+  rulerColor: RED,
+  cardRuler: 200,
+  singleRuler: RULER,
+  /** Where the pictures are fetched from; the files are in calibration/images/. */
+  pictures: PICTURES,
+};
 
 if (import.meta.main) {
   const { values } = parseArgs({ options: { push: { type: 'string' }, validate: { type: 'boolean' }, 'env-file': { type: 'string' } } });
@@ -196,6 +296,7 @@ if (import.meta.main) {
   await writeFile(join(dir, 'carousel.json'), `${JSON.stringify(carousel, null, 2)}\n`);
   await writeFile(join(dir, 'singles.json'), `${JSON.stringify(singles, null, 2)}\n`);
   await writeFile(join(dir, 'extras.json'), `${JSON.stringify(calibration.extras, null, 2)}\n`);
+  await writeFile(join(dir, 'images.json'), `${JSON.stringify(calibration.images, null, 2)}\n`);
   console.log(`wrote calibration/carousel.json (${cards.length} cards) and calibration/singles.json (${singles.length} bubbles)`);
 
   if (values.push || values.validate) {
@@ -218,7 +319,7 @@ if (import.meta.main) {
     }
     // At most five messages per request.
     const batches: FlexMessage[][] = [[carousel]];
-    for (const list of [singles, calibration.extras]) for (let i = 0; i < list.length; i += 5) batches.push(list.slice(i, i + 5));
+    for (const list of [singles, calibration.extras, calibration.images]) for (let i = 0; i < list.length; i += 5) batches.push(list.slice(i, i + 5));
     let failed = false;
     for (const messages of batches) {
       const url = values.push ? `${API}/v2/bot/message/push` : `${API}/v2/bot/message/validate/push`;

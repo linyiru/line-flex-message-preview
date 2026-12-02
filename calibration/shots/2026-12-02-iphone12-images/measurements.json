@@ -1,0 +1,1000 @@
+{
+  "date": "2026-12-02",
+  "device": {
+    "model": "iPhone 12",
+    "productType": "iPhone13,2",
+    "os": "iOS 26.6.2 (23G90)",
+    "appearance": "dark",
+    "textSize": "Large"
+  },
+  "line": {
+    "version": "26.19.0"
+  },
+  "note": null,
+  "screenWidth": 390,
+  "scale": 3,
+  "bubbles": {
+    "i01": {
+      "altText": "Calibration card I1",
+      "message": "eeba6c7d95db757abd71f19f9464d95dfad6f2f39bff9fd1d11af06f11defecf",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 516
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 130,
+          "y": 72,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 120,
+          "y": 120,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 110,
+          "y": 188,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "color": "#fff3c4",
+          "x": 100,
+          "y": 276,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 90,
+          "y": 384,
+          "width": 120,
+          "height": 120
+        }
+      ]
+    },
+    "i02": {
+      "altText": "Calibration card I2",
+      "message": "6976b0c3e957aa46afc45c7a7fcdbcf991ba2d6a593ff6fd211c5a3205d4d16b",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 416
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 80,
+          "y": 72,
+          "width": 140,
+          "height": 46.67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 70,
+          "y": 126.67,
+          "width": 160,
+          "height": 53.33
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 60,
+          "y": 188,
+          "width": 180,
+          "height": 60
+        },
+        {
+          "color": "#fff3c4",
+          "x": 50,
+          "y": 256,
+          "width": 200,
+          "height": 66.67
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 40,
+          "y": 330.67,
+          "width": 220,
+          "height": 73.33
+        }
+      ]
+    },
+    "i03": {
+      "altText": "Calibration card I3",
+      "message": "e54c0da19099a3c069b059d3ab88c9a525d66979da3045253dd6191d9208b89e",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 452
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 69
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 81,
+          "y": 149,
+          "width": 138,
+          "height": 69
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 90,
+          "y": 226,
+          "width": 120,
+          "height": 60
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 294,
+          "width": 276,
+          "height": 69
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 371,
+          "width": 276,
+          "height": 69
+        }
+      ]
+    },
+    "i04": {
+      "altText": "Calibration card I4",
+      "message": "fa2667e192bb7dd5b324be444e57e45012c7742b8f17204e16cf4c18526f65d9",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 519.67
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 110,
+          "y": 72,
+          "width": 80,
+          "height": 52
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 110,
+          "y": 132,
+          "width": 80,
+          "height": 45
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 110,
+          "y": 185,
+          "width": 80,
+          "height": 26.67
+        },
+        {
+          "color": "#fff3c4",
+          "x": 110,
+          "y": 219.67,
+          "width": 80,
+          "height": 160
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 130,
+          "y": 387.67,
+          "width": 40,
+          "height": 120
+        }
+      ]
+    },
+    "i05": {
+      "altText": "Calibration card I5",
+      "message": "ae6e9a23d5a163490e953b82e631cd986fb038b7afec2a47efc47d7739cfe254",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 509.33
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#fff3c4",
+          "x": 110,
+          "y": 72,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 110,
+          "y": 92,
+          "width": 80,
+          "height": 40
+        },
+        {
+          "color": "#fff3c4",
+          "x": 110,
+          "y": 132,
+          "width": 80,
+          "height": 20
+        },
+        {
+          "color": "#fff3c4",
+          "x": 110,
+          "y": 160,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 130,
+          "y": 160,
+          "width": 40,
+          "height": 80
+        },
+        {
+          "color": "#333333",
+          "x": 100,
+          "y": 248,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 125,
+          "y": 273,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "color": "#333333",
+          "x": 100,
+          "y": 356,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 125,
+          "y": 381,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "color": "#333333",
+          "x": 116.67,
+          "y": 464,
+          "width": 66.67,
+          "height": 33.33
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 141.67,
+          "y": 472.33,
+          "width": 16.67,
+          "height": 16.67
+        }
+      ]
+    },
+    "i06": {
+      "altText": "Calibration card I6",
+      "message": "9e9a2a51d80d01470db48dbca88569ff8d7e71fc62117bddd5634923da4891f3",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 394
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 72,
+          "width": 80,
+          "height": 40
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 208,
+          "y": 120,
+          "width": 80,
+          "height": 40
+        },
+        {
+          "color": "#333333",
+          "x": 12,
+          "y": 168,
+          "width": 10,
+          "height": 100
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 36.33,
+          "y": 168,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 125,
+          "y": 188,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 213.67,
+          "y": 208,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 120,
+          "y": 276,
+          "width": 60,
+          "height": 30
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 120,
+          "y": 322,
+          "width": 60,
+          "height": 30
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 120,
+          "y": 352,
+          "width": 60,
+          "height": 30
+        }
+      ]
+    },
+    "i07": {
+      "altText": "Calibration card I7",
+      "message": "fdfe26d6bd22866620b077cf65c16d878a84c654f43f50428e635167a2f241be",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 354
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 31,
+          "y": 72,
+          "width": 100,
+          "height": 50
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 169,
+          "y": 72,
+          "width": 100,
+          "height": 50
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 130,
+          "width": 69,
+          "height": 69
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 81,
+          "y": 130,
+          "width": 69,
+          "height": 69
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 150,
+          "y": 130,
+          "width": 69,
+          "height": 69
+        },
+        {
+          "color": "#fff3c4",
+          "x": 219,
+          "y": 130,
+          "width": 69,
+          "height": 69
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 207,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 114,
+          "y": 207,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 222,
+          "y": 207,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 275,
+          "width": 134,
+          "height": 67
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 154,
+          "y": 275,
+          "width": 134,
+          "height": 67
+        }
+      ]
+    },
+    "i08": {
+      "altText": "Calibration card I8",
+      "message": "f7c8a4d3e3036724ec6dc8a556cf736a9199b6466c04b847a886a7f9f52353bc",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 263
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0,
+          "y": 0,
+          "width": 300,
+          "height": 195
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 101.33,
+          "y": 49,
+          "width": 97.33,
+          "height": 97
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 207,
+          "width": 200,
+          "height": 20
+        }
+      ]
+    },
+    "i09": {
+      "altText": "Calibration card I9",
+      "message": "c4100ff8aa8f8a53b59d9050db79995c8e52be681a248a5067d618ad57e6f2dd",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 168
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#d6ffd6",
+          "x": 100,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 112,
+          "width": 200,
+          "height": 20
+        }
+      ]
+    },
+    "i10": {
+      "altText": "Calibration card I10",
+      "message": "3b25d272fc3e1d4591f8b72cb61b815cb347a12c293c8e3c2894a46f3b22f1d6",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 368
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#fff3c4",
+          "x": 0,
+          "y": 0,
+          "width": 300,
+          "height": 75
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 0,
+          "y": 75,
+          "width": 300,
+          "height": 150
+        },
+        {
+          "color": "#fff3c4",
+          "x": 0,
+          "y": 225,
+          "width": 300,
+          "height": 75
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 312,
+          "width": 200,
+          "height": 20
+        }
+      ]
+    },
+    "i11": {
+      "altText": "Calibration card I11",
+      "message": "2e0aa83d3e3942d2d0671501755209f99bded340a8ac472d045af304f06333b3",
+      "left": 44,
+      "bubble": {
+        "width": 260,
+        "height": 237
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#d6e4ff",
+          "x": 0,
+          "y": 0,
+          "width": 260,
+          "height": 169
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 181,
+          "width": 200,
+          "height": 20
+        }
+      ]
+    },
+    "i12": {
+      "altText": "Calibration card I12",
+      "message": "08d45fde0b5643f0c4bb670e97b7bc65cd6911615260197bddd5241523909e2d",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 271
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#333333",
+          "x": 66,
+          "y": 72,
+          "width": 19,
+          "height": 19
+        },
+        {
+          "color": "#fff3c4",
+          "x": 50,
+          "y": 75,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 36,
+          "y": 77,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 23,
+          "y": 78,
+          "width": 13,
+          "height": 13
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 80,
+          "width": 11,
+          "height": 11
+        },
+        {
+          "color": "#fff3c4",
+          "x": 98,
+          "y": 99,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 63,
+          "y": 112,
+          "width": 35,
+          "height": 35
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 34,
+          "y": 118,
+          "width": 29,
+          "height": 29
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 125,
+          "width": 22,
+          "height": 22
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 12,
+          "y": 155,
+          "width": 74,
+          "height": 74
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 86,
+          "y": 199,
+          "width": 30,
+          "height": 30
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 116,
+          "y": 213,
+          "width": 32,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 39.33,
+          "y": 237,
+          "width": 11,
+          "height": 22
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 78,
+          "y": 237,
+          "width": 22,
+          "height": 22
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 12,
+          "y": 242.33,
+          "width": 22,
+          "height": 11
+        }
+      ]
+    },
+    "i13": {
+      "altText": "Calibration card I13",
+      "message": "7897d31619fbd792c42e2304cd0b8d3400afe44ac1da7d1be851d6f2d5a1b045",
+      "left": 44,
+      "bubble": {
+        "width": 300,
+        "height": 335.33
+      },
+      "rulerScale": 3,
+      "boxes": [
+        {
+          "color": "#333333",
+          "x": 0.33,
+          "y": 0,
+          "width": 299.33,
+          "height": 32
+        },
+        {
+          "color": "#ff0000",
+          "x": 12,
+          "y": 44,
+          "width": 200,
+          "height": 20
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 72,
+          "width": 276,
+          "height": 20.33
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 72,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 36,
+          "y": 72,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 100.33,
+          "width": 276,
+          "height": 35
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 111.67,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 143.33,
+          "width": 276,
+          "height": 32.67
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 143.33,
+          "width": 29,
+          "height": 29
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 184,
+          "width": 276,
+          "height": 16
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 184,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 44,
+          "y": 184,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 68,
+          "y": 184,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 208,
+          "width": 276,
+          "height": 16
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 208,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 52,
+          "y": 208,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6e4ff",
+          "x": 68,
+          "y": 208,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 232,
+          "width": 276,
+          "height": 20
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 232,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 264,
+          "y": 232,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 260,
+          "width": 276,
+          "height": 20.33
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 20,
+          "y": 260,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#d6ffd6",
+          "x": 59.33,
+          "y": 260,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "color": "#fff3c4",
+          "x": 12,
+          "y": 288.33,
+          "width": 276,
+          "height": 35
+        },
+        {
+          "color": "#ffd6d6",
+          "x": 68,
+          "y": 299.67,
+          "width": 16,
+          "height": 16
+        }
+      ]
+    }
+  }
+}

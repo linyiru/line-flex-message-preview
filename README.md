@@ -11,8 +11,8 @@ previewed before it is sent.
   against a deliberately hostile stylesheet.
 - **Measured, not guessed.** LINE does not publish how Flex Messages are drawn.
   Every metric here is a recorded measurement ([docs/measurements.md](docs/measurements.md)),
-  and the layout is compared box by box with screenshots of LINE on an iPhone
-  and with LINE's Flex Message Simulator.
+  and the layout, pictures and icons included, is compared box by box with
+  screenshots of LINE on an iPhone and with LINE's Flex Message Simulator.
 - **Safe with untrusted messages.** No value from the JSON is ever written into
   markup or CSS as-is, and actions are reported as events, never followed.
 - **A validator** held to LINE's own answers about 458 single-rule messages,
@@ -186,7 +186,8 @@ There are two references one could aim for, and they disagree:
 | a line break in text without `wrap` | a space | a new line |
 | separator | takes half a px | drawn over the edge of the next component |
 | carousel | 8 px before and between bubbles | 7 px before, 9 px between |
-| how it is checked | 910 measurements of 29 calibration bubbles, each within 1 px of screenshots of LINE on an iPhone 12 (`pnpm test:device`) | 311 cases, 3 488 boxes and computed styles within 0.02 px of a reconstruction of the Simulator (`pnpm test:parity`) |
+| icon | a box of its size, standing on the text's baseline | part of a line of text, 1.4 times its size high |
+| how it is checked | 1 408 measurements of 42 calibration bubbles, each within 1 px of screenshots of LINE on an iPhone 12 (`pnpm test:device`) | 311 cases, 3 488 boxes and computed styles within 0.02 px of a reconstruction of the Simulator (`pnpm test:parity`) |
 
 The `simulator` profile exists so that everything the two have in common
 (spacing, sizes, flex behaviour, paddings, colours) can be regression-tested
@@ -200,8 +201,6 @@ the measurement on another phone are in [calibration/](calibration/README.md).
 
 - **Other phones.** The `ios` profile is measured on one iPhone (390 px wide,
   3x, dark mode, default text size). Android has not been measured at all.
-- **Images, icons and baseline boxes on a phone.** The calibration messages
-  hold no images, so these are drawn with the Simulator's values.
 - **Exact line breaks.** A line that is full to within a pixel or two can
   break one character earlier or later than on the phone.
 - **`adjustMode: shrink-to-fit`, `scaling`, animated images.** Accepted by

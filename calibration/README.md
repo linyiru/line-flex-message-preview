@@ -44,8 +44,31 @@ the measurements.
   | C18 | `width`, `maxWidth`, `justifyContent`, `alignItems`, the four paddings |
   | C19 | primary and secondary buttons, by their default colours |
 
+- `images.json`: thirteen cards with pictures and icons.
+
+  | card | measures |
+  |---|---|
+  | I1, I2 | image width at every size keyword |
+  | I3 | `full`, `50%`, `120px`, and sizes wider than the box |
+  | I4 | `aspectRatio` 20:13, 16:9, 3:1, 1:2, 1:3 |
+  | I5 | a picture of another ratio than its frame: `fit` over a background colour, and `cover` |
+  | I6 | `align`, `gravity`, `margin` and `spacing` on images |
+  | I7 | images in a row: narrower and wider than their share, `flex`, `full` |
+  | I8 to I11 | a hero image: `full` and cut, of the default size, fitted, and in a kilo bubble |
+  | I12 | icon sizes, an icon's `aspectRatio`, pictures that are not square |
+  | I13 | baseline boxes: icons beside text of other sizes, `spacing`, `margin`, `flex` |
+
+  The pictures are in `images/`, drawn by `scripts/calibration-images.ts`:
+  flat colours of the same palette, so that a picture is measured like any
+  tinted box, two of them with a square in the middle that shows how a picture
+  was scaled and cut. A phone fetches them from this repository, by the URL
+  of the commit that added them; to change a picture, add a new one and point
+  the cards at the new commit. Within one row of a card each colour appears
+  once, because the reader takes the whole stretch of a colour in a row for
+  one box.
+
 For a capture the carousel's cards are also sent one by one, as single bubbles:
-29 messages in all.
+42 messages in all.
 
 ## A round, on an iPhone
 
@@ -66,9 +89,10 @@ phone, and nothing on it has to be touched during the capture.
 3. Leave the text size settings of iOS and of LINE at their defaults. Open the
    chat with the channel on the phone, scrolled to the bottom, and keep the
    phone unlocked.
-4. Send and capture. This **does** deliver, 29 messages to that one account.
-   Each message is pushed on its own and the phone is screenshotted a few
-   seconds later, when the new bubble sits whole at the bottom of the chat:
+4. Send and capture. This **does** deliver, 42 messages to that one account
+   (`--only i01,i02` sends fewer). Each message is pushed on its own and the
+   phone is screenshotted a few seconds later, when the new bubble sits whole
+   at the bottom of the chat; give pictures time to load with `--settle 9000`:
 
    ```sh
    xcrun devicectl list devices
@@ -114,3 +138,4 @@ bubble would need the bubble's edge found some other way.
 | directory | phone | result |
 |---|---|---|
 | `shots/2026-12-02-iphone12/` | iPhone 12 (iPhone13,2), iOS 26.6.2, LINE 26.19.0, 390 px wide at 3x, dark mode, default iOS text size | after the changes it led to: 910 of 910 measurements of 29 bubbles within 1 px |
+| `shots/2026-12-02-iphone12-images/` | the same phone, the 13 cards of `images.json` | images as drawn before, 11 cards within 1 px untouched; after the change to icons it led to: 498 of 498 measurements of 13 bubbles within 1 px |

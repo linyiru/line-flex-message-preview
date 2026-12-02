@@ -77,6 +77,12 @@ export interface Profile {
    * Simulator) or shows as a space, leaving one line (a phone).
    */
   readonly unwrappedLineBreaks: boolean;
+  /**
+   * Whether an icon is set in a line of text of its own size, which is then
+   * as high as that line (the Simulator), or is a box as high as its size
+   * whose lower edge sits on the baseline of the text beside it (a phone).
+   */
+  readonly iconInLine: boolean;
   /** Whether `maxLines` clamps wrapped text. */
   readonly maxLines: boolean;
   /** Whether `lineSpacing` adds space between lines. */
@@ -147,6 +153,7 @@ export const simulatorProfile: Profile = Object.freeze({
   lineHeight: '1.4',
   textBoxExtra: 0,
   unwrappedLineBreaks: true,
+  iconInLine: true,
   maxLines: false,
   lineSpacing: false,
 });
@@ -169,6 +176,7 @@ export const iosProfile: Profile = Object.freeze({
   lineHeight: '1.1934em',
   textBoxExtra: 0.37,
   unwrappedLineBreaks: false,
+  iconInLine: false,
   maxLines: true,
   lineSpacing: true,
 });

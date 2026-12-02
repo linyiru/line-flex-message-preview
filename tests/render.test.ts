@@ -164,6 +164,15 @@ test('a spacer is a fixed gap along its parent, md by default, and takes no keyw
   assert.equal(declarations(row, /<div class="c spacer[^"]*"/), 'flex:none!important;width:8px!important;height:1px!important;');
 });
 
+test('an icon is a box sitting on the baseline on a phone, and part of a line of text in the Simulator', () => {
+  const message = { type: 'bubble', body: { type: 'box', layout: 'baseline', contents: [{ type: 'icon', url: 'https://example.com/a.png', size: 'xl', aspectRatio: '2:1' }, { type: 'text', text: 'a' }] } };
+  const ios = renderToString(message);
+  assert.match(ios, /\.ico \{ display: block; height: 1em; object-fit: contain; \}/);
+  assert.equal(declarations(ios, /<div class="c icon[^"]*"/), 'flex:none!important;font-size:22px!important;');
+  assert.equal(declarations(ios, /<img class="ico[^"]*"/), 'width:2em!important;');
+  assert.match(renderToString(message, { profile: 'simulator' }), /\.ico \{ display: inline-block; height: 1em; vertical-align: baseline; object-fit: contain; \}/);
+});
+
 test('annotate marks every component with its JSON Pointer', () => {
   const html = renderToString(bubble({ type: 'text', text: 'a' }, { type: 'separator' }), { annotate: true });
   for (const path of ['', '/body', '/body/contents/0', '/body/contents/1']) assert.ok(html.includes(`data-path="${path}"`), path);

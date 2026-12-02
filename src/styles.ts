@@ -118,7 +118,12 @@ ${separator(profile)}
 .frame > .fit { object-fit: contain; }
 .frame > .cover { object-fit: cover; }
 
-.ico { display: inline-block; height: 1em; vertical-align: baseline; object-fit: contain; }
+${
+  profile.iconInLine
+    ? '.ico { display: inline-block; height: 1em; vertical-align: baseline; object-fit: contain; }'
+    : // A block has no baseline of its own, so a baseline box takes its lower edge for one.
+      '.ico { display: block; height: 1em; object-fit: contain; }'
+}
 
 .carousel { overflow-x: auto; scrollbar-width: none; }
 .carousel::-webkit-scrollbar { display: none; }

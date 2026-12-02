@@ -35,6 +35,7 @@ export interface DeviceMeasurements {
 }
 
 export const BACKGROUND = '#1a1a1a';
+const PICTURES = `${pathToFileURL(join(import.meta.dirname, '..', '..', 'calibration', 'images')).href}/`;
 
 export const digest = (message: unknown) => createHash('sha256').update(JSON.stringify(message)).digest('hex');
 
@@ -56,12 +57,15 @@ export async function previewOf(
   try {
     const page = join(work, 'page.html');
     const shot = join(work, 'page.png');
+    // The pictures are read from calibration/images/ rather than fetched, and
+    // at once, so that the photograph does not depend on the network.
+    const html = renderToString(message, { profile: options.profile }).replaceAll(calibration.pictures, PICTURES).replaceAll(' loading="lazy"', '');
     // The preview is given the width of the phone's screen, as a page showing
     // a chat would give it.
     await writeFile(
       page,
       `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>html,body{margin:0}body{background:${BACKGROUND};padding:20px}div{width:${options.screenWidth}px}</style>` +
-        `<div>${renderToString(message, { profile: options.profile })}</div></html>`,
+        `<div>${html}</div></html>`,
     );
     await screenshot(pathToFileURL(page).href, shot, { width: 800, height: 900, scale: options.scale });
     const image = decodePng(await readFile(shot));
