@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { FlexBox, FlexBubble, FlexComponent, FlexMessage, FlexText } from '../src/types.ts';
 
-const TINTS = ['#ffd6d6', '#d6ffd6', '#d6e4ff', '#fff3c4'];
+export const TINTS = ['#ffd6d6', '#d6ffd6', '#d6e4ff', '#fff3c4'];
 const RED = '#ff0000';
 const LONG = '一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊己庚辛壬癸 0123456789 子丑寅卯辰巳午未申酉戌亥';
 const SHORT = '一二三四五六七八九十 The quick brown fox jumps over the lazy dog 甲乙丙丁戊';
@@ -75,7 +75,7 @@ const cards: FlexBubble[] = [
 // A second round, sent one by one and not part of the carousel: what the first
 // ten cards left unmeasured.
 const [T0, T1, T2, T3] = TINTS as [string, string, string, string];
-const DARK = '#333333';
+export const DARK = '#333333';
 // Separators and borders are black, which is not a colour that gets measured:
 // what is read is where they leave the tinted boxes.
 const BLACK = '#000000';
