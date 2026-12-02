@@ -8,9 +8,11 @@
 //            That includes unknown properties: LINE's parser refuses them
 //            with "unknown field".
 //   warning  Something the preview cannot show faithfully, so the preview
-//            may differ from the phone; or a deprecated component.
+//            may differ from the phone; a deprecated component; or a number
+//            or boolean where LINE's documentation asks for a string and
+//            LINE takes it all the same.
 
-import { isNonNegativeInteger, isObject, parseAngle, parseAspectRatio, parseColor, parseHttpsUrl, parseLength } from './values.ts';
+import { isActionUri, isNonNegativeInteger, isObject, lookup, parseAngle, parseAspectRatio, parseColor, parseHttpsUrl, parseLength } from './values.ts';
 
 export type IssueSeverity = 'error' | 'warning';
 
@@ -192,6 +194,72 @@ const NOT_RENDERED: Readonly<Record<string, readonly string[]>> = {
   image: ['animated'],
 };
 
+/** The action types LINE accepts in a Flex message, and every property each one takes. */
+export const ACTION_PROPERTIES: Readonly<Record<string, readonly string[]>> = {
+  uri: ['type', 'label', 'uri', 'altUri'],
+  message: ['type', 'label', 'text'],
+  postback: ['type', 'label', 'data', 'displayText', 'text', 'inputOption', 'fillInText'],
+  datetimepicker: ['type', 'label', 'data', 'mode', 'initial', 'max', 'min'],
+  clipboard: ['type', 'label', 'clipboardText'],
+};
+/** Action types of the Messaging API that LINE refuses in a Flex message. */
+export const ACTIONS_NOT_IN_FLEX: readonly string[] = ['camera', 'cameraRoll', 'location', 'richmenuswitch'];
+const URI_SCHEMES: readonly string[] = ['http', 'https', 'line', 'tel', 'mailto'];
+const DESKTOP_URI_SCHEMES: readonly string[] = ['http', 'https', 'tel', 'mailto'];
+export const POSTBACK_INPUT_OPTIONS: readonly string[] = ['closeRichMenu', 'openRichMenu', 'openKeyboard', 'openVoice'];
+export const PICKER_MODES: readonly string[] = ['date', 'time', 'datetime'];
+const PICKER_FORMATS: Readonly<Record<string, string>> = { date: 'YYYY-MM-DD', time: 'HH:mm', datetime: 'YYYY-MM-DDTHH:mm' };
+/** Limits LINE counts in characters, where an emoji is one. */
+const MAX_LABEL = 40;
+const MAX_ACTION_TEXT = 300;
+/** Limits LINE counts in UTF-16 code units, where most emoji are two. */
+const MAX_ACTION_DATA = 300;
+const MAX_CLIPBOARD_TEXT = 1000;
+const MAX_ALT_TEXT = 1500;
+
+const DAY = 24 * 60;
+const FIRST_DAY = Date.UTC(1900, 0, 1) / 86_400_000;
+const LAST_DAY = Date.UTC(2100, 11, 31) / 86_400_000;
+
+/** Days since 1970 of a `YYYY-MM-DD` date that exists; LINE takes 1900-01-01 to 2100-12-31. */
+function parseDay(value: string): number | undefined {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined;
+  const days = date.getTime() / 86_400_000;
+  return days >= FIRST_DAY && days <= LAST_DAY ? days : undefined;
+}
+
+/** Minutes into the day of an `HH:mm` time. LINE also takes 24:00; this returns it as a whole day. */
+function parseMinutes(value: string): number | undefined {
+  const match = /^(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const [hours, minutes] = [Number(match[1]), Number(match[2])];
+  if (hours === 24 && minutes === 0) return DAY;
+  return hours < 24 && minutes < 60 ? hours * 60 + minutes : undefined;
+}
+
+/**
+ * A datetimepicker value as a number that orders the way LINE orders them, or
+ * undefined where LINE rejects the format. 24:00 is 00:00 in a time, and the
+ * start of the next day in a datetime.
+ */
+function parsePickerValue(value: string, mode: string): number | undefined {
+  if (mode === 'date') return parseDay(value);
+  if (mode === 'time') {
+    const minutes = parseMinutes(value);
+    return minutes === undefined ? undefined : minutes % DAY;
+  }
+  const match = /^(.{10})[Tt](.{5})$/.exec(value);
+  const day = match?.[1] ? parseDay(match[1]) : undefined;
+  const minutes = match?.[2] ? parseMinutes(match[2]) : undefined;
+  if (day === undefined || minutes === undefined) return undefined;
+  const moment = day * DAY + minutes;
+  return moment < (LAST_DAY + 1) * DAY ? moment : undefined;
+}
+
 /** LINE allows boxes nested up to this many levels; the outermost box is level 1. */
 const MAX_BOX_DEPTH = 20;
 
@@ -253,9 +321,134 @@ class Validator {
     }
   }
 
-  action(value: unknown, path: string): void {
-    if (!isObject(value) || typeof value.type !== 'string') {
+  /**
+   * A string of an action or of the message. `units` counts UTF-16 code units
+   * rather than characters. Returns whether a usable value is there.
+   */
+  string(owner: Json, key: string, path: string, opts: { required?: boolean; max?: number; units?: boolean; coerced?: boolean } = {}): boolean {
+    const value = owner[key];
+    const at = pointer(path, key);
+    if (value === undefined || value === null) {
+      if (opts.required) this.add('error', 'missing-property', path, `A ${String(owner.type)} action requires ${key}.`);
+      return false;
+    }
+    if (opts.coerced && (typeof value === 'number' || typeof value === 'boolean')) {
+      const shown = key === 'label' ? ', which this preview does not show' : '';
+      this.add('warning', 'invalid-value', at, `${key} should be a string; LINE also takes a number or a boolean here${shown}.`);
+      return true;
+    }
+    if (typeof value !== 'string') {
+      this.add('error', 'invalid-value', at, `${key} must be a string; got ${describe(value)}.`);
+      return false;
+    }
+    if (value === '') {
+      this.add('error', 'invalid-value', at, `${key} must not be empty.`);
+      return false;
+    }
+    if (opts.max !== undefined && (opts.units ? value.length : [...value].length) > opts.max) {
+      const unit = opts.units ? 'UTF-16 code units (most emoji count as two)' : 'characters';
+      this.add('error', 'invalid-value', at, `${key} must be at most ${opts.max} ${unit}.`);
+    }
+    return true;
+  }
+
+  /** `on` is the component the action belongs to, where that changes what LINE asks of it. */
+  action(value: unknown, path: string, on?: 'button' | 'video'): void {
+    // LINE reads null as no action, which a button may not be without.
+    if (value === null && on !== 'button') return;
+    if (!isObject(value)) {
       this.add('error', 'invalid-value', path, 'action must be an action object with a type.');
+      return;
+    }
+    const type = value.type;
+    const properties = lookup(ACTION_PROPERTIES, type);
+    if (!properties || typeof type !== 'string') {
+      const why = typeof type === 'string' && ACTIONS_NOT_IN_FLEX.includes(type) ? `A ${type} action cannot be used in a Flex message` : `Unknown action type ${describe(type)}`;
+      this.add('error', 'invalid-value', path, `${why}; the types are ${Object.keys(ACTION_PROPERTIES).join(', ')}.`);
+      return;
+    }
+    for (const key of Object.keys(value)) {
+      if (!properties.includes(key)) this.add('error', 'unknown-property', pointer(path, key), `A ${type} action has no property ${describe(key)}.`);
+    }
+    if (on === 'video' && type !== 'uri') this.add('error', 'invalid-value', path, 'The action of a video must be a uri action.');
+    if ((value.label === undefined || value.label === null) && on) {
+      this.add('error', 'missing-property', path, `The action of a ${on} requires a label.`);
+    } else {
+      this.string(value, 'label', path, { max: MAX_LABEL, coerced: true });
+    }
+
+    switch (type) {
+      case 'uri':
+        if (this.string(value, 'uri', path, { required: true }) && !isActionUri(value.uri, { schemes: URI_SCHEMES, ascii: true })) {
+          this.add('error', 'invalid-value', pointer(path, 'uri'), `uri must be an ${URI_SCHEMES.join(', ')} URI in ASCII, with anything else percent-encoded; got ${describe(value.uri)}.`);
+        }
+        this.altUri(value.altUri, pointer(path, 'altUri'));
+        return;
+      case 'message':
+        this.string(value, 'text', path, { required: true, max: MAX_ACTION_TEXT });
+        return;
+      case 'postback':
+        this.string(value, 'data', path, { required: true, max: MAX_ACTION_DATA, units: true, coerced: true });
+        this.string(value, 'displayText', path, { max: MAX_ACTION_TEXT });
+        this.string(value, 'text', path, { max: MAX_ACTION_TEXT });
+        this.string(value, 'fillInText', path, { max: MAX_ACTION_TEXT });
+        if (value.text !== undefined && value.displayText !== undefined) {
+          this.add('error', 'invalid-value', path, 'A postback action cannot have both text and displayText.');
+        }
+        if (value.inputOption !== undefined) this.value(enumOf(...POSTBACK_INPUT_OPTIONS), value.inputOption, pointer(path, 'inputOption'), 'inputOption');
+        return;
+      case 'datetimepicker':
+        this.string(value, 'data', path, { required: true, max: MAX_ACTION_DATA, units: true, coerced: true });
+        this.picker(value, path);
+        return;
+      case 'clipboard':
+        this.string(value, 'clipboardText', path, { required: true, max: MAX_CLIPBOARD_TEXT, units: true });
+        return;
+    }
+  }
+
+  altUri(value: unknown, path: string): void {
+    if (value === undefined || value === null) return;
+    if (!isObject(value)) {
+      this.add('error', 'invalid-value', path, 'altUri must be an object with a desktop URI.');
+      return;
+    }
+    for (const key of Object.keys(value)) {
+      if (key !== 'desktop') this.add('error', 'unknown-property', pointer(path, key), `altUri has no property ${describe(key)}.`);
+    }
+    const desktop = value.desktop;
+    if (desktop !== undefined && desktop !== null && !isActionUri(desktop, { schemes: DESKTOP_URI_SCHEMES, ascii: false })) {
+      this.add('error', 'invalid-value', pointer(path, 'desktop'), `desktop must be an ${DESKTOP_URI_SCHEMES.join(', ')} URI; got ${describe(desktop)}.`);
+    }
+  }
+
+  /** The mode of a datetimepicker, and its initial, min and max: their format, and their order. */
+  picker(action: Json, path: string): void {
+    const mode = action.mode;
+    if (mode === undefined || mode === null) {
+      this.add('error', 'missing-property', path, 'A datetimepicker action requires mode.');
+      return;
+    }
+    if (typeof mode !== 'string' || !PICKER_MODES.includes(mode)) {
+      this.value(enumOf(...PICKER_MODES), mode, pointer(path, 'mode'), 'mode');
+      return;
+    }
+    const moments: Record<string, number | undefined> = {};
+    for (const key of ['min', 'initial', 'max']) {
+      const value = action[key];
+      // LINE reads an empty string, like null, as not given.
+      if (value === undefined || value === null || value === '') continue;
+      const moment = typeof value === 'string' ? parsePickerValue(value, mode) : undefined;
+      if (moment === undefined) {
+        const range = mode === 'time' ? '' : ', from 1900-01-01 to 2100-12-31';
+        this.add('error', 'invalid-value', pointer(path, key), `${key} must be ${PICKER_FORMATS[mode]} for mode ${mode}${range}; got ${describe(value)}.`);
+        return;
+      }
+      moments[key] = moment;
+    }
+    const { min = -Infinity, initial, max = Infinity } = moments;
+    if (min > max || (initial !== undefined && (initial < min || initial > max))) {
+      this.add('error', 'invalid-value', path, 'min, initial and max must be in that order.');
     }
   }
 
@@ -317,7 +510,7 @@ class Validator {
       }
       if (value === undefined) continue;
       this.value(rule, value, pointer(path, key), key);
-      if (key === 'action') this.action(value, pointer(path, key));
+      if (key === 'action') this.action(value, pointer(path, key), type === 'button' || type === 'video' ? type : undefined);
       if (key === 'background') this.gradient(value, pointer(path, key));
     }
     for (const key of NOT_RENDERED[type] ?? []) {
@@ -358,9 +551,6 @@ class Validator {
       }
       case 'button':
         require('action');
-        if (isObject(node.action) && (typeof node.action.label !== 'string' || node.action.label === '')) {
-          this.add('error', 'missing-property', pointer(path, 'action'), 'The action of a button requires a label.');
-        }
         return;
       case 'span':
         if (node.text === undefined) this.add('error', 'missing-property', path, 'span requires text.');
@@ -494,8 +684,11 @@ export function validate(input: unknown): Issue[] {
     }
   }
   if (isObject(value) && value.type === 'flex') {
-    if (typeof value.altText !== 'string' || value.altText === '') {
+    // LINE refuses an altText of nothing but whitespace, a zero-width space included.
+    if (value.altText === undefined || value.altText === null) {
       validator.add('error', 'missing-property', '', 'A flex message requires altText, a non-empty string.');
+    } else if (validator.string(value, 'altText', '', { max: MAX_ALT_TEXT, units: true, coerced: true }) && typeof value.altText === 'string' && !/[^\s\u200b]/.test(value.altText)) {
+      validator.add('error', 'invalid-value', '/altText', 'altText must not be blank.');
     }
     validator.container(value.contents, '/contents');
   } else {

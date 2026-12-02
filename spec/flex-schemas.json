@@ -829,6 +829,139 @@
           "type": "string"
         }
       }
+    },
+    "Action": {
+      "required": [],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "mapping": {
+        "camera": "CameraAction",
+        "cameraRoll": "CameraRollAction",
+        "clipboard": "ClipboardAction",
+        "datetimepicker": "DatetimePickerAction",
+        "location": "LocationAction",
+        "message": "MessageAction",
+        "postback": "PostbackAction",
+        "richmenuswitch": "RichMenuSwitchAction",
+        "uri": "URIAction"
+      }
+    },
+    "CameraAction": {
+      "required": [],
+      "properties": {}
+    },
+    "CameraRollAction": {
+      "required": [],
+      "properties": {}
+    },
+    "ClipboardAction": {
+      "required": [
+        "clipboardText"
+      ],
+      "properties": {
+        "clipboardText": {
+          "type": "string"
+        }
+      }
+    },
+    "DatetimePickerAction": {
+      "required": [],
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "date",
+            "time",
+            "datetime"
+          ]
+        },
+        "initial": {
+          "type": "string"
+        },
+        "max": {
+          "type": "string"
+        },
+        "min": {
+          "type": "string"
+        }
+      }
+    },
+    "LocationAction": {
+      "required": [],
+      "properties": {}
+    },
+    "MessageAction": {
+      "required": [],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "PostbackAction": {
+      "required": [],
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "displayText": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "inputOption": {
+          "type": "string",
+          "enum": [
+            "closeRichMenu",
+            "openRichMenu",
+            "openKeyboard",
+            "openVoice"
+          ]
+        },
+        "fillInText": {
+          "type": "string"
+        }
+      }
+    },
+    "RichMenuSwitchAction": {
+      "required": [],
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "richMenuAliasId": {
+          "type": "string"
+        }
+      }
+    },
+    "URIAction": {
+      "required": [],
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "altUri": {
+          "ref": "AltUri"
+        }
+      }
+    },
+    "AltUri": {
+      "required": [],
+      "properties": {
+        "desktop": {
+          "type": "string"
+        }
+      }
     }
   }
 }

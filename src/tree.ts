@@ -92,7 +92,8 @@ function isAbsolute(node: Json): boolean {
 
 function setAction(v: VNode, node: Json, path: string): void {
   if (isObject(node.action) && typeof node.action.type === 'string') {
-    v.action = { action: node.action as FlexAction, path };
+    // As the message has it: reported, not validated, so its properties may not be what the type says.
+    v.action = { action: node.action as unknown as FlexAction, path };
     v.classes.push('act');
   }
 }

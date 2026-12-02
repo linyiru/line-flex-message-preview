@@ -1,8 +1,9 @@
 // Tracks LINE's published Flex Message schema.
 //
 // LINE publishes its API as OpenAPI (github.com/line/line-openapi, Apache-2.0).
-// spec/flex-schemas.json is a digest of the Flex* schemas in messaging-api.yml:
-// for each schema, its properties, their enums and what is required.
+// spec/flex-schemas.json is a digest of the Flex* schemas in messaging-api.yml
+// and of the schemas of the actions: for each schema, its properties, their
+// enums and what is required.
 // tests/spec.test.ts checks that validate() knows every property in it.
 //
 //   node scripts/spec-snapshot.ts --check    exit 1 if upstream differs from the snapshot
@@ -143,14 +144,14 @@ function digest(schema: Node): SchemaDigest {
   return out;
 }
 
-/** Extracts every `Flex*` schema from the text of messaging-api.yml. */
+/** Extracts every `Flex*` schema, and those of the actions, from the text of messaging-api.yml. */
 export function extract(yaml: string): Record<string, SchemaDigest> {
   const lines = yaml.split('\n');
   const start = lines.findIndex((line) => /^ {2}schemas:\s*$/.test(line));
   if (start < 0) throw new Error('components.schemas not found');
   const out: Record<string, SchemaDigest> = {};
   for (let i = start + 1; i < lines.length; i++) {
-    const header = /^ {4}(Flex\w*):\s*$/.exec(lines[i]!);
+    const header = /^ {4}(Flex\w*|(?!\w*Imagemap)\w*Action|AltUri):\s*$/.exec(lines[i]!);
     if (!header) continue;
     let end = i + 1;
     while (end < lines.length && (lines[end]!.trim() === '' || /^ {5,}/.test(lines[end]!))) end++;

@@ -7,7 +7,16 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { iosProfile, validate } from '../src/index.ts';
-import { BLOCK_STYLE_PROPERTIES, BUBBLE_PROPERTIES, COMPONENT_RULES, UNDOCUMENTED_COMPONENTS } from '../src/validate.ts';
+import {
+  ACTION_PROPERTIES,
+  ACTIONS_NOT_IN_FLEX,
+  BLOCK_STYLE_PROPERTIES,
+  BUBBLE_PROPERTIES,
+  COMPONENT_RULES,
+  PICKER_MODES,
+  POSTBACK_INPUT_OPTIONS,
+  UNDOCUMENTED_COMPONENTS,
+} from '../src/validate.ts';
 import { extract, type SchemaDigest } from '../scripts/spec-snapshot.ts';
 
 const snapshot = JSON.parse(await readFile(new URL('../spec/flex-schemas.json', import.meta.url), 'utf8')) as {
@@ -65,6 +74,23 @@ test('required properties upstream are required here', () => {
       assert.ok(errors.length > 0, `${type} without ${required} is rejected`);
     }
   }
+});
+
+test('every action type upstream is either known here or one LINE refuses in a Flex message', () => {
+  const upstream = Object.keys(schema('Action').mapping ?? {});
+  assert.deepEqual(sorted([...Object.keys(ACTION_PROPERTIES), ...ACTIONS_NOT_IN_FLEX]), sorted(upstream));
+});
+
+test('every action has exactly the properties upstream lists, and the same enums', () => {
+  const shared = Object.keys(schema('Action').properties);
+  for (const [type, properties] of Object.entries(ACTION_PROPERTIES)) {
+    const name = schema('Action').mapping?.[type];
+    assert.ok(name, `${type} is an action upstream`);
+    assert.deepEqual(sorted(properties), sorted([...shared, ...Object.keys(schema(name).properties)]), `${type} (${name})`);
+  }
+  assert.deepEqual(Object.keys(schema('AltUri').properties), ['desktop']);
+  assert.deepEqual(sorted(POSTBACK_INPUT_OPTIONS), sorted(schema('PostbackAction').properties.inputOption?.enum ?? []));
+  assert.deepEqual(sorted(PICKER_MODES), sorted(schema('DatetimePickerAction').properties.mode?.enum ?? []));
 });
 
 test('bubble, block style and carousel match upstream', () => {

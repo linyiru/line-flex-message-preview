@@ -1417,6 +1417,2413 @@
     "styles separator colour": {
       "status": 200,
       "recorded": "2026-12-02"
+    },
+    "action is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action is a string": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action type is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown action type",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action type unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must be specified",
+          "property": "/body/contents/0/action"
+        },
+        {
+          "message": "unknown action type",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/colour"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action unknown property on a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/colour"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action camera": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "{0} action is not available for flex message"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action cameraRoll": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "{0} action is not available for flex message"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action location": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "{0} action is not available for flex message"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action richmenuswitch": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "{0} action is not available for flex message"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label 40 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action label 41 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must not be longer than 40 characters",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label 40 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action label 41 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must not be longer than 40 characters",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label empty on a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/label"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label 41 characters on a text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must not be longer than 40 characters",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "bubble action with a bad uri": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "box action with a bad uri": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "image action with a bad uri": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri missing": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri http": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri scheme in capitals": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri line scheme": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri tel": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri mailto": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri sms": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri javascript": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri data": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri ftp": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri without scheme": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri scheme and nothing else": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with an encoded space": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with cjk": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with encoded cjk": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri 1001 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri 10000 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop https": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop http": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop line scheme": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop tel": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop mailto": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop javascript": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri empty object": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri unknown property": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/altUri/mobile"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri is a string": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/altUri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message action without text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action text empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action text is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action text 300 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message action text 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action text 300 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message action text 301 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action on a text without text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback without data": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback data empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback data 300 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 300",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback data 300 cjk": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data 301 cjk": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 300",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback data 150 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data 151 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 300",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback displayText 300 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback displayText 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/displayText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback displayText 300 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback displayText empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/displayText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback legacy text": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback legacy text 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback text and displayText": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "can not put `text` and `displayText` at same time.",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption closeRichMenu": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption openRichMenu": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption openKeyboard": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption openVoice": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/inputOption"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText with openKeyboard": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText without openKeyboard": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText 300 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/fillInText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/fillInText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker without mode": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/mode"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker mode unknown": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/mode"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker without data": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker data empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker data 301 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 300",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker data 151 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 300",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date with initial, min and max": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date initial with slashes": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date initial is a time": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date initial month 13": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date initial february 30": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date initial without zeros": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time initial": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time initial 24:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time initial 23:59": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time initial without zero": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time initial with seconds": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime initial with T": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime initial with t": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime initial with a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime initial is a date": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker min after max": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker min equals max": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial after max": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial before min": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time min after max": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "clipboard without text": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be specified",
+          "property": "/body/contents/0/action/clipboardText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard text empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/clipboardText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard text 1000 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "clipboard text 1001 characters": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 1000",
+          "property": "/body/contents/0/action/clipboardText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard text 500 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "clipboard text 501 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "size must be between 0 and 1000",
+          "property": "/body/contents/0/action/clipboardText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText empty": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText 1500 characters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message altText 1501 characters": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "Length must be between 0 and 1500",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText 750 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message altText 751 emoji": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "Length must be between 0 and 1500",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message with an unknown property": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message with sender": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message with quickReply": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "button action is null": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "bubble action is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action is an array": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action label is a number": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action label is true": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "action label is an object": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/label"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "action label of a space": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri action with the text of a message action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message action with the data of a postback": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback with the uri of a uri action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard with the text of a message action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker with the displayText of a postback": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "unknown field",
+          "property": "/body/contents/0/action/displayText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "hero image action without label": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video action": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video action is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video action without label": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "`label` must be specified",
+          "property": "/hero/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video action with an empty label": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/hero/action/label"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video action tel": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "video message action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be an uri action",
+          "property": "/hero/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "video postback action": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be an uri action",
+          "property": "/hero/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri tel and nothing else": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri mailto and nothing else": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri https and a colon": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri line scheme and slashes": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri line scheme without slashes": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri https without slashes": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri https with one slash": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri https with three slashes": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri https with only a query": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri https with only a fragment": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri without a path": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with query and fragment": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with an empty fragment": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with two fragments": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with punctuation": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with braces": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a pipe": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with angle brackets": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with square brackets": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with square brackets in the query": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with quotes": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a backslash": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a caret": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a backtick": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a bare percent": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a bad escape": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a tab": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a line break": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a delete character": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a leading space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a trailing space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with a cjk host": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with emoji in the query": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with an accented letter": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with an ipv6 host": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri with userinfo": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with a port": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri with an ip address": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri localhost over http": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri host without a dot": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri scheme in mixed case": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri scheme starting with a digit": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri TEL in capitals": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri LINE in capitals": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri MAILTO in capitals": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri mailto with a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri mailto with an encoded space": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri mailto with square brackets": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "Invalid action URI"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri tel with plus and dashes": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "uri tel with a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/uri"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/uri"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "uri tel with letters": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop with cjk": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop with emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop with a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop with an ideographic space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop with braces": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop without scheme": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop scheme in capitals": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop scheme and nothing else": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop tel and nothing else": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        },
+        {
+          "message": "invalid uri",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri desktop ftp": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid uri scheme",
+          "property": "/body/contents/0/action/altUri/desktop"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "altUri beside a line uri": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message action text of a space": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data of a space": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data is a number": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data is true": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback data is an object": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/data"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback displayText is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/displayText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback displayText 301 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/displayText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback legacy text empty": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must be non-empty text",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback legacy text 300 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback legacy text 301 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/text"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback inputOption is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/inputOption"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText 300 emoji": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "postback fillInText 301 emoji": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "must not be longer than 300 characters",
+          "property": "/body/contents/0/action/fillInText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "clipboard text is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/clipboardText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker mode is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid property",
+          "property": "/body/contents/0/action/mode"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker data is a number": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial is a number": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial is null": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial empty": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial of a space": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker min empty": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker max empty": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker min is a time": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/min"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker max with slashes": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/max"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial equals min": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker initial equals max": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date 1899-12-31": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date 1900-01-01": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date 2100-12-31": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date 2101-01-01": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date february 29 of a leap year": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date february 29 of a common year": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date april 31": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker date day 00": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time 00:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time 24:01": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time 25:00": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time 23:60": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time max 24:00 with initial 23:00": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time min 24:00 with max 00:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker time min 24:00 with max 23:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime 24:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime with seconds": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime with a zone": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime 1899-12-31T23:59": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime 1900-01-01T00:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime 2100-12-31T23:59": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime 2100-12-31T24:00": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid datetime format for the specified mode",
+          "property": "/body/contents/0/action/initial"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min after max": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min with t before max with T": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min 24:00 with max 23:00 that day": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min 24:00 with max 00:00 the next day": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min 00:00 the next day with max 24:00": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "datetimepicker datetime min 00:01 the next day with max 24:00": {
+      "status": 400,
+      "message": "A message (messages[0]) in the request body is invalid",
+      "details": [
+        {
+          "message": "invalid date time order",
+          "property": "/body/contents/0/action"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message without altText": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText is null": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText is a number": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message altText is true": {
+      "status": 200,
+      "recorded": "2026-12-02"
+    },
+    "message altText is an object": {
+      "status": 400,
+      "message": "The property, 'messages[0].altText', in the request body is invalid (line: 1, column: 39)",
+      "recorded": "2026-12-02"
+    },
+    "message altText of a space": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText of line breaks": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText of an ideographic space": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText of a no-break space": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message altText of a zero-width space": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].altText"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message without contents": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].contents"
+        }
+      ],
+      "recorded": "2026-12-02"
+    },
+    "message contents is null": {
+      "status": 400,
+      "message": "The request body has 1 error(s)",
+      "details": [
+        {
+          "message": "May not be empty",
+          "property": "messages[0].contents"
+        }
+      ],
+      "recorded": "2026-12-02"
     }
   }
 }

@@ -16,7 +16,7 @@ Change a value in `src/profile.ts` only together with its entry here.
 | **S2** | Layout comparison in Chrome 158 (macOS) between this package's `simulator` profile and a reconstruction of the Simulator: the HTML produced by [lis186/line-flex-message-skill](https://github.com/lis186/line-flex-message-skill) at `db1df486` (MIT; its authors verified it against the Simulator's output for 292 single-property probes on 2026-10-24) styled by S1. `pnpm test:parity`: 311 cases, 3 488 boxes and as many computed styles, all within 0.02 px | 2026-12-02 | first-hand comparison, third-party reconstruction |
 | **S3** | iPhone measurements published by lis186/line-flex-message-skill (`references/device-ios.md`, `tests/device/ios-expected.json` at `db1df486`): a calibration carousel pushed to LINE for iOS on an iPhone with a 1290×2796 screen (430 pt wide, 3x), dark mode, default iOS and LINE text sizes, measured from screenshots against a 200 px ruler. iOS and LINE app versions are not stated | 2026-10-24 | third-party; repeated and extended by S6, which replaces it wherever the two overlap |
 | **S4** | LINE's answers recorded by the same project for its 292 probes (`tests/data/probe-results.json`): 289 accepted, 3 rejected with `unknown field` | 2026-10-24 | third-party |
-| **S5** | LINE's own verdict on 178 single-rule messages, through its `validate/push` endpoint, which delivers nothing. Cases in `tests/line-cases.ts`, answers in `spec/line-verdicts.json`: 79 accepted, 99 rejected, each with LINE's reason | 2026-12-02 | first-hand |
+| **S5** | LINE's own verdict on 458 single-rule messages, through its `validate/push` endpoint, which delivers nothing. Cases in `tests/line-cases.ts`, answers in `spec/line-verdicts.json`: 195 accepted, 263 rejected, each with LINE's reason | 2026-12-02 | first-hand |
 | **S6** | This project's own measurement of LINE for iOS. The 29 calibration messages of `calibration/*.json` were pushed one at a time to an iPhone 12 (iPhone13,2; iOS 26.6.2, build 23G90; LINE 26.19.0; screen 390 px wide at 3x; dark mode; iOS text size at its default, "Large"), and the phone was screenshotted over USB at its own resolution after each (`scripts/device-capture.ts`). `scripts/lib/measure.ts` read the bubble and every tinted box out of each screenshot; the ruler in every one of them measured 3.000 screenshot px per px. The bubbles cut from the screenshots and all the numbers are in `calibration/shots/2026-12-02-iphone12/`. Not recorded: LINE's own font size setting | 2026-12-02 | first-hand |
 
 Nothing from S1 is copied into this repository: the numbers were read from it,
@@ -116,7 +116,7 @@ What that comparison does not see, and a look at the pictures does:
 
 ## What LINE accepts (source S5)
 
-`validate()` is held to all 178 recorded verdicts by
+`validate()` is held to all 458 recorded verdicts by
 `tests/line-verdicts.test.ts`. Rules found this way that neither LINE's
 documentation pages nor its OpenAPI document state:
 
@@ -125,7 +125,6 @@ documentation pages nor its OpenAPI document state:
 - A baseline box may hold only icon, text, filler and spacer.
 - A video may only be the hero of a kilo, mega or giga bubble that is not in a
   carousel; its `altContent` must be a box or an image.
-- The action of a button needs a non-empty `label`; actions elsewhere do not.
 - A span needs non-empty `text`.
 - A gradient angle must be at least `0deg` and less than `360deg`.
 - Margins, spacing, paddings and `lineSpacing` may not be negative; offsets may.
@@ -134,6 +133,53 @@ documentation pages nor its OpenAPI document state:
   document, is still accepted, with `size` xs…xxl and nothing else, and only
   as the first or the last component of its box ("spacer must be the fist or
   last element of the box").
+
+### Actions
+
+LINE's reference describes actions for the Messaging API as a whole. In a
+Flex message, as recorded:
+
+- **Types.** `uri`, `message`, `postback`, `datetimepicker` and `clipboard`.
+  `camera`, `cameraRoll`, `location` and `richmenuswitch` are refused ("action
+  is not available for flex message"). Each type takes its own properties and
+  no other's (`unknown field`).
+- **Where.** `action: null` counts as no action, except on a button, which
+  must have one. The action of a button or of a video needs a `label`;
+  elsewhere it is optional. A video takes only a `uri` action.
+- **`label`.** Not empty, at most 40 characters. A space alone will do.
+- **`uri`.** Scheme `http`, `https`, `line`, `tel` or `mailto`, in any case,
+  with something after it (`https://` and `tel:` are refused; `https:a` is
+  not). ASCII only: a CJK path, an accented letter or an emoji is refused
+  unless percent-encoded. Refused as well: whitespace anywhere, `" < > \ ^`
+  `` ` `` `{ | }`, square brackets (an IPv6 host included), a `%` that does
+  not start an escape, and a second `#`. No length limit was found: 10 000
+  characters pass.
+- **`altUri.desktop`.** `http`, `https`, `tel` or `mailto`, but not `line`.
+  It may hold characters outside ASCII, though not spaces.
+- **`message`.** `text`, not empty, at most 300 characters.
+- **`postback`.** `data`, not empty. `displayText`, the older `text` and
+  `fillInText`, when given, not empty and at most 300 characters; `text` and
+  `displayText` not together. `inputOption` is one of four, and `fillInText`
+  is accepted without `openKeyboard`.
+- **`datetimepicker`.** `data` and `mode`. `initial`, `min` and `max` are
+  `2026-12-02`, `10:00` or `2026-12-02T10:00` (or with `t`) by mode: zeros
+  kept, no seconds, no zone, a date that exists, from 1900-01-01 to
+  2100-12-31. `24:00` is taken, as 00:00 in a time and as the start of the
+  next day in a datetime. `min` ≤ `initial` ≤ `max`, equal allowed. An empty
+  string counts as not given.
+- **`clipboard`.** `clipboardText`, not empty.
+- **How length is counted.** `label`, the `text` of a message action, and
+  `displayText`, `text` and `fillInText` of a postback are counted in
+  characters: 300 emoji pass. `data` (300), `clipboardText` (1000) and
+  `altText` (1500) are counted in UTF-16 code units, where most emoji are
+  two: 150 emoji of `data` pass and 151 do not.
+- **`altText`.** Must hold something other than whitespace; a zero-width
+  space does not count. Other properties of the message, known to LINE or
+  not, pass.
+- **Numbers for strings.** LINE takes a number or a boolean as `label`,
+  `data` and `altText`, and not as `uri`, `text`, `displayText` or
+  `clipboardText`. What a phone then shows was not looked at; `validate()`
+  gives a warning.
 
 ## Not measured yet
 

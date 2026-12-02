@@ -17,12 +17,53 @@ export type Px = `${number}px`;
 /** `"50%"` */
 export type Percent = `${number}%`;
 
-/** An action object. The renderer never executes actions; it only reports them. */
-export interface FlexAction {
-  type: string;
+// The actions LINE accepts in a Flex message. Of the Messaging API's other
+// actions, LINE refuses camera, cameraRoll, location and richmenuswitch here.
+// The renderer never executes an action; it only reports it.
+
+interface ActionBase {
+  /** At most 40 characters. Required on a button and on a video. */
   label?: string;
-  [key: string]: unknown;
 }
+
+export interface FlexUriAction extends ActionBase {
+  type: 'uri';
+  /** http, https, line, tel or mailto; ASCII only. */
+  uri: string;
+  altUri?: { desktop?: string };
+}
+
+export interface FlexMessageAction extends ActionBase {
+  type: 'message';
+  text: string;
+}
+
+export interface FlexPostbackAction extends ActionBase {
+  type: 'postback';
+  data: string;
+  displayText?: string;
+  /** Deprecated by LINE in favour of displayText; the two cannot be used together. */
+  text?: string;
+  inputOption?: 'closeRichMenu' | 'openRichMenu' | 'openKeyboard' | 'openVoice';
+  fillInText?: string;
+}
+
+export interface FlexDatetimePickerAction extends ActionBase {
+  type: 'datetimepicker';
+  data: string;
+  mode: 'date' | 'time' | 'datetime';
+  /** `2026-12-02`, `10:00` or `2026-12-02T10:00`, by mode. */
+  initial?: string;
+  max?: string;
+  min?: string;
+}
+
+export interface FlexClipboardAction extends ActionBase {
+  type: 'clipboard';
+  clipboardText: string;
+}
+
+export type FlexAction = FlexUriAction | FlexMessageAction | FlexPostbackAction | FlexDatetimePickerAction | FlexClipboardAction;
 
 export interface FlexMessage {
   type: 'flex';
@@ -152,7 +193,8 @@ export interface FlexVideo {
   previewUrl: string;
   altContent: FlexBox | FlexImage;
   aspectRatio?: string;
-  action?: FlexAction;
+  /** LINE takes only a uri action here, and it needs a label. */
+  action?: FlexUriAction;
 }
 
 export interface FlexIcon extends Positioned {

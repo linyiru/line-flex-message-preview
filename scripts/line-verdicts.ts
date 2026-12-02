@@ -55,7 +55,8 @@ for (const [name, contents] of Object.entries(cases)) {
   const response = await fetch(`${API}/v2/bot/message/validate/push`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-    body: JSON.stringify({ messages: [{ type: 'flex', altText: 'case', contents }] }),
+    // A case is a bubble or carousel, or a whole message where the rule is about the message.
+    body: JSON.stringify({ messages: [contents.type === 'flex' ? contents : { type: 'flex', altText: 'case', contents }] }),
   });
   if (response.status !== 200 && response.status !== 400) throw new Error(`${name}: unexpected HTTP ${response.status} ${await response.text()}`);
   const answer = (await response.json()) as { message?: string; details?: Verdict['details'] };

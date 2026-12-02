@@ -15,8 +15,9 @@ previewed before it is sent.
   and with LINE's Flex Message Simulator.
 - **Safe with untrusted messages.** No value from the JSON is ever written into
   markup or CSS as-is, and actions are reported as events, never followed.
-- **A validator** that mirrors LINE's published schema and says which
-  properties the preview cannot show faithfully.
+- **A validator** held to LINE's own answers about 458 single-rule messages,
+  actions and `altText` included, which also says which properties the preview
+  cannot show faithfully.
 
 > **Status: 0.1.** Early: the API may still change before 1.0. See
 > [What is not done](#what-is-not-done).
@@ -79,7 +80,7 @@ Importing `…/define` registers the element. To choose the tag name or the
 moment, import `defineFlexMessageElement` from `…/element` instead; that module
 and the main entry have no side effects and are safe to import on a server.
 For a page without a bundler, `dist/flex-message.bundle.js` is the same thing
-in one file (about 29 kB minified).
+in one file (about 37 kB minified).
 
 To reserve space before the element is defined:
 
@@ -121,12 +122,21 @@ validate(message);
 ```
 
 - **`error`**: LINE rejects the message (unknown or missing properties, wrong
-  value shapes, misplaced components), or it cannot be rendered.
+  value shapes, misplaced components, an action it does not take, text over
+  its limit), or it cannot be rendered.
 - **`warning`**: LINE accepts it, but the preview will not match the phone
-  (`not-rendered`), or the component is deprecated.
+  (`not-rendered`), the component is deprecated, or a number or boolean
+  stands where LINE's documentation asks for a string.
+
+Actions are checked as LINE checks them in a Flex message: the five types it
+takes there (`uri`, `message`, `postback`, `datetimepicker`, `clipboard`),
+the properties of each, the schemes and characters of a `uri`, the formats
+and order of a datetimepicker's `initial`, `min` and `max`, and every length
+limit, each counted the way LINE counts it. So is the `altText` of a whole
+message.
 
 It is held to LINE's own answers: `spec/line-verdicts.json` records what LINE
-said about 178 single-rule messages (`tests/line-cases.ts`), and the test suite
+said about 458 single-rule messages (`tests/line-cases.ts`), and the test suite
 requires `validate()` to agree with every one of them. It is still a fast
 offline check rather than LINE's verdict on *your* message. For that, LINE has
 an endpoint that validates without delivering anything:
@@ -222,11 +232,12 @@ A message is treated as untrusted input.
 
 ## Tracking LINE
 
-- **Schema.** `spec/flex-schemas.json` is a digest of the `Flex*` schemas in
+- **Schema.** `spec/flex-schemas.json` is a digest of the `Flex*` schemas, and
+  of the schemas of the actions, in
   [LINE's OpenAPI document](https://github.com/line/line-openapi) (Apache-2.0).
   `pnpm spec:check` fails when upstream has changed; after `pnpm spec:update`,
   `tests/spec.test.ts` fails until `validate()` knows every new property and
-  the profile has a value for every new keyword.
+  action type, and the profile has a value for every new keyword.
 - **Acceptance.** `node scripts/line-verdicts.ts --env-file .env` asks LINE again about
   every case in `tests/line-cases.ts` and rewrites `spec/line-verdicts.json`;
   a changed verdict then fails `tests/line-verdicts.test.ts`.

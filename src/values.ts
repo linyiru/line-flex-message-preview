@@ -69,6 +69,25 @@ export function parseHttpsUrl(value: unknown): string | undefined {
   return url.href;
 }
 
+/** Characters a URI may not hold as they are: whitespace, controls, and `" < > \ ^ \` { | }`. */
+const URI_ILLEGAL = /[\s\u0000-\u001f\u007f-\u009f"<>\\^`{|}]/;
+
+/**
+ * Whether LINE takes `value` as the URI of an action: one of `schemes`
+ * (in any case), something after it, no character a URI cannot hold, `%`
+ * only in an escape, and one `#` at most. With `ascii`, as for the `uri` of
+ * an action, nothing outside ASCII either, and no square brackets.
+ */
+export function isActionUri(value: unknown, opts: { schemes: readonly string[]; ascii: boolean }): boolean {
+  if (typeof value !== 'string') return false;
+  const match = /^([a-z][a-z0-9+.-]*):(.+)$/is.exec(value);
+  if (!match?.[1] || !match[2] || !opts.schemes.includes(match[1].toLowerCase())) return false;
+  const rest = match[2];
+  if (rest === '//' || rest.startsWith('#')) return false;
+  if (URI_ILLEGAL.test(rest) || /%(?![0-9a-f]{2})/i.test(rest) || rest.split('#').length > 2) return false;
+  return !opts.ascii || !/[^\u0000-\u007f]|[[\]]/.test(rest);
+}
+
 export function isNonNegativeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0;
 }

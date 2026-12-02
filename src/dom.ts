@@ -6,6 +6,7 @@ import { buildTree, type VNode } from './tree.ts';
 import type { FlexAction } from './types.ts';
 
 export interface ActionTarget {
+  /** The action as the message has it. It is not validated: check a property before relying on it. */
   action: FlexAction;
   /** JSON Pointer of the component within the container. */
   path: string;
