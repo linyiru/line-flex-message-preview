@@ -173,6 +173,33 @@ test('an icon is a box sitting on the baseline on a phone, and part of a line of
   assert.match(renderToString(message, { profile: 'simulator' }), /\.ico \{ display: inline-block; height: 1em; vertical-align: baseline; object-fit: contain; \}/);
 });
 
+test('a frame draws the chat around the message: the screen, and the sender beside a bubble', () => {
+  const message = bubble({ type: 'text', text: 'a' });
+  assert.equal(renderToString(message, { frame: false }), renderToString(message), 'no frame unless asked for');
+  const framed = renderToString(message, { frame: 390 });
+  assert.match(framed, /^<flex-message profile="ios" frame="390">/);
+  assert.match(framed, /<div class="root"><div class="screen s\d+"><div class="sender s\d+"><\/div><div class="bubble s\d+">/);
+  assert.equal(declarations(framed, /<div class="screen[^"]*"/), 'width:390px!important;padding-block:12px!important;');
+  assert.equal(declarations(framed, /<div class="sender[^"]*"/), 'width:30px!important;height:30px!important;margin-inline:8px 6px!important;');
+  assert.equal(declarations(framed, /<div class="bubble[^"]*"/), 'max-width:300px!important;margin-block-start:4px!important;', 'the picture starts 4 px above the bubble');
+  assert.match(framed, /\.screen \{[^}]*background: var\(--flex-message-chat-background, #1a1a1a\);/);
+
+  const fluid = renderToString(message, { frame: true });
+  assert.match(fluid, /^<flex-message profile="ios" frame="">/);
+  assert.equal(declarations(fluid, /<div class="screen[^"]*"/), 'padding-block:12px!important;', 'as wide as the element');
+  for (const bad of [0, -1, Infinity, NaN, 5000]) assert.equal(declarations(renderToString(message, { frame: bad }), /<div class="screen[^"]*"/), 'padding-block:12px!important;', String(bad));
+});
+
+test('a giga bubble and a carousel have no sender beside them in a frame', () => {
+  const giga = renderToString({ ...bubble({ type: 'text', text: 'a' }), size: 'giga' }, { frame: 390 });
+  assert.match(giga, /<div class="screen s\d+"><div class="bubble s\d+">/);
+  assert.doesNotMatch(giga, /class="sender/);
+  const carousel = renderToString({ type: 'carousel', contents: [bubble({ type: 'text', text: 'a' })] }, { frame: 390 });
+  assert.match(carousel, /<div class="screen s\d+"><div class="carousel">/);
+  assert.doesNotMatch(carousel, /class="sender/);
+  assert.match(renderToString({}, { frame: 390 }), /<div class="root"><\/div>/, 'nothing to frame');
+});
+
 test('annotate marks every component with its JSON Pointer', () => {
   const html = renderToString(bubble({ type: 'text', text: 'a' }, { type: 'separator' }), { annotate: true });
   for (const path of ['', '/body', '/body/contents/0', '/body/contents/1']) assert.ok(html.includes(`data-path="${path}"`), path);

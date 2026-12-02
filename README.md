@@ -70,6 +70,7 @@ preview.addEventListener('flex-message-action', (event) => {
 | `message` property | The message to show. `null` goes back to the child `<script type="application/json">`, which is re-read whenever it changes. |
 | `profile` attribute | `ios` (default) or `simulator`. See [Fidelity](#fidelity). The `profile` property takes a custom `Profile` object. |
 | `annotate` attribute | Adds `data-path` (a JSON Pointer into the bubble or carousel) to every component in the shadow root. |
+| `frame` attribute | Draws the chat around the message: its background and the sender's picture, with the bubble where a phone puts it. `frame="390"` makes the screen that many px wide; `frame` alone, as wide as the element. See [Width](#width). |
 | `issues` property | The problems found at the last render. |
 | `render()` | Renders immediately instead of at the next microtask. |
 | `flex-message-render` event | After each render; `detail.issues`. |
@@ -80,7 +81,7 @@ Importing `…/define` registers the element. To choose the tag name or the
 moment, import `defineFlexMessageElement` from `…/element` instead; that module
 and the main entry have no side effects and are safe to import on a server.
 For a page without a bundler, `dist/flex-message.bundle.js` is the same thing
-in one file (about 37 kB minified).
+in one file (about 38 kB minified).
 
 To reserve space before the element is defined:
 
@@ -101,11 +102,13 @@ The result uses a [declarative shadow root](https://developer.mozilla.org/en-US/
 so it displays with no JavaScript and is isolated just the same. It contains no
 `style` attributes, so a Content-Security-Policy that allows styles by nonce is
 enough. If the element is defined later, it adopts this markup as it is.
-`renderDocument()` wraps the same output in a complete page, which is what the
-screenshot script uses:
+`renderToString(message, { frame: 390 })` draws the chat frame, as the
+`frame` attribute does. `renderDocument()` wraps the same output in a complete
+page, which is what the screenshot script uses:
 
 ```sh
 node scripts/screenshot.ts message.json out.png --profile ios --width 375
+node scripts/screenshot.ts message.json out.png --frame 390 --width 414
 ```
 
 `renderToElement(message, options)` returns a detached element for those who
@@ -157,6 +160,8 @@ exceptions:
 |---|---|
 | `--flex-message-font-family` | the system font stack (`-apple-system, …, sans-serif`) |
 | `--flex-message-bubble-background` | `#ffffff` |
+| `--flex-message-chat-background` | `#1a1a1a`, LINE's chat in dark mode; the background of the frame |
+| `--flex-message-sender-background` | `#c8e9f9`; the sender's picture in the frame. Takes any CSS background, so `url(…) center / cover` shows a picture |
 
 The font matters for fidelity: line breaks depend on glyph widths, so a preview
 on Windows or Linux will wrap long text differently from an iPhone. Heights of
@@ -168,10 +173,20 @@ The element is as wide as its container, and a bubble as wide as its size
 allows (`mega` is 300 px, for example). Two things use the container's width
 the way a phone uses its screen's: a `giga` bubble fills it but for 8 px on
 each side, and each bubble of a carousel takes 80% of it. To see those as a
-particular phone shows them, give the element that phone's width:
+particular phone shows them, give the message that phone's screen:
+
+```html
+<flex-message frame="390"></flex-message>   <!-- an iPhone 12 to 16 -->
+```
+
+The frame is the chat as far as it bears on the message: the background, the
+sender's picture 8 px from the edge, a bubble 44 px from it, and a giga
+bubble or a carousel running from edge to edge with no picture. A screen
+wider than the element stops at the element's width. Without a frame, the
+same widths come from the element's own:
 
 ```css
-flex-message { width: 390px; }   /* an iPhone 12 to 16 */
+flex-message { width: 390px; }
 ```
 
 ## Fidelity
@@ -187,7 +202,7 @@ There are two references one could aim for, and they disagree:
 | separator | takes half a px | drawn over the edge of the next component |
 | carousel | 8 px before and between bubbles | 7 px before, 9 px between |
 | icon | a box of its size, standing on the text's baseline | part of a line of text, 1.4 times its size high |
-| how it is checked | 1 408 measurements of 42 calibration bubbles, each within 1 px of screenshots of LINE on an iPhone 12 (`pnpm test:device`) | 311 cases, 3 488 boxes and computed styles within 0.02 px of a reconstruction of the Simulator (`pnpm test:parity`) |
+| how it is checked | 1 610 measurements of 42 calibration bubbles in their chat frame, each within 1 px of screenshots of LINE on an iPhone 12 (`pnpm test:device`) | 311 cases, 3 488 boxes and computed styles within 0.02 px of a reconstruction of the Simulator (`pnpm test:parity`) |
 
 The `simulator` profile exists so that everything the two have in common
 (spacing, sizes, flex behaviour, paddings, colours) can be regression-tested
@@ -206,7 +221,10 @@ the measurement on another phone are in [calibration/](calibration/README.md).
 - **`adjustMode: shrink-to-fit`, `scaling`, animated images.** Accepted by
   `validate()` with a `not-rendered` warning, drawn as if absent.
 - **Video.** The `altContent` is shown in its place.
-- **A chat frame** (header, avatar, bubble tail) around the message.
+- **The rest of the chat.** The frame is the background and the sender's
+  picture. The time beside or under a bubble, the title bar and the input bar
+  are not drawn, and the background is dark mode's: light mode has not been
+  measured.
 - **Browsers.** Tested in Chrome 158. The features used need Chrome 111,
   Safari 16.4 or Firefox 123 for the static output; the element falls back to a
   `<style>` element where constructable stylesheets are missing. Safari and

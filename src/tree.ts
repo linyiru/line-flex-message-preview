@@ -34,6 +34,18 @@ export interface TreeOptions {
   profile: Profile;
   /** Adds `data-path` (a JSON Pointer into the container) to every component. */
   annotate?: boolean;
+  /**
+   * Draws the chat around the message: its background and, beside a bubble,
+   * the sender's picture. A number is the width of the phone's screen in px;
+   * `true` makes the screen as wide as the element.
+   */
+  frame?: boolean | number;
+}
+
+/** The screen width a `frame` option or attribute asks for, if it names one. */
+export function frameWidth(frame: unknown): number | undefined {
+  const width = typeof frame === 'string' && frame.trim() !== '' ? Number(frame) : frame;
+  return typeof width === 'number' && Number.isFinite(width) && width > 0 && width <= 4096 ? width : undefined;
 }
 
 type Json = Record<string, unknown>;
@@ -540,7 +552,31 @@ export function buildTree(input: unknown, options: TreeOptions): VNode {
   const ctx: Ctx = { profile: options.profile, annotate: options.annotate === true, inAbsolute: false };
   const root = h('div', ['root']);
   const container = containerOf(input);
-  if (container?.type === 'bubble') root.children.push(bubble(container, '', ctx));
-  else if (container?.type === 'carousel') root.children.push(carousel(container, ctx));
+  let message: VNode | undefined;
+  if (container?.type === 'bubble') message = bubble(container, '', ctx);
+  else if (container?.type === 'carousel') message = carousel(container, ctx);
+  if (!message) return root;
+  if (options.frame === undefined || options.frame === false) {
+    root.children.push(message);
+    return root;
+  }
+
+  const { frame } = options.profile;
+  const screen = h('div', ['screen']);
+  const width = frameWidth(options.frame);
+  if (width !== undefined) screen.style.set('width', px(width));
+  screen.style.set('padding-block', px(frame.padding));
+  // A phone shows the sender's picture beside a bubble, but not beside a giga
+  // bubble or a carousel, which run from one edge of the screen to the other.
+  if (container?.type === 'bubble' && container.size !== 'giga') {
+    const sender = h('div', ['sender']);
+    sender.style.set('width', px(frame.sender.size));
+    sender.style.set('height', px(frame.sender.size));
+    sender.style.set('margin-inline', `${px(frame.sender.inset)} ${px(frame.sender.gap)}`);
+    screen.children.push(sender);
+    message.style.set('margin-block-start', px(frame.sender.rise));
+  }
+  screen.children.push(message);
+  root.children.push(screen);
   return root;
 }

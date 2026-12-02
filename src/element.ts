@@ -12,7 +12,7 @@
 import { actionAt, renderToElement, type ActionTarget } from './dom.ts';
 import { resolveProfile, type Profile } from './profile.ts';
 import { stylesheetFor } from './styles.ts';
-import { containerOf } from './tree.ts';
+import { containerOf, frameWidth } from './tree.ts';
 import { validate, type Issue } from './validate.ts';
 
 export interface FlexMessageRenderDetail {
@@ -53,7 +53,7 @@ function applyStyles(root: ShadowRoot, profile: Profile): void {
 }
 
 export class FlexMessageElement extends Base {
-  static readonly observedAttributes = ['profile', 'annotate'];
+  static readonly observedAttributes = ['profile', 'annotate', 'frame'];
 
   #message: unknown = undefined;
   #hasMessage = false;
@@ -151,7 +151,8 @@ export class FlexMessageElement extends Base {
     if (source !== undefined) issues = validate(source);
 
     const profile = this.#profile ?? resolveProfile(this.getAttribute('profile'));
-    const content = renderToElement(parsed, { profile, annotate: this.hasAttribute('annotate') }, this.ownerDocument);
+    const frame = this.getAttribute('frame');
+    const content = renderToElement(parsed, { profile, annotate: this.hasAttribute('annotate'), frame: frame === null ? false : (frameWidth(frame) ?? true) }, this.ownerDocument);
     content.setAttribute('data-rendered', '');
     if (source !== undefined && !containerOf(parsed)?.type) {
       const error = this.ownerDocument.createElement('div');

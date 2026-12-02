@@ -41,7 +41,7 @@ for (const entry of (await readdir(shots, { withFileTypes: true })).filter((e) =
       continue;
     }
     const preview = await previewOf(name, message, { profile: 'ios', screenWidth: measurements.screenWidth, scale: measurements.scale });
-    tally(compare(name, phone, preview.measurement), TOLERANCE, results);
+    tally(compare(name, phone, preview), TOLERANCE, results);
   }
   for (const row of results.failures) console.log(`DIFF ${entry} ${row.name} ${row.field}: phone ${row.device}, preview ${row.preview}`);
   if (results.failures.length) failed = true;

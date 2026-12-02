@@ -134,6 +134,17 @@ ${
 .track .block { flex: none; }
 .track .block.body { flex: 1 0 auto; }
 
+/* The chat around the message, when a frame is asked for. */
+.screen {
+  display: flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--flex-message-chat-background, ${profile.frame.background});
+}
+.screen > .carousel { flex: 1 1 0px; min-width: 0; }
+.sender { flex: none; border-radius: 50%; background: var(--flex-message-sender-background, ${profile.frame.sender.color}); }
+
 .error {
   padding: 8px 12px;
   border-radius: 8px;

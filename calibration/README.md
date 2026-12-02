@@ -122,11 +122,12 @@ phone, and nothing on it has to be touched during the capture.
 ## How a screenshot is read
 
 `scripts/lib/measure.ts` finds the lowest red ruler (the newest message), the
-bubble around it, and inside the bubble every stretch of one of the palette's
-flat colours, as rectangles in CSS px from the bubble's top left corner. The
+bubble around it, the sender's picture left of it, and inside the bubble every
+stretch of one of the palette's flat colours, as rectangles in CSS px from the
+bubble's top left corner. The
 preview goes through exactly the same: it is rendered in Chrome at the phone's
-pixel density, in a box as wide as the phone's screen, photographed, and read
-by the same code. So what is compared is two pictures, not a picture with a
+pixel density, in its chat frame on a screen as wide as the phone's,
+photographed, and read by the same code. So what is compared is two pictures, not a picture with a
 layout engine's opinion of itself.
 
 It was written against LINE in dark mode, and relies on the chat background
@@ -137,5 +138,8 @@ bubble would need the bubble's edge found some other way.
 
 | directory | phone | result |
 |---|---|---|
-| `shots/2026-12-02-iphone12/` | iPhone 12 (iPhone13,2), iOS 26.6.2, LINE 26.19.0, 390 px wide at 3x, dark mode, default iOS text size | after the changes it led to: 910 of 910 measurements of 29 bubbles within 1 px |
-| `shots/2026-12-02-iphone12-images/` | the same phone, the 13 cards of `images.json` | images as drawn before, 11 cards within 1 px untouched; after the change to icons it led to: 498 of 498 measurements of 13 bubbles within 1 px |
+| `shots/2026-12-02-iphone12/` | iPhone 12 (iPhone13,2), iOS 26.6.2, LINE 26.19.0, 390 px wide at 3x, dark mode, default iOS text size | after the changes it led to: 1 047 of 1 047 measurements of 29 bubbles within 1 px |
+| `shots/2026-12-02-iphone12-images/` | the same phone, the 13 cards of `images.json` | images as drawn before, 11 cards within 1 px untouched; after the change to icons it led to: 563 of 563 measurements of 13 bubbles within 1 px |
+
+The counts include where each bubble starts on the screen and the sender's
+picture beside it, which the preview draws in its chat frame.

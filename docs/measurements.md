@@ -104,15 +104,31 @@ otherwise, and the card named is where to look in
 | giga | 8 px kept on each side | 374 px wide on a 390 px screen, 8 px from its left edge |
 | carousel | 8 px before the first bubble and 8 px between bubbles; each bubble 80% of the width that is left between the leading and trailing gaps | first card 8 px from the screen's edge and 299.33 px wide (80% of 390 − 16 is 299.2), the second 8 px after it. All cards as tall as the tallest. The trailing gap, 8 px, is assumed: the end of the carousel was not on screen |
 
-Not drawn by this package, but measured: a single bubble other than giga
-starts 44 px from the left edge of the screen, after the sender's picture.
+### The chat around a message
 
-`pnpm test:device` renders the same 42 messages, photographs them in Chrome at
-3x in a box 390 px wide, reads the photographs with the same code that read
-the phone's, and compares: 1 408 of 1 408 measurements (the size of each
-bubble, and the place and size of each of 331 boxes of a known colour) are
+Drawn when a frame is asked for (`frame`), with either profile. Read off the
+screenshots of S6 and S7, in which every one of the 42 messages agrees:
+
+| metric | value | what was measured |
+|---|---|---|
+| chat background | `#1a1a1a` | dark mode. Light mode was not measured: `--flex-message-chat-background` sets another |
+| a bubble | 44 px from the left edge of the screen | 40 bubbles, nano to mega |
+| the sender's picture | a circle 30 px across, 8 px from the left edge of the screen, its top 4 px above the bubble's | 40 bubbles. The placeholder drawn for it is `#c8e9f9`, the colour of the picture LINE shows for an account that has none; the figure on that picture is not drawn |
+| a giga bubble, a carousel | 8 px from the left edge, with no picture beside it | one of each |
+| space above and below | 12 px | a choice, not a measurement: a chat has other messages there |
+
+Measured but not drawn: the time. Under a mega or a giga bubble its text
+starts 8.3 px below the bubble and ends 6 px short of the bubble's right
+edge; under a carousel it ends 6 px short of the screen's right edge; beside
+a narrower bubble (kilo and smaller) it stands to the right, at the bottom.
+
+`pnpm test:device` renders the same 42 messages in their frame, on a screen
+390 px wide, photographs them in Chrome at 3x, reads the photographs with the
+same code that read the phone's, and compares: 1 610 of 1 610 measurements
+(where each bubble starts and its size, the sender's picture where there is
+one, and the place and size of each of 331 boxes of a known colour) are
 within 1 px of the phone, the largest difference being 1 px (Chrome 158 on
-macOS, 2026-12-02): 910 from the 29 messages of S6 and 498 from the 13 of S7.
+macOS, 2026-12-02): 1 047 from the 29 messages of S6 and 563 from the 13 of S7.
 It depends on Apple's fonts for line breaks, so it is only meaningful on
 macOS. For the pictures it reads the files in `calibration/images/` instead of
 fetching them.

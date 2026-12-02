@@ -158,6 +158,21 @@ check('annotate is off by default', !declared.shadowRoot.querySelector('[data-pa
 declared.setAttribute('annotate', '');
 await tick();
 check('annotate attribute adds data-path', !!declared.shadowRoot.querySelector('[data-path="/body/contents/0"]'));
+check('no frame by default', !declared.shadowRoot.querySelector('.screen'));
+// The page is 375 px wide; a wider screen would stop at that.
+declared.setAttribute('frame', '360');
+await tick();
+const screenBox = declared.shadowRoot.querySelector('.screen').getBoundingClientRect();
+const senderBox = declared.shadowRoot.querySelector('.sender').getBoundingClientRect();
+const framedBubble = declared.shadowRoot.querySelector('.bubble').getBoundingClientRect();
+check(
+  'frame attribute draws a screen of that width, the sender, and the bubble 44 px in',
+  screenBox.width === 360 && senderBox.width === 30 && senderBox.left - screenBox.left === 8 && framedBubble.left - screenBox.left === 44 && framedBubble.top - senderBox.top === 4,
+  JSON.stringify([screenBox.width, senderBox.width, senderBox.left - screenBox.left, framedBubble.left - screenBox.left, framedBubble.top - senderBox.top]),
+);
+declared.removeAttribute('frame');
+await tick();
+check('removing the frame attribute removes the frame', !declared.shadowRoot.querySelector('.screen'));
 
 // One stylesheet object per profile, shared by every instance.
 early.message = bubble('shared');

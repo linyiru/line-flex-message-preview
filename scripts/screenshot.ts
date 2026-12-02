@@ -1,6 +1,7 @@
 // Renders a Flex message file to a PNG with a local Chrome.
 //
 //   node scripts/screenshot.ts <message.json> <out.png> [--profile ios|simulator] [--width 375] [--height 800] [--scale 2]
+//     [--frame 390]   in its chat frame, on a screen that many px wide
 
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -18,6 +19,7 @@ const { values, positionals } = parseArgs({
     height: { type: 'string', default: '800' },
     scale: { type: 'string', default: '2' },
     padding: { type: 'string', default: '12' },
+    frame: { type: 'string' },
   },
 });
 const [input, output] = positionals;
@@ -30,7 +32,7 @@ const message: unknown = JSON.parse(await readFile(input, 'utf8'));
 const dir = await mkdtemp(join(tmpdir(), 'flex-shot-'));
 try {
   const page = join(dir, 'page.html');
-  await writeFile(page, renderDocument(message, { profile: values.profile, padding: Number(values.padding), lang: 'zh-Hant' }));
+  await writeFile(page, renderDocument(message, { profile: values.profile, padding: Number(values.padding), lang: 'zh-Hant', ...(values.frame ? { frame: Number(values.frame) } : {}) }));
   await screenshot(pathToFileURL(page).href, resolve(output), {
     width: Number(values.width),
     height: Number(values.height),

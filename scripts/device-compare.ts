@@ -63,12 +63,13 @@ for (const [name, shot] of Object.entries(manifest.shots)) {
     bubble: phone.bubble,
     rulerScale: phone.rulerScale,
     boxes: phone.boxes,
+    ...(phone.sender ? { sender: phone.sender } : {}),
   };
   await writeFile(join(out, `${name}.png`), cut(image, phone));
 
   const preview = await previewOf(name, message, { profile: values.profile, screenWidth, scale });
   await writeFile(join(previewDir, `${name}.png`), cut(preview.image, preview.measurement));
-  tally(compare(name, phone, preview.measurement), tolerance, results);
+  tally(compare(name, measurements.bubbles[name]!, preview), tolerance, results);
   pairs.push({ name, device: join(out, `${name}.png`), preview: join(previewDir, `${name}.png`), width: phone.bubble.width });
 }
 await writeFile(join(out, 'measurements.json'), `${JSON.stringify(measurements, null, 2)}\n`);

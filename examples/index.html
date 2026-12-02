@@ -34,6 +34,7 @@
     <option value="../tests/fixtures/kitchen-sink.json">Kitchen sink</option>
   </select></label>
   <label>Profile <select id="profile"><option value="ios">ios (default)</option><option value="simulator">simulator</option></select></label>
+  <label><input type="checkbox" id="frame"> Chat frame, 390 px</label>
 </header>
 <main>
   <textarea id="source" spellcheck="false" aria-label="Flex message JSON"></textarea>
@@ -77,6 +78,7 @@
   source.addEventListener('input', update);
   document.getElementById('example').addEventListener('change', (event) => load(event.target.value));
   document.getElementById('profile').addEventListener('change', (event) => preview.setAttribute('profile', event.target.value));
+  document.getElementById('frame').addEventListener('change', (event) => preview.toggleAttribute('frame', event.target.checked) && preview.setAttribute('frame', '390'));
   load(document.getElementById('example').value);
 </script>
 </body>

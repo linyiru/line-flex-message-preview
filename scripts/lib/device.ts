@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { renderToString } from '../../src/index.ts';
 import { calibration } from '../calibration.ts';
 import { screenshot } from './chrome.ts';
-import { measure, type ColoredBox, type Measurement, type MeasureOptions } from './measure.ts';
+import { measure, type ColoredBox, type Measurement, type MeasureOptions, type Rect } from './measure.ts';
 import { decodePng, type Image } from './png.ts';
 
 /** What was read off one phone: calibration/shots/<name>/measurements.json. */
@@ -31,6 +31,8 @@ export interface DeviceMeasurements {
     bubble: { width: number; height: number };
     rulerScale: number;
     boxes: ColoredBox[];
+    /** The sender's picture beside the bubble, in CSS px from the bubble's top left corner; absent where the phone shows none. */
+    sender?: Rect;
   }>;
 }
 
@@ -47,29 +49,31 @@ export function measureOptions(name: string, scale: number): MeasureOptions {
   };
 }
 
-/** This package's rendering of a message, photographed and measured like a phone's. */
+/** Space around the preview's screen in its photograph, in CSS px. */
+const MARGIN = 20;
+
+/**
+ * This package's rendering of a message in its chat frame, as wide as the
+ * phone's screen, photographed and measured like a phone's. `left` is the
+ * distance of the bubble from the left edge of that screen.
+ */
 export async function previewOf(
   name: string,
   message: unknown,
   options: { profile: string; screenWidth: number; scale: number },
-): Promise<{ image: Image; measurement: Measurement }> {
+): Promise<{ image: Image; measurement: Measurement; left: number }> {
   const work = await mkdtemp(join(tmpdir(), 'flex-preview-'));
   try {
     const page = join(work, 'page.html');
     const shot = join(work, 'page.png');
     // The pictures are read from calibration/images/ rather than fetched, and
     // at once, so that the photograph does not depend on the network.
-    const html = renderToString(message, { profile: options.profile }).replaceAll(calibration.pictures, PICTURES).replaceAll(' loading="lazy"', '');
-    // The preview is given the width of the phone's screen, as a page showing
-    // a chat would give it.
-    await writeFile(
-      page,
-      `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>html,body{margin:0}body{background:${BACKGROUND};padding:20px}div{width:${options.screenWidth}px}</style>` +
-        `<div>${html}</div></html>`,
-    );
+    const html = renderToString(message, { profile: options.profile, frame: options.screenWidth }).replaceAll(calibration.pictures, PICTURES).replaceAll(' loading="lazy"', '');
+    await writeFile(page, `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>html,body{margin:0}body{background:${BACKGROUND};padding:${MARGIN}px}</style>${html}</html>`);
     await screenshot(pathToFileURL(page).href, shot, { width: 800, height: 900, scale: options.scale });
     const image = decodePng(await readFile(shot));
-    return { image, measurement: measure(image, measureOptions(name, options.scale)) };
+    const measurement = measure(image, measureOptions(name, options.scale));
+    return { image, measurement, left: Math.round((measurement.bubblePixels.x / options.scale - MARGIN) * 100) / 100 };
   } finally {
     await rm(work, { recursive: true, force: true });
   }
@@ -83,11 +87,21 @@ export interface Difference {
 }
 
 /** Every number measured on the phone next to the preview's. */
-export function compare(name: string, phone: { bubble: { width: number; height: number }; boxes: ColoredBox[] }, preview: Measurement): Difference[] {
+export function compare(
+  name: string,
+  phone: { left: number; bubble: { width: number; height: number }; boxes: ColoredBox[]; sender?: Rect },
+  { measurement: preview, left }: { measurement: Measurement; left: number },
+): Difference[] {
   const rows: Difference[] = [
+    { name, field: 'bubble left', device: phone.left, preview: left },
     { name, field: 'bubble width', device: phone.bubble.width, preview: preview.bubble.width },
     { name, field: 'bubble height', device: phone.bubble.height, preview: preview.bubble.height },
   ];
+  if (phone.sender && preview.sender) {
+    for (const key of ['x', 'y', 'width', 'height'] as const) rows.push({ name, field: `sender's picture ${key}`, device: phone.sender[key], preview: preview.sender[key] });
+  } else if (phone.sender || preview.sender) {
+    rows.push({ name, field: `sender's picture is only ${phone.sender ? 'on the phone' : 'in the preview'} (counts as 1000)`, device: 0, preview: 1000 });
+  }
   if (phone.boxes.length !== preview.boxes.length) {
     rows.push({ name, field: 'number of boxes (a mismatch counts as 1000)', device: phone.boxes.length, preview: preview.boxes.length + 1000 });
     return rows;

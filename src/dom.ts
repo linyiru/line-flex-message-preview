@@ -43,5 +43,5 @@ function create(node: VNode, doc: Document): HTMLElement {
  */
 export function renderToElement(input: unknown, options: RenderOptions = {}, doc: Document = document): HTMLElement {
   const profile = resolveProfile(options.profile);
-  return create(buildTree(input, { profile, annotate: options.annotate }), doc);
+  return create(buildTree(input, { profile, annotate: options.annotate, frame: options.frame }), doc);
 }

@@ -73,7 +73,13 @@
           "width": 120,
           "height": 120
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i02": {
       "altText": "Calibration card I2",
@@ -134,7 +140,13 @@
           "width": 220,
           "height": 73.33
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i03": {
       "altText": "Calibration card I3",
@@ -195,7 +207,13 @@
           "width": 276,
           "height": 69
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i04": {
       "altText": "Calibration card I4",
@@ -256,7 +274,13 @@
           "width": 40,
           "height": 120
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i05": {
       "altText": "Calibration card I5",
@@ -359,7 +383,13 @@
           "width": 16.67,
           "height": 16.67
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i06": {
       "altText": "Calibration card I6",
@@ -448,7 +478,13 @@
           "width": 60,
           "height": 30
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i07": {
       "altText": "Calibration card I7",
@@ -551,7 +587,13 @@
           "width": 134,
           "height": 67
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i08": {
       "altText": "Calibration card I8",
@@ -584,7 +626,13 @@
           "width": 200,
           "height": 20
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i09": {
       "altText": "Calibration card I9",
@@ -610,7 +658,13 @@
           "width": 200,
           "height": 20
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i10": {
       "altText": "Calibration card I10",
@@ -650,7 +704,13 @@
           "width": 200,
           "height": 20
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i11": {
       "altText": "Calibration card I11",
@@ -676,7 +736,13 @@
           "width": 200,
           "height": 20
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i12": {
       "altText": "Calibration card I12",
@@ -807,7 +873,13 @@
           "width": 22,
           "height": 11
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     },
     "i13": {
       "altText": "Calibration card I13",
@@ -994,7 +1066,13 @@
           "width": 16,
           "height": 16
         }
-      ]
+      ],
+      "sender": {
+        "x": -36,
+        "y": -4,
+        "width": 30,
+        "height": 30
+      }
     }
   }
 }

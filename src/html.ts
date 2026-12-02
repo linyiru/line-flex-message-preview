@@ -2,13 +2,19 @@
 
 import { resolveProfile, type Profile } from './profile.ts';
 import { stylesheetFor } from './styles.ts';
-import { buildTree, type VNode } from './tree.ts';
+import { buildTree, frameWidth, type VNode } from './tree.ts';
 
 export interface RenderOptions {
   /** `"ios"` (default), `"simulator"`, or a custom profile. */
   profile?: Profile | string;
   /** Adds `data-path` (a JSON Pointer into the container) to every component. */
   annotate?: boolean;
+  /**
+   * Draws the chat around the message: its background and, beside a bubble,
+   * the sender's picture. A number is the width of the phone's screen in px
+   * (an iPhone 12 to 16 is 390); `true` makes the screen as wide as the element.
+   */
+  frame?: boolean | number;
 }
 
 export interface RenderToStringOptions extends RenderOptions {
@@ -79,12 +85,13 @@ export function renderToString(input: unknown, options: RenderToStringOptions = 
   const profile = resolveProfile(options.profile);
   const tagName = options.tagName !== undefined && TAG_NAME.test(options.tagName) ? options.tagName : 'flex-message';
   const sink = new StyleSink();
-  const body = serialize(buildTree(input, { profile, annotate: options.annotate }), sink);
+  const body = serialize(buildTree(input, { profile, annotate: options.annotate, frame: options.frame }), sink);
+  const framed = options.frame === undefined || options.frame === false ? '' : ` frame="${frameWidth(options.frame) ?? ''}"`;
   const nonce = options.nonce === undefined ? '' : ` nonce="${escapeAttribute(options.nonce)}"`;
   // A stylesheet never contains "</style", but this keeps that true by construction.
   const css = `${stylesheetFor(profile)}\n${sink.css()}`.replace(/<\//g, '<\\/');
   return (
-    `<${tagName} profile="${escapeAttribute(profile.name)}">` +
+    `<${tagName} profile="${escapeAttribute(profile.name)}"${framed}>` +
     `<template shadowrootmode="open"><style${nonce}>${css}</style>${body}</template>` +
     `</${tagName}>`
   );

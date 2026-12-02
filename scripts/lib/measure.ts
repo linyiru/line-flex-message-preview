@@ -30,6 +30,11 @@ export interface Measurement {
   rulerScale: number;
   /** Every box of a palette colour, top to bottom, in CSS px from the bubble's top left corner. */
   boxes: ColoredBox[];
+  /**
+   * The sender's picture, if there is one left of the bubble, in CSS px from
+   * the bubble's top left corner (so its x is negative).
+   */
+  sender?: Rect;
 }
 
 type Rgb = [number, number, number];
@@ -138,6 +143,25 @@ export function measure(image: Image, options: MeasureOptions): Measurement {
   const bubblePixels: Rect = { x: left, y: top, width: right - left, height: bottom - top };
 
   const css = (value: number) => Math.round((value / scale) * 100) / 100;
+
+  // The sender's picture: whatever is not chat background left of the bubble,
+  // from a little above its top (an earlier message ends further up than that).
+  const picture = { left: Infinity, right: -1, top: Infinity, bottom: -1, pixels: 0 };
+  for (let y = Math.max(0, top - 10 * scale); y < Math.min(image.height, top + 40 * scale); y++) {
+    for (let x = 0; x < left - scale; x++) {
+      if (near(pixel(image, x, y), chat, 2 * tolerance)) continue;
+      picture.left = Math.min(picture.left, x);
+      picture.right = Math.max(picture.right, x);
+      picture.top = Math.min(picture.top, y);
+      picture.bottom = Math.max(picture.bottom, y);
+      picture.pixels++;
+    }
+  }
+  const sender: Rect | undefined =
+    picture.pixels >= 25 * scale * scale
+      ? { x: css(picture.left - left), y: css(picture.top - top), width: css(picture.right - picture.left + 1), height: css(picture.bottom - picture.top + 1) }
+      : undefined;
+
   const boxes: ColoredBox[] = [];
   for (const color of options.palette) {
     // Thinner than 1.5 px is the edge of a letter, not a box.
@@ -152,5 +176,6 @@ export function measure(image: Image, options: MeasureOptions): Measurement {
     bubble: { width: css(bubblePixels.width), height: css(bubblePixels.height) },
     rulerScale: Math.round((ruler.width / options.ruler.width) * 1000) / 1000,
     boxes,
+    ...(sender ? { sender } : {}),
   };
 }

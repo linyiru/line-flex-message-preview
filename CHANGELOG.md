@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+A chat frame. `<flex-message frame="390">`, or `renderToString(message,
+{ frame: 390 })`, draws the message on a phone's screen of that width: the
+chat's background, the sender's picture, a bubble 44 px from the edge, and a
+giga bubble or a carousel from edge to edge. `frame` without a number makes
+the screen as wide as the element. Every position is read off the same
+screenshots as the rest (`docs/measurements.md`, "The chat around a
+message"), and `pnpm test:device` now compares the preview in its frame.
+
+- `--flex-message-chat-background` and `--flex-message-sender-background` set
+  the frame's two colours; the second takes a picture too.
+- The time, the title bar and the input bar are not drawn; the background is
+  dark mode's, the only one measured.
+
+`Profile` gained `frame`. A custom profile built by spreading `iosProfile` or
+`simulatorProfile` inherits it; one written out in full has to add it.
+
 ## 0.1.3 (2026-12-02)
 
 Images and icons, checked against the phone for the first time

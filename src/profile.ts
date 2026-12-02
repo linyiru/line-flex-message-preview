@@ -83,6 +83,26 @@ export interface Profile {
    * whose lower edge sits on the baseline of the text beside it (a phone).
    */
   readonly iconInLine: boolean;
+  /**
+   * The chat around a message, drawn when a frame is asked for: the chat's
+   * background, and the round picture of the sender beside a bubble.
+   */
+  readonly frame: {
+    readonly background: string;
+    /** Space kept above and below the message, in px. A choice, not a measurement. */
+    readonly padding: number;
+    readonly sender: {
+      /** Diameter, in px. */
+      readonly size: number;
+      /** From the edge of the screen to the picture, and from the picture to the bubble. */
+      readonly inset: number;
+      readonly gap: number;
+      /** How far the picture's top is above the bubble's. */
+      readonly rise: number;
+      /** Colour of the placeholder drawn for the picture. */
+      readonly color: string;
+    };
+  };
   /** Whether `maxLines` clamps wrapped text. */
   readonly maxLines: boolean;
   /** Whether `lineSpacing` adds space between lines. */
@@ -154,6 +174,8 @@ export const simulatorProfile: Profile = Object.freeze({
   textBoxExtra: 0,
   unwrappedLineBreaks: true,
   iconInLine: true,
+  // The Simulator shows no chat; these are the phone's (LINE for iOS, dark mode).
+  frame: { background: '#1a1a1a', padding: 12, sender: { size: 30, inset: 8, gap: 6, rise: 4, color: '#c8e9f9' } },
   maxLines: false,
   lineSpacing: false,
 });
