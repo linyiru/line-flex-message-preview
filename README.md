@@ -1,4 +1,4 @@
-# line-flex-message-renderer
+# line-flex-message-preview
 
 Renders [LINE Flex Message](https://developers.line.biz/en/docs/messaging-api/using-flex-messages/)
 JSON in a web page, the way a phone shows it, so that a message can be
@@ -17,11 +17,8 @@ previewed before it is sent.
 - **A validator** that mirrors LINE's published schema and says which
   properties the preview cannot show faithfully.
 
-> **Status: 0.1, not yet published.** The unscoped npm name
-> `line-flex-message-renderer` belongs to an unrelated package, so this one
-> will be published under a scope that is not decided yet; the import paths
-> below will gain that scope, and `package.json` stays `private` until then.
-> See [What is not done](#what-is-not-done).
+> **Status: 0.1, not yet published.** `package.json` stays `private` until
+> the first release. See [What is not done](#what-is-not-done).
 
 ## Use
 
@@ -36,7 +33,7 @@ previewed before it is sent.
 </flex-message>
 
 <script type="module">
-  import 'line-flex-message-renderer/define';
+  import 'line-flex-message-preview/define';
 </script>
 ```
 
@@ -84,7 +81,7 @@ flex-message:not(:defined) { display: block; min-height: 200px; }
 ### Static HTML
 
 ```js
-import { renderToString } from 'line-flex-message-renderer';
+import { renderToString } from 'line-flex-message-preview';
 
 const html = renderToString(message, { nonce });
 // <flex-message profile="ios"><template shadowrootmode="open"><style nonce="…">…
@@ -107,7 +104,7 @@ want to place it in their own shadow root together with `stylesheetFor(profile)`
 ### Validation
 
 ```js
-import { validate } from 'line-flex-message-renderer';
+import { validate } from 'line-flex-message-preview';
 
 validate(message);
 // [{ path: '/contents/body/contents/0/colour', severity: 'error',

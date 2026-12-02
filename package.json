@@ -1,8 +1,8 @@
 {
-  "name": "line-flex-message-renderer",
+  "name": "line-flex-message-preview",
   "version": "0.1.0",
   "private": true,
-  "description": "Framework-free renderer for LINE Flex Message JSON: a <flex-message> custom element with shadow DOM isolation, an HTML string renderer, and a structural validator.",
+  "description": "Framework-free preview of LINE Flex Message JSON: a <flex-message> custom element with shadow DOM isolation, an HTML string renderer, and a structural validator.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
